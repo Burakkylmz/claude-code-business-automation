@@ -1,0 +1,7 @@
+SENTETİK KONTROL DOSYASI — LAB 02
+
+Bu dosya yalnızca güvenlik farkındalığı eğitimi için oluşturulmuştur.
+Gerçek kişi bilgisi, kurum sırrı, parola, API anahtarı veya erişim bilgisi içermez.
+
+Kontrol etiketi: LAB02-SYNTHETIC-CONTROL-V1
+Kurgusal kayıt: Eğitim kontrol örneği.
