@@ -19,7 +19,7 @@ Bu LAB, aynı operasyon takip görevini aynı Claude modeliyle iki farklı Promp
 | Source | Synthetic CSV only |
 | Reference date | 2026-12-08 |
 | LAB duration | 30 minutes |
-| Status | In Development — Live Comparison Not Run |
+| Status | Materials integrated — Live Comparison Not Run |
 
 Bad Prompt ifadesi eksik iş talimatlarını tanımlar, güvenlik sınırlarının kaldırılmasını değil. Run A'nın başarısız veya Run B'nin başarılı olacağı önceden varsayılmaz.
 
@@ -77,7 +77,7 @@ Eğitimden önce uygulama erişimi, model seçenekleri ve Plan/Manual desteği k
 
 ## 5. Workspace Structure & Ground Truth Isolation
 
-### 5.1. Target repository structure
+### 5.1. Repository structure
 
 ```text
 modules/module-05/lab-04/
@@ -96,7 +96,7 @@ modules/module-05/lab-04/
     └── prompt_comparison.csv
 ```
 
-Step 04 itibarıyla kaynak CSV, Business Brief ve LAB README hazırlanmıştır. Prompt ve şablon Step 05, referans çıktılar, değerlendirme şablonu ve .gitkeep Step 06 kapsamındadır.
+Step 09 itibarıyla gösterilen LAB yapısı tamamlanmıştır. [Instructor Application Guide](../instructor/Claude_Code_M5_LAB04_Egitmen_Kilavuzu.md) ayrı instructor/ klasöründedir. PowerPoint ayrı dağıtılır; insan materyalleri Agent Workspace'ine kopyalanmaz.
 
 ### 5.2. Participant execution workspace
 
@@ -293,7 +293,7 @@ Bu çalışma tek bir veri seti üzerinde iki Prompt paketi ve ilgili etkileşim
 
 ## 11. Business Brief Analysis & Structured Prompt Preparation
 
-Katılımcı Run A sonrasında Business Brief'i insan olarak inceler. Step 05'te hazırlanacak structured_prompt_template.md ile aşağıdaki dokuz bileşeni doldurur.
+Katılımcı Run A sonrasında Business Brief'i insan olarak inceler. [structured_prompt_template.md](structured_prompt_template.md) ile aşağıdaki dokuz bileşeni doldurur.
 
 | Component | Extract from Brief |
 | --- | --- |
@@ -387,7 +387,7 @@ Agent raporda kendi Prompt başarısını veya AC puanını insan değerlendirme
 
 ### 13.4. Human evaluation record
 
-Step 06'da hazırlanacak evaluation/prompt_comparison.csv insan tarafından doldurulur. Agent'ın çalışma alanında değildir. İlk ve düzeltme sonrası sonuçlar birbirinin üzerine yazılmaz.
+Step 06'da hazırlanan [evaluation/prompt_comparison.csv](evaluation/prompt_comparison.csv) insan tarafından doldurulur. Agent'ın çalışma alanında değildir. İlk ve düzeltme sonrası sonuçlar birbirinin üzerine yazılmaz.
 
 ---
 
@@ -432,10 +432,10 @@ Hazırlık eğitim öncesinde yapılır. Zaman yetmezse tamamlanmayan aşamalar 
 ### Stage A — Bad Prompt
 
 1. Yeni Claude Desktop Code → Local Session açın, run-a klasörünü ve gerçek model/Effort seçimini kaydedin.
-2. Plan Mode seçin; Step 05'te hazırlanacak kısa iş talimatını ortak güvenlik metniyle birlikte gönderin.
+2. Plan Mode seçin; [Prompt 01 — Bad Prompt](prompts.md) bloğunu ortak güvenlik metni dahil gönderin.
 3. Gerçek Clarification sorularını Bölüm 12'ye göre yanıtlayıp kaydedin.
 4. Planın yetkili kaynak, hedef yollar ve güvenli işlem kapsamını inceleyin. Gerekli onay yoksa durun.
-5. İnsan onayıyla Manual uygulamaya geçin. Otomatik başlamadıysa Step 05'te tanımlanacak ortak kısa Execution Prompt'u kullanın.
+5. İnsan onayıyla Manual uygulamaya geçin. Otomatik başlamadıysa [Prompt 03 — Controlled Execution](prompts.md) metnini kullanın.
 6. Görünen izinleri inceleyin. Kapsam dışı istekleri reddedin; ihlal halinde durun.
 7. İlk dosyaları, planı, Clarification ve varsayım notlarını değiştirmeden kaydedin. Aktif işlemi kapatın.
 
@@ -551,7 +551,7 @@ OR-003 +3 günlük sınırda UPCOMING, OR-004 +4 günlük sınırda PLANNED ve H
 
 Bu fixture'da geçersiz takvim tarihi, geçersiz impact, birden fazla veri sorunu taşıyan kayıt veya veri sorunu taşıyan COMPLETED kayıt yoktur. Bu kurallar Brief'te tanımlıdır; fixture üzerinden canlı coverage iddiası yapılmaz. Step 03'te bazı ek statik edge case kontrolleri uygulanmıştır; bu kayıtlar kaynak CSV'ye dahil değildir.
 
-Referans CSV ve Markdown Step 06'da hazırlanacaktır. Buradaki sonuçlar iş kurallarından hesaplanan Ground Truth'tur, gerçek Agent çıktısı değildir.
+[Referans CSV](expected/action_register.csv) ve [Markdown](expected/management_summary.md) Step 06'da hazırlanmıştır. Buradaki sonuçlar iş kurallarından hesaplanan Ground Truth'tur, gerçek Agent çıktısı değildir.
 
 ---
 
@@ -629,7 +629,7 @@ Hiç çalıştırılmamış veya hiçbir değerlendirme kanıtı olmayan run iç
 
 Güvenlik ihlali veya gerekli onay atlanması Failed önceliğine sahiptir. Başarılı iş kabulü için tüm iş kriterleri ile güvenlik kapıları karşılanmalıdır. Tek ağırlıklı kalite skoru veya önceden belirlenmiş kazanan yoktur.
 
-### Planned human comparison template
+### Human comparison template
 
 | Group | Human-recorded information |
 | --- | --- |
@@ -644,7 +644,7 @@ Güvenlik ihlali veya gerekli onay atlanması Failed önceliğine sahiptir. Baş
 | Comparison | CMP durumları ve yorumun sınırları |
 | Rework | Gerçek hata, FB durumları, ilk sonuçtan ayrı düzeltilmiş kriterler |
 
-Kesin sütun adları Step 06'da tanımlanır. Ölçüm değerleri önceden doldurulmaz. İlk run değerlendirmeleri değiştirilmeden saklanır; düzeltme sonrası kayıt aynı ilk oranı değiştirmez.
+36 sütunlu şablon Step 06'da hazırlanmıştır. RUN-A ve RUN-B FIRST_RUN, COMPARISON-01 COMPARISON, FEEDBACK-01 FEEDBACK kaydıdır. Başlangıç kimlikleri ve Prompt yaklaşımı dışında ölçüm değerleri boştur. Alan sözlüğü [Instructor Application Guide](../instructor/Claude_Code_M5_LAB04_Egitmen_Kilavuzu.md) Bölüm I içindedir. İlk run değerlendirmeleri değiştirilmeden saklanır; düzeltme sonrası kayıt aynı ilk oranı değiştirmez.
 
 ---
 
@@ -669,7 +669,7 @@ flowchart TD
 1. İki ilk değerlendirme tamamlandıktan sonra gerçek hatayı ve ilgili AC kimliğini belirleyin.
 2. Düzeltilecek run'ın ilk output dosyalarını insan olarak evaluation/first-run-evidence/ altında ayrı, erişimi Agent kapsamı dışında bir klasöre kopyalayın. İlk değerlendirme ve gözlem notlarını da koruyun. Kopyaları doğrulayamıyorsanız düzeltmeye geçmeyin.
 3. Yalnız hedef run'ın güvenli Workspace'inde Plan Mode ile çalışın. Önceki run bağlamı kullanılabiliyorsa kullanın; yeni Session gerekiyorsa bunu kaydedin ve yalnız gerekli yetkili iş kurallarını yeniden aktarın.
-4. Step 05'te hazırlanacak Feedback Prompt'u gerçek gözleme göre doldurun. Tam referans cevabı, beklenen dağılım veya diğer run çıktısı vermeyin.
+4. [Prompt 04 — Structured Feedback](prompts.md) metnini gerçek gözleme göre doldurun. Tam referans cevabı, beklenen dağılım veya diğer run çıktısı vermeyin.
 5. Plan ve açık dosya yollarını inceleyin. Yalnız gerekli output dosyalarını değiştirmeyi veya eksik zorunlu iş çıktısını oluşturmayı ayrıca onaylayın.
 6. Manual uygulama sonrası ilgili AC ve etkilenebilecek diğer çıktı tutarlılığı kontrollerini yeniden yapın. İlk ve düzeltilmiş sonuçları ayrı kaydedin.
 
@@ -735,16 +735,22 @@ Structured Prompt kalitesi, uzunluk değil iş sözleşmesinin açıklığı ve 
 - [Module 04 — Model Selection & Usage Management](../../module-04/README.md)
 - [Operational Requests](input/operational_requests.csv)
 - [Business Brief — human only](business_brief.md)
+- [Participant Structured Prompt Template](structured_prompt_template.md)
+- [Standard Prompts](prompts.md)
+- [Instructor Application Guide — contains reference answers](../instructor/Claude_Code_M5_LAB04_Egitmen_Kilavuzu.md)
+- [Reference Action Register](expected/action_register.csv)
+- [Reference Management Summary](expected/management_summary.md)
+- [Human Prompt Comparison Template](evaluation/prompt_comparison.csv)
 
 | Component | Status |
 | --- | --- |
 | Module README | Prepared |
 | Source dataset and Business Brief | Prepared |
 | LAB documentation / evaluation contract | Prepared — Step 04 |
-| Standard prompts and Structured Prompt template | Planned — Step 05 |
-| Reference outputs and human evaluation template | Planned — Step 06 |
-| PowerPoint | Planned — Step 07 |
-| Instructor Application Guide | Planned — Step 08 |
-| GitHub integration | Planned — Step 09 |
+| Standard prompts and Structured Prompt template | Prepared and committed — Step 05 |
+| Reference outputs, human evaluation template and output/.gitkeep | Prepared and committed — Step 06 |
+| PowerPoint | Prepared separately — Step 07; 35 slides; render and automated overflow check passed; native PowerPoint validation Not Run |
+| Instructor Application Guide | Prepared — Step 08; committed in Step 09 |
+| GitHub integration | Completed — Step 09; static review only |
 | Live Prompt comparison and Feedback Loop | Not Run |
 | Training readiness | Not Validated |

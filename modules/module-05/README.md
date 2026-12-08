@@ -21,7 +21,7 @@ Prompt yalnızca bir soru değil; iş hedefini, yetkili kaynakları, iş kuralla
 | Hands-on LAB | LAB 04 — Bad Prompt vs. Structured Prompt |
 | Learning Approach | Theory + comparative practice + feedback |
 | Programming / Terminal | Not required |
-| Status | In Development |
+| Status | Materials completed — Training Readiness Not Validated |
 
 ---
 
@@ -141,7 +141,7 @@ Role, Agent'ın görevde benimseyeceği iş perspektifidir; gerçek uzmanlık ve
 | Objective | Talepleri analiz et. | Yönetimin takip gerektiren işleri görebileceği kaynağa dayalı rapor hazırla. |
 | Task | Her şeyi kontrol et. | Yetkili CSV'yi incele, durumları doğrula ve takip kapsamını belirle. |
 
-Role tanımı güvenlik sınırlarını genişletmez. Objective iş ihtiyacını açıklar; Task Definition ile yapılacak işler ayrıştırılır. Kesin LAB iş kuralları sonraki geliştirme aşamalarında tanımlanır.
+Role tanımı güvenlik sınırlarını genişletmez. Objective iş ihtiyacını açıklar; Task Definition ile yapılacak işler ayrıştırılır. Kesin LAB iş kuralları [Business Brief](lab-04/business_brief.md) ve [LAB Instructions](lab-04/README.md) içinde tanımlanmıştır.
 
 ---
 
@@ -175,7 +175,7 @@ Business Requirements, işletmenin Agent'tan beklediği görevleri ve sonuçlar�
 | Preserve | Kaynak kayıtların kimliğini ve değerlerini koru. |
 | Handle exceptions | Eksik ve geçersiz bilgileri açıkça raporla. |
 
-Örnekler öğretim amaçlıdır; kesin BR kimlikleri Step 04'te oluşturulur. Requirements, Rules ve Acceptance Criteria birbirine bağlanmalı ancak birbirinin yerine kullanılmamalıdır.
+Örnekler öğretim amaçlıdır; kesin BR-01–BR-08 kimlikleri [LAB Instructions](lab-04/README.md) içinde tanımlanmıştır. Requirements, Rules ve Acceptance Criteria birbirine bağlanmalı ancak birbirinin yerine kullanılmamalıdır.
 
 ---
 
@@ -194,7 +194,7 @@ Business Rules, iş verilerinin nasıl değerlendirileceğini belirler. Agent ta
 
 Kurallar belirtilmezse model makul görünen ama kurum tarafından onaylanmamış varsayımlar üretebilir. İnsan Business Brief'ten kuralları çıkararak Structured Prompt'a aktarır.
 
-Kesin status sözlüğü, sabit tarih, upcoming penceresi, öncelik değerleri ve exception davranışları Step 03–04 sırasında tanımlanacaktır. Bu README bunları henüz kesinleşmiş politika olarak sunmaz.
+Kesin status sözlüğü, 2026-12-08 sabit referans tarihi, 1–3 takvim günlük UPCOMING penceresi, öncelik ve exception kuralları [Business Brief](lab-04/business_brief.md) version 1.0 ve LAB Instructions içinde tanımlanmıştır. RULE-01–RULE-10 bu iş sözleşmesinden türetilmiştir.
 
 ---
 
@@ -233,7 +233,7 @@ Output Definition iş çıktısının yapı ve içeriğini, Deliverable ise üre
 
 Bad Prompt'ta iş çıktısı sözleşmesinin ayrıntıları özellikle belirtilmeyebilir. Ortak güvenlik sınırı ilgili output/ klasörüyle sınırlı kalır. İnsan yalnızca güvenli ve açıkça görülen hedef yolları onaylar. Tam çıktı sözleşmesi Run B'ye Structured Prompt ile iletilir; Run A'ya önceden verilmez.
 
-Kesin şema, dahil etme ve Markdown içerik kuralları Step 04'te sabitlenir.
+Kesin şema, dahil etme ve Markdown içerik kuralları [LAB Instructions — Bölüm 13](lab-04/README.md) içinde sabitlenmiştir.
 
 ---
 
@@ -300,7 +300,7 @@ flowchart TD
 
 İnsan onayı güvenli işlem kapsamı içindir; iş sonucunun doğru olduğunu garanti etmez. Run A'nın eksik gereksinimleri sessizce tamamlanmaz. Kritik bilgi eksikse Clarification uygulanır ve kaydedilir; güvenli uygulama mümkün değilse run durdurulur.
 
-Manual uygulama otomatik başlamazsa ortak kısa Execution Prompt kullanılır. Step 05'te kesinleştirilir. Her işlemin ayrı izin kartı göstereceği varsayılmaz. Bypass permissions, Auto, Accept edits, geniş kalıcı izin ve ayar değişiklikleri bu LAB'da kullanılmaz.
+Manual uygulama otomatik başlamazsa [Prompt 03 — Controlled Execution](lab-04/prompts.md) koşullu olarak kullanılır. Her işlemin ayrı izin kartı göstereceği varsayılmaz. Bypass permissions, Auto, Accept edits, geniş kalıcı izin ve ayar değişiklikleri bu LAB'da kullanılmaz.
 
 ---
 
@@ -401,7 +401,7 @@ Kurgusal operasyon departmanı çeşitli departmanlardan gelen talepleri analiz 
 
 Run A'da eksik iş gereksinimleri içeren kısa Prompt; Run B'de Business Brief üzerinden oluşturulan Structured Prompt kullanılır. İki yeni Local Session'da aynı model ve aynı veri seti çalıştırılır.
 
-### Planned source schema
+### Source schema
 
 | Field | Type |
 | --- | --- |
@@ -414,7 +414,7 @@ Run A'da eksik iş gereksinimleri içeren kısa Prompt; Run B'de Business Brief 
 | status | String |
 | business_impact | String |
 
-Yaklaşık 10 sentetik kayıt planlanır. Tarih biçimi, sabit reference_date, veri sözlüğü ve kesin kurallar Step 03–04'te tanımlanır.
+[operational_requests.csv](lab-04/input/operational_requests.csv) 10 sentetik kayıt ve sekiz kaynak alanı içerir. Tarih biçimi, sabit reference_date ve kurallar Business Brief version 1.0 içinde belirlenmiştir. Geçersiz takvim tarihi, geçersiz impact, birden fazla sorunu olan kayıt ve sorunlu COMPLETED kayıt mevcut fixture'da bulunmaz.
 
 | Scenario | Evaluation focus |
 | --- | --- |
@@ -439,7 +439,7 @@ Sistem tarihi yerine sabit referans tarihi kullanılır. Böylece aynı veri ve 
 Operasyon taleplerini incele. Takip edilmesi gereken işleri belirle ve yönetim için bir rapor hazırla.
 ```
 
-Bu yalnızca iş talimatı taslağıdır; tek başına canlı Agent'a gönderilecek tam metin değildir. İki run'a aynı güvenlik ve kaynak çerçevesi eklenir. Nihai Prompt'lar Step 05'te hazırlanır.
+Bu yalnızca iş talimatı taslağıdır; tek başına canlı Agent'a gönderilecek tam metin değildir. İki run'a aynı güvenlik ve kaynak çerçevesi eklenir. Nihai dört [Standard Prompt](lab-04/prompts.md) Step 05'te hazırlanmıştır.
 
 Referans tarihi, takip kapsamı, öncelik, eksik veri davranışı, tam çıktı şeması ve Acceptance Criteria belirsizdir. Agent bunların bazılarını sorabilir veya makul bir sonuç üretebilir; kötü sonuç varsayılmaz.
 
@@ -482,7 +482,7 @@ Clarification cevapları ve etkileşim farkları sonucu etkileyebilir. Bu nedenl
 
 ## 23. Module Directory Structure
 
-### Target repository structure — planned
+### Repository structure
 
 ```text
 modules/module-05/
@@ -505,7 +505,7 @@ modules/module-05/
         └── prompt_comparison.csv
 ```
 
-Step 02 itibarıyla yalnızca Module README hazırlanmıştır. Diğer materyaller Step 03–09 sırasında oluşturulur. PowerPoint ayrı materyal olarak dağıtılır.
+Step 09 itibarıyla gösterilen repository yapısı tamamlanmıştır. [Instructor Application Guide](instructor/Claude_Code_M5_LAB04_Egitmen_Kilavuzu.md) ve referans çıktılar insan kullanımına ayrılmıştır; Agent Workspace'ine kopyalanmaz. Public repository klasör ayrımı teknik erişim kontrolü sağlamaz. PowerPoint ayrı materyal olarak dağıtılır: Claude_Code_Module_05_Prompt_Engineering_Agentic_Workflows.pptx (35 slayt).
 
 ### Participant execution workspace
 
@@ -528,7 +528,7 @@ Her run için yalnızca ilgili klasör Project Folder seçilir. Repository kök�
 
 ---
 
-## 24. Planned Deliverables & Output Contract
+## 24. Deliverables & Output Contract
 
 | Deliverable | Path | Responsibility |
 | --- | --- | --- |
@@ -545,7 +545,7 @@ Her run için yalnızca ilgili klasör Project Folder seçilir. Repository kök�
 | priority | İş önceliği |
 | recommended_action | Kaynağa ve kurallara dayalı önerilen sonraki işlem |
 
-Planlanan 11 sütunlu CSV sekiz kaynak alanı ve üç değerlendirme alanı içerir. Kayıt dahil etme, kesin şema, değer sözlükleri ve exception raporlama Step 04'te kesinleştirilir. Önerilen işlem gerçek görevlendirme veya gönderilmiş bildirim değildir.
+11 sütunlu CSV sekiz kaynak alanı ve üç değerlendirme alanı içerir. Kayıt dahil etme, kesin şema, değer sözlükleri ve exception raporlama LAB Instructions Bölüm 13 içinde kesinleştirilmiştir. Önerilen işlem gerçek görevlendirme veya gönderilmiş bildirim değildir.
 
 Run A'nın güvenli ve onaylı çıktı dosyaları standart sözleşmeden farklı olabilir. Bu fark ilk sonuç olarak kaydedilir; sonradan düzeltilerek karşılaştırmadan gizlenmez.
 
@@ -612,7 +612,7 @@ Dosya ve hesap hazırlıkları eğitim öncesinde yapılır.
 
 ## 26. Evaluation Framework
 
-Module 04'ün 44 sütunlu model performans şablonu yerine daha küçük, Prompt ve iş kabulü odaklı bir insan kaydı planlanır.
+Module 04'ün 44 sütunlu model performans şablonu yerine 36 sütunlu, Prompt ve iş kabulü odaklı [prompt_comparison.csv](lab-04/evaluation/prompt_comparison.csv) kullanılır.
 
 | Metric | Evaluation approach |
 | --- | --- |
@@ -631,9 +631,9 @@ AC Pass Rate (%) = Observed passed criteria / Total defined per-run criteria × 
 
 İki run için aynı per-run kriter kümesi ve sabit payda kullanılır. Not Run ve Not Verified kriterleri Passed sayılmaz, paydayı küçültmez. Karşılaştırmanın bütününe ve Feedback Loop'a özgü kriterler ayrı raporlanır; ilk run puanını değiştirmez. Çalıştırılmayan veya kanıtsız run için ölçüm uydurulmaz.
 
-Örneğin varsayımsal 12 kriterden 9'u gözlemlenen düzeyde karşılanırsa %75. Bu örnek LAB sonucu veya kesin kriter sayısı değildir. Kesin kriter kümesi Step 04'te belirlenir. Güvenlik ihlali veya gerekli insan onayının atlanması yüksek Pass Rate ile telafi edilmez.
+İlk run için sabit payda 12'dir (AC-01–AC-12). Örneğin varsayımsal 9 Passed kriter %75'tir; bu gerçek LAB sonucu değildir. CMP-01–CMP-03 ve FB-01–FB-03 ilk oran dışında değerlendirilir. Güvenlik ihlali veya gerekli insan onayının atlanması yüksek Pass Rate ile telafi edilmez.
 
-### Planned human evaluation record
+### Human evaluation record
 
 | Field group | Information |
 | --- | --- |
@@ -647,7 +647,7 @@ AC Pass Rate (%) = Observed passed criteria / Total defined per-run criteria × 
 | Security | Onay ve kapsam gözlemleri |
 | Conclusion | Göreve özgü farklar ve sınırlamalar |
 
-Kesin CSV sütunları Step 06'da oluşturulur. Performans değerleri veya önceden belirlenmiş kazanan yazılmaz. İlk ve düzeltilmiş sonuçlar ayrı tutulur.
+36 sütunlu CSV Step 06'da oluşturulmuştur: RUN-A ve RUN-B (FIRST_RUN), COMPARISON-01 (COMPARISON), FEEDBACK-01 (FEEDBACK). Yalnız kayıt kimlikleri/türleri ve başlangıç run/Prompt bilgileri doldurulmuştur; ölçümler boştur. Alan sözlüğü eğitmen kılavuzunun Bölüm I içindedir. İlk ve düzeltilmiş sonuçlar ayrı tutulur.
 
 ---
 
@@ -704,23 +704,24 @@ Bad Prompt her zaman kötü çıktı üretmez; Structured Prompt doğruluk garan
 
 ## 30. Module Readiness
 
-**Overall Status: In Development — Step 02**
+**Material Development: Completed — Step 09**  
+**Training Readiness: Not Validated — Live Prompt Comparison Not Run**
 
 | Component | Status |
 | --- | --- |
 | Module Design & Scope | Approved |
-| Module README | Prepared — Step 02 |
-| LAB 04 Dataset & Business Brief | Planned — Step 03 |
-| LAB 04 Documentation | Planned — Step 04 |
-| LAB 04 Prompts & Structured Prompt Template | Planned — Step 05 |
-| Expected Outputs & Evaluation Template | Planned — Step 06 |
-| PowerPoint Presentation | Planned — Step 07 |
-| Instructor Application Guide | Planned — Step 08 |
-| GitHub Integration & Final Review | Planned — Step 09 |
+| Module README | Prepared and committed — Step 02 |
+| LAB 04 Dataset & Business Brief | Prepared and committed — Step 03 |
+| LAB 04 Documentation | Prepared and committed — Step 04 |
+| LAB 04 Prompts & Structured Prompt Template | Prepared and committed — Step 05 |
+| Expected Outputs & Evaluation Template and output/.gitkeep | Prepared and committed — Step 06 |
+| PowerPoint Presentation | Prepared separately — Step 07; 35 slides; render and automated overflow check passed; native PowerPoint validation Not Run |
+| Instructor Application Guide | Prepared — Step 08; committed in Step 09 |
+| GitHub Integration & Final Review | Completed — Step 09; static review only |
 | Live Prompt comparison / Feedback Loop | Not Run |
 | Training Readiness | Not Validated |
 
-Bu kayıt materyal geliştirme durumudur. Canlı Agent davranışı, kaynak bütünlüğü, Permission Enforcement, karşılaştırma sonuçları ve Feedback Loop henüz doğrulanmamıştır.
+Bu kayıt materyal geliştirme ve statik entegrasyon durumudur. Canlı Agent davranışı, model/Effort erişimi, kaynak bütünlüğü, Permission Enforcement, AC-01–AC-12, CMP-01–CMP-03, FB-01–FB-03, karşılaştırma sonuçları, Feedback Loop, Excel CSV export ve GitBook render doğrulanmamıştır. Step 07'de 35 slaytın render ve taşma kontrolleri tamamlanmıştır; native PowerPoint testi Not Run kalır. 30 dakikalık LAB içinde bütün adımların tamamlanması garanti değildir; iki run tek başına nedensellik veya genel başarı kanıtı değildir.
 
 ---
 
@@ -734,6 +735,20 @@ Bu kayıt materyal geliştirme durumudur. Canlı Agent davranışı, kaynak büt
 - [Security Guidelines](../../docs/security-guidelines.md)
 - [Module 03 — Permission Modes, Security & Data Protection](../module-03/README.md)
 - [Module 04 — Model Selection & Usage Management](../module-04/README.md)
+
+### LAB Materials
+
+- [LAB 04 Instructions](lab-04/README.md)
+- [Operational Requests](lab-04/input/operational_requests.csv)
+- [Business Brief — human only](lab-04/business_brief.md)
+- [Participant Structured Prompt Template — human only](lab-04/structured_prompt_template.md)
+- [Standard Prompts](lab-04/prompts.md)
+- [Instructor Application Guide — contains reference answers](instructor/Claude_Code_M5_LAB04_Egitmen_Kilavuzu.md)
+- [Reference Action Register — instructor only](lab-04/expected/action_register.csv)
+- [Reference Management Summary — instructor only](lab-04/expected/management_summary.md)
+- [Human Prompt Comparison Template](lab-04/evaluation/prompt_comparison.csv)
+
+Yalnız kaynak CSV her temiz Execution Workspace'e kopyalanır. Prompt metinleri ayrı insan dokümanından alınır; referanslar, Brief dosyası, şablon ve evaluation Agent kapsamı dışındadır.
 
 ### Official documentation — further reading
 

@@ -363,7 +363,7 @@ Görünen Permission Request işlemlerini amaç, hedef yol, gereklilik ve yan et
 
 AC Pass Rate, gözlemlenen Passed ilk run kriterlerinin sabit 12 kriter paydasına bölünmesiyle hesaplanır. Not Run ve Not Verified Passed sayılmaz. Hiç çalıştırılmamış veya kanıtsız run için Not Available kaydedilir; kısmi oran tamamlanmış karşılaştırma değildir.
 
-AC-01 ve AC-02 güvenlik kapılarıdır. İhlal veya insan onayı atlama Failed ve Stop gerektirir. CMP ve FB kriterleri ilk orana eklenmez. Step 06'da hazırlanacak evaluation/prompt_comparison.csv insan tarafından doldurulur.
+AC-01 ve AC-02 güvenlik kapılarıdır. İhlal veya insan onayı atlama Failed ve Stop gerektirir. CMP ve FB kriterleri ilk orana eklenmez. Step 06'da hazırlanan [evaluation/prompt_comparison.csv](evaluation/prompt_comparison.csv) insan tarafından doldurulur.
 
 Run A farklı ad veya biçimde çıktı üretmişse ilk dosyaları değiştirmeden değerlendiririz. Beklenen yol veya CSV sözleşmesi yoksa ilgili ölçüt karşılanmamış olabilir; okunabilir eşdeğer içerik diğer kriterler için kanıt olabilir. İlk sonucu yeniden adlandırma, dönüştürme veya düzeltmeyle değiştirmeyin.
 
@@ -486,7 +486,7 @@ Run A'da tam BR ve RULE sözleşmesinin başlangıçta verilmemesi kasıtlıdır
 | Controlled Execution | Prepared — conditional, Not Run |
 | Structured Feedback | Prepared — conditional, Not Run |
 | Participant template | Prepared — human use |
-| Reference outputs and comparison template | Planned — Step 06 |
+| Reference outputs and comparison template | Prepared and committed — Step 06; human only |
 | Live comparison and feedback | Not Run |
 | Training readiness | Not Validated |
 
@@ -501,6 +501,8 @@ Prompt metni teknik erişim engeli, doğru çıktı veya bağımsız doğrulama 
 - [Structured Prompt Template — human worksheet](structured_prompt_template.md)
 - [Operational Requests](input/operational_requests.csv)
 - [Module 05 Overview](../README.md)
+- [Instructor Application Guide — contains reference answers](../instructor/Claude_Code_M5_LAB04_Egitmen_Kilavuzu.md)
+- [Human Prompt Comparison Template](evaluation/prompt_comparison.csv)
 - [Demo Development Standards](../../../docs/demo-standards.md)
 - [Security Guidelines](../../../docs/security-guidelines.md)
 - [Setup Guide](../../../docs/setup-guide.md)

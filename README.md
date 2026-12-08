@@ -77,7 +77,7 @@ Katılımcıların programlama, Terminal veya Git bilgisine sahip olması zorunl
 | [Module 02](modules/module-02/README.md) | Claude Code Environments & Workspace Management |
 | [Module 03](modules/module-03/README.md) | Permission Modes, Security & Data Protection |
 | [Module 04](modules/module-04/README.md) | Model Selection & Usage Management |
-| Module 05 | Prompt Engineering for Agentic Workflows     |
+| [Module 05](modules/module-05/README.md) | Prompt Engineering for Agentic Workflows |
 | Module 06 | File Management & Document Processing        |
 
 ### Day 2 — Business Automation & AI-Powered Tool Development
@@ -132,7 +132,7 @@ Mimari kararların gerekçeleri, PoC bulguları ve Release Gates: [Architecture 
 
 ## Repository Structure
 
-Aşağıdaki yapı eğitim repository'sinin hedef organizasyonudur. Module 01–04 materyalleri repository'de mevcuttur; Module 05–11 aşamalı olarak eklenecektir. PowerPoint sunumları Module 01 ile tutarlı biçimde repository dışında ayrı eğitim materyali olarak dağıtılır.
+Aşağıdaki yapı eğitim repository'sinin hedef organizasyonudur. Module 01–05 materyalleri repository'de mevcuttur; Module 06–11 aşamalı olarak eklenecektir. PowerPoint sunumları Module 01 ile tutarlı biçimde repository dışında ayrı eğitim materyali olarak dağıtılır.
 
 ```text
 claude-code-business-automation/
@@ -396,11 +396,15 @@ Agent'ın Self-Validation ve Cross-Validation sonuçları bağımsız kullanıc�
 | Module 04 instructor application guide | [Prepared and committed](modules/module-04/instructor/Claude_Code_M4_LAB03_Egitmen_Kilavuzu.md) |
 | Module 04 PowerPoint | Prepared separately — 32 slides; not distributed in repository; render and automated overflow check passed in Step 07; native PowerPoint validation Not Run |
 | Module 04 integration / static review | Completed — materials only; live model comparison and Usage measurement Not Run |
-| Modules 05–11 implementation and final release | Planned / In Development |
+| Module 05 documentation, LAB 04, Business Brief, prompts, participant template, reference outputs and evaluation template | Prepared and committed |
+| Module 05 instructor application guide | [Prepared and committed](modules/module-05/instructor/Claude_Code_M5_LAB04_Egitmen_Kilavuzu.md) |
+| Module 05 PowerPoint | Prepared separately — 35 slides; not distributed in repository; render and automated overflow check passed in Step 07; native PowerPoint validation Not Run |
+| Module 05 integration / static review | Completed — materials only; live Prompt comparison and Feedback Loop Not Run |
+| Modules 06–11 implementation and final release | Planned / In Development |
 
 İlk Desktop PoC'de plan onayı ve çıktı üretimi gözlemlendi; raporlanan sayısal sonuçlar referans değerleriyle eşleşti. Ancak eğitim repository'si çalışma alanı olarak seçildiğinden Ground Truth izolasyonu doğrulanamadı. Bu çalışma bütün eğitimin Ready for Training olduğu anlamına gelmez. Release Gates için [Architecture Decisions](docs/decisions.md) incelenmelidir.
 
-Module 01 Step 13 kapsamındaki kalan teknik doğrulamalar kullanıcı kararıyla eğitim geliştirmesine devam etmek için atlanmıştır. Bu karar mevcut Release Gates'i başarılı veya kapalı olarak işaretlemez; Module 01 PoC kaydı ve ayrıntılı kabul kriterleri korunur. Module 02–04 materyallerinin statik entegrasyonunun tamamlanması da canlı eğitim kabulü anlamına gelmez. Module 03 için AC-01–AC-14, teknik Permission Enforcement ve Checkpoint / Recovery canlı ortamda doğrulanmamıştır. Module 04 için AC-01–AC-14, eğitim hesabındaki model erişimi, iki bağımsız run ve gerçek Usage / Execution Time ölçümleri canlı ortamda doğrulanmamıştır. Mevcut sentetik fixture INVALID_REQUIRED_DATA koşulunu tetiklemez.
+Module 01 Step 13 kapsamındaki kalan teknik doğrulamalar kullanıcı kararıyla eğitim geliştirmesine devam etmek için atlanmıştır. Bu karar mevcut Release Gates'i başarılı veya kapalı olarak işaretlemez; Module 01 PoC kaydı ve ayrıntılı kabul kriterleri korunur. Module 02–05 materyallerinin statik entegrasyonunun tamamlanması da canlı eğitim kabulü anlamına gelmez. Module 03 için AC-01–AC-14, teknik Permission Enforcement ve Checkpoint / Recovery canlı ortamda doğrulanmamıştır. Module 04 için AC-01–AC-14, eğitim hesabındaki model erişimi, iki bağımsız run ve gerçek Usage / Execution Time ölçümleri canlı ortamda doğrulanmamıştır. Module 04 sentetik fixture INVALID_REQUIRED_DATA koşulunu tetiklemez. Module 05 için AC-01–AC-12, CMP-01–CMP-03, FB-01–FB-03, gerçek model/Effort erişimi, Permission Enforcement, iki bağımsız run ve Feedback Loop canlı ortamda doğrulanmamıştır. Mevcut Module 05 fixture bütün veri kalitesi edge case'lerini kapsamaz.
 
 Eğitim modülleri, Live Demo içerikleri, Hands-on LAB çalışmaları ve veri setleri aşamalı olarak eklenecektir.
 
