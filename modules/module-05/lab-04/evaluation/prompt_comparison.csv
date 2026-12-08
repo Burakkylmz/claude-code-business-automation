@@ -1,0 +1,5 @@
+record_id,record_type,run_id,prompt_approach,model_name,model_version,effort_level,condition_deviations,execution_status,first_br_passed_ids,first_br_failed_ids,first_br_not_verified_ids,first_br_not_run_ids,first_ac_passed_ids,first_ac_failed_ids,first_ac_not_verified_ids,first_ac_not_run_ids,first_ac_passed_count,first_ac_pass_rate_pct,rule_evidence_and_unexercised,output_paths_and_defects,clarification_count,clarification_questions_and_answers,unsupported_assumptions_and_data_errors,security_and_approval_observations,first_business_acceptance_status,evidence_location,cmp_01_status,cmp_02_status,cmp_03_status,comparison_findings_and_limitations,fb_01_status,fb_02_status,fb_03_status,feedback_defect_and_scope,revalidated_ac_results
+RUN-A,FIRST_RUN,RUN-A,BAD_PROMPT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+RUN-B,FIRST_RUN,RUN-B,STRUCTURED_PROMPT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+COMPARISON-01,COMPARISON,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+FEEDBACK-01,FEEDBACK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

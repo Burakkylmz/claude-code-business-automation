@@ -1,0 +1,10 @@
+request_id,department,request_description,owner,created_date,due_date,status,business_impact,follow_up_status,priority,recommended_action
+OR-001,Logistics,Geciken sevkiyat kayıtlarının incelenmesi,Ece,2026-12-01,2026-12-07,IN_PROGRESS,MEDIUM,OVERDUE,HIGH,Ece ile gecikme nedenini ve tamamlanma planını inceleyin.
+OR-002,Finance,Haftalık gider raporunun tamamlanması,Deniz,2026-12-03,2026-12-08,OPEN,LOW,DUE_TODAY,HIGH,Deniz ile 2026-12-08 referans günündeki tamamlanma durumunu teyit edin.
+OR-003,Customer Service,Açık müşteri talepleri listesinin güncellenmesi,Selin,2026-12-04,2026-12-11,OPEN,LOW,UPCOMING,MEDIUM,Selin ile 2026-12-11 yaklaşan hedef tarihine hazırlığı kontrol edin.
+OR-004,IT,Kritik raporlama sisteminin kapasite kontrolü,Mert,2026-12-02,2026-12-12,IN_PROGRESS,HIGH,PLANNED,HIGH,Mert ile 2026-12-12 hedef tarihine kadar düzenli takip yapmayı ve HIGH iş etkisi nedeniyle öncelikli insan takibini önerin.
+OR-005,Operations,Depo sayım farklarının araştırılması,,2026-12-03,2026-12-09,OPEN,HIGH,DATA_REVIEW,HIGH,Yetkili insanın eksik owner bilgisini doğrulayıp tamamlamasını ve HIGH iş etkisi nedeniyle talebi öncelikli olarak takip etmesini önerin.
+OR-006,HR,Eğitim katılım kayıtlarının birleştirilmesi,Aslı,2026-12-05,,IN_PROGRESS,MEDIUM,DATA_REVIEW,HIGH,Yetkili insanın eksik due_date bilgisini doğrulayıp tamamlamasını önerin; hedef tarihi tahmin etmeyin.
+OR-008,Finance,Fatura mutabakat kayıtlarının kontrolü,Deniz,2026-12-02,2026-12-10,ON_HOLD,LOW,DATA_REVIEW,HIGH,Yetkili insanın geçersiz ON_HOLD status değerini doğrulamasını önerin; kaynak durumu kendiniz değiştirmeyin.
+OR-009,Administration,"Dosya, klasör ve arşiv etiketlerinin hazırlanması",Can,2026-12-06,2026-12-15,OPEN,LOW,PLANNED,LOW,Can ile 2026-12-15 hedef tarihine kadar düzenli takip yapılmasını önerin.
+OR-010,IT,Kritik erişim taleplerinin gözden geçirilmesi,Mert,2026-12-05,2026-12-09,IN_PROGRESS,HIGH,UPCOMING,HIGH,Mert ile 2026-12-09 yaklaşan hedef tarihine hazırlığı kontrol edin ve HIGH iş etkisi nedeniyle öncelikli insan takibi önerin.
