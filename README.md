@@ -9,15 +9,22 @@ Eğitim, yazılım geliştirme deneyimi olmayan iş profesyonellerinin Claude Co
 
 Eğitimin temel yaklaşımı, katılımcılara programlama öğretmek değil; güvenli, kontrollü ve doğrulanabilir Agentic AI Workflows oluşturma yetkinliği kazandırmaktır.
 
+> **Training Architecture:** Desktop-First, CLI-Supported, Local-First. Katılımcıların temel çalışma ortamı Claude Desktop uygulamasının Code sekmesindeki Local Session'dır. Terminal, Git komutu ve programlama bilgisi zorunlu değildir.
+
 ## Eğitim Bilgileri
 
 | Özellik            | Açıklama                                                   |
 | ------------------ | ---------------------------------------------------------- |
 | Eğitim             | Claude Code: Agentic AI Productivity & Business Automation |
 | Eğitim Süresi      | 2 Gün / 12 Saat                                            |
+| Aktif Eğitim      | 10 Saat (günde 300 dakika) |
+| Molalar | 2 Saat (günde 60 dakika) |
+| Modül Sayısı | 11 |
 | Seviye             | Beginner                                                   |
 | Hedef Kitle        | Non-Developers & Business Professionals                    |
-| Ön Koşul           | Programlama bilgisi gerektirmez                            |
+| Ön Koşul           | Programlama veya Terminal bilgisi gerektirmez |
+| Primary Environment | Claude Desktop — Code / Local |
+| Secondary Environment | Claude Code CLI — eğitmen / isteğe bağlı |
 | Eğitim Yöntemi     | Theory, Live Demo & Hands-on LAB                           |
 | Dokümantasyon Dili | Türkçe                                                     |
 | Teknik Terminoloji | English                                                    |
@@ -28,7 +35,8 @@ Eğitim sonunda katılımcıların aşağıdaki yetkinlikleri kazanması hedefle
 
 - Claude Code ve Agentic AI çalışma mantığını anlamak.
 - Traditional Chatbot ve AI Agent arasındaki farkları açıklamak.
-- Terminal ve Workspace ortamlarını kullanmak.
+- Claude Desktop Code arayüzünü ve bağımsız Local Workspace ortamını kullanmak.
+- Desktop, CLI ve Web çalışma ortamlarının farklarını anlamak.
 - Claude Code Permission Modes ve güvenlik mekanizmalarını yönetmek.
 - İş problemine uygun Claude modelini seçmek.
 - Structured Prompt ve Acceptance Criteria hazırlamak.
@@ -57,7 +65,7 @@ Bu eğitim aşağıdaki departmanlarda çalışan iş profesyonellerine yönelik
 - Business Development
 - Management
 
-Katılımcıların herhangi bir programlama dili bilmesi zorunlu değildir.
+Katılımcıların programlama, Terminal veya Git bilgisine sahip olması zorunlu değildir. Claude Code arka planda kod ve Shell komutları çalıştırabilir; katılımcıların görevi iş gereksinimlerini açıklamak, izinleri değerlendirmek ve sonuçları doğrulamaktır.
 
 ## Training Curriculum
 
@@ -66,7 +74,7 @@ Katılımcıların herhangi bir programlama dili bilmesi zorunlu değildir.
 | Module    | Topic                                        |
 | --------- | -------------------------------------------- |
 | Module 01 | Claude Code & Agentic AI Fundamentals        |
-| Module 02 | Terminal Fundamentals & Workspace Management |
+| Module 02 | Claude Code Environments & Workspace Management |
 | Module 03 | Permission Modes, Security & Data Protection |
 | Module 04 | Model Selection & Usage Management           |
 | Module 05 | Prompt Engineering for Agentic Workflows     |
@@ -82,9 +90,49 @@ Katılımcıların herhangi bir programlama dili bilmesi zorunlu değildir.
 | Module 10 | AI-Powered Business Tool Development             |
 | Module 11 | Integrated Business Automation LAB               |
 
+Ayrıntılı konu başlıkları, süreler, LAB senaryoları ve Learning Outcomes: [Training Curriculum](docs/curriculum.md).
+
+## Training Architecture
+
+| Environment | Role |
+| --- | --- |
+| Claude Desktop — Code (Local) | Temel Live Demo ve Hands-on LAB ortamı |
+| Claude Desktop — Chat | Ayrı oturumda karşılaştırmalı analiz ve Prompt uygulamaları |
+| Claude Code CLI | Eğitmen gösterimi, teknik destek ve isteğe bağlı ileri kullanım |
+| Claude Code on the Web | Alternatif Cloud Execution ortamı; zorunlu LAB gereksinimi değil |
+| Claude Cowork | Farkındalık amaçlı alternatif; temel Code ortamının yerine geçmez |
+| File Explorer, Excel, Browser | Workspace hazırlama, çıktı inceleme ve bağımsız doğrulama |
+
+```mermaid
+flowchart TD
+    A[Business User] --> B[Claude Desktop Code - Local]
+    B --> C[Configured AI Service]
+    C --> B
+    B --> D[Plan and Human Approval]
+    D --> E[Local Tools]
+    E --> F[Clean Local Workspace]
+    F --> G[Business Deliverables]
+    G --> H[Independent Human Validation]
+    I[Reference Archive] --> H
+```
+
+Local Execution, Local Inference anlamına gelmez. İlgili Prompt, dosya içeriği ve Tool Results yapılandırılmış AI hizmetine gönderilebilir. Yerel bir klasör seçmek de tek başına Sandbox veya erişim sınırı değildir.
+
+Mimari kararların gerekçeleri, PoC bulguları ve Release Gates: [Architecture Decisions](docs/decisions.md).
+
+## Documentation
+
+| Document | Purpose |
+| --- | --- |
+| [curriculum.md](docs/curriculum.md) | 2 günlük eğitim planı ve 11 modül |
+| [setup-guide.md](docs/setup-guide.md) | Desktop kurulumu, Local Session ve Smoke Test |
+| [demo-standards.md](docs/demo-standards.md) | Demo/LAB tasarımı, Execution ve Validation standartları |
+| [security-guidelines.md](docs/security-guidelines.md) | Güvenlik, veri koruma ve Permission Management |
+| [decisions.md](docs/decisions.md) | Architecture Decision Records, PoC ve Release Gates |
+
 ## Repository Structure
 
-Repository geliştirme sürecinde aşağıdaki klasör yapısı kullanılacaktır.
+Repository geliştirme sürecinde aşağıdaki hedef klasör yapısı kullanılacaktır. Module 02–11 klasörleri henüz oluşturulmuş kabul edilmemelidir; modüller aşamalı olarak eklenir.
 
 ```text
 claude-code-business-automation/
@@ -95,7 +143,8 @@ claude-code-business-automation/
 │   ├── curriculum.md
 │   ├── setup-guide.md
 │   ├── demo-standards.md
-│   └── security-guidelines.md
+│   ├── security-guidelines.md
+│   └── decisions.md
 └── modules/
     ├── module-01/
     ├── module-02/
@@ -133,7 +182,24 @@ demo-01/
 | expected/  | Beklenen sonuçlar ve doğrulama referansları          |
 | CLAUDE.md  | Gerektiğinde kullanılacak kalıcı proje talimatları   |
 
-Her demo mümkün olduğunca bağımsız çalışabilecek şekilde tasarlanacaktır.
+Bu yapı eğitim materyali ve referans arşivine aittir; doğrudan Agent'ın Execution Workspace'i olarak kullanılmaz.
+
+### Clean Local Execution Workspace
+
+File Explorer ile repository dışında ayrı bir çalışma klasörü oluşturulur. Örnek:
+
+```text
+Claude-Code-Training/
+└── module-01/
+    └── demo-01/
+        ├── input/
+        │   └── sales.csv
+        └── output/
+```
+
+Yalnızca gerekli kaynak dosyalar kopyalanır. `output/` başlangıçta boş olmalıdır. `expected/`, referans cevapları içeren README ve önceki çıktılar Agent'ın çalışma klasörüne alınmaz. Gerekli ve cevap içermeyen CLAUDE.md veya Skill dosyaları yalnızca ilgili modülde onaylanarak eklenebilir. Ayrı bir Git repository'si veya Worktree zorunlu değildir.
+
+Claude Desktop Code Local Session içerisinde yalnızca ilgili demo klasörü seçilir. Kaynak dosya bulunamazsa kapsam dışı arama yapılmaz. Ground Truth dosyaları doğrulama için ayrı tutulur; teknik erişim kontrolleri ve Permission Rules ayrıca değerlendirilir. Her bağımsız görevde yeni Session tercih edilir; kalıcı talimatlar ve Memory etkileri kontrol edilir.
 
 ## Learning Methodology
 
@@ -163,11 +229,11 @@ Eğitim boyunca AI Agent görevleri kontrollü bir çalışma yaklaşımı ile g
 flowchart TD
     A[Business Problem] --> B[Task Definition]
     B --> C[Context Gathering]
-    C --> D[Planning]
+    C --> D[Plan Mode]
     D --> E{Human Approval}
-    E -->|Approved| F[Tool Execution]
+    E -->|Approved| F[Manual Mode - Tool Execution]
     E -->|Revision Required| D
-    F --> G[Output Validation]
+    F --> G[Independent Output Validation]
     G --> H{Validation Passed?}
     H -->|No| I[Feedback and Correction]
     I --> D
@@ -196,70 +262,74 @@ Eğitim kapsamında aşağıdaki iş senaryoları ele alınabilir:
 
 ## Prerequisites
 
-Eğitime başlamadan önce aşağıdaki gereksinimlerin karşılanması önerilmektedir:
+| Tool / Capability | Requirement |
+| --- | --- |
+| [Claude Desktop](https://claude.ai/download) — Code sekmesi | Required |
+| Claude Code erişimli aktif abonelik | Required |
+| Microsoft Excel veya uyumlu Spreadsheet | Required |
+| Web Browser ve internet bağlantısı | Required |
+| Yazılabilir Local Workspace, File Explorer, metin/PDF görüntüleyici | Required capabilities |
+| Git for Windows | Recommended; normal Local Session için zorunlu değil |
+| Python 3.10+ | Recommended — Python-free portability test pending |
+| Claude Code CLI | Instructor / Optional |
+| Visual Studio Code, GitHub Account | Optional |
+| Node.js, MCP | Module-dependent; önceden doğrulanmış gereksinim |
 
-- Claude Code kurulumu
-- Claude Code erişimine sahip kullanıcı hesabı
-- Windows PowerShell veya uyumlu Terminal ortamı
-- Web Browser
-- İnternet bağlantısı
-- Excel veya uyumlu Spreadsheet uygulaması
-- Markdown dosyalarını görüntüleyebilecek bir uygulama
-
-Visual Studio Code ve Git kullanımı zorunlu değildir.
-
-Modüle özel ek gereksinimler ilgili demo dokümantasyonunda belirtilecektir.
+Docker, WSL, Anaconda ve Anthropic API Key temel eğitim için gerekli değildir. Kurumsal cihazlarda IT onayı, hesap erişimi ve güvenlik politikaları önceden kontrol edilmelidir. Ayrıntılar: [Setup Guide](docs/setup-guide.md).
 
 ## Getting Started
 
-### Option 1 — Download ZIP
+### Step 01 — Prepare the Desktop Environment
 
-GitHub üzerinden repository içeriğini indirmek için:
+[Setup Guide](docs/setup-guide.md) üzerinden Claude Desktop kurulumu, Code erişimi, Local Session, Plan / Manual seçenekleri ve Smoke Test tamamlanır. Terminal veya Git kurulumu temel katılımcı akışının şartı değildir.
+
+### Step 02 — Download Training Materials
 
 1. Repository ana sayfasını açın.
-2. Code butonuna tıklayın.
-3. Download ZIP seçeneğini seçin.
-4. ZIP dosyasını çalışma klasörünüze çıkartın.
-5. İlgili modülün README.md dosyasını inceleyin.
+2. Code > Download ZIP seçeneğini kullanın.
+3. ZIP dosyasını File Explorer ile ayıklayın ve kaynak arşivi olarak saklayın.
+4. İlgili modülün README.md ve prompts.md dosyalarını ayrı olarak inceleyin.
 
-### Option 2 — Clone Repository
+GitHub hesabı veya Git kurulumu public materyalleri indirmek için zorunlu değildir. Git Clone, eğitmenin isteğe bağlı alternatifidir.
 
-Git kullanabilen katılımcılar repository içeriğini aşağıdaki komut ile indirebilirler.
+### Step 03 — Create a Clean Local Workspace
 
-```bash
-git clone https://github.com/Burakkylmz/claude-code-business-automation.git
-```
+Repository dışında ilgili demo klasörünü File Explorer ile oluşturun. Kaynak dosyaları input altına kopyalayın; boş output klasörü hazırlayın. Referans cevapları çalışma kopyasına almayın.
 
-Repository klasörüne geçmek için:
+### Step 04 — Start Claude Desktop Code
 
-```bash
-cd claude-code-business-automation
-```
+Code sekmesinde yeni Local Session başlatın. İlgili demo klasörünü seçin, uygun modeli ve Plan Mode'u kontrol edin. Planı incelemeden iş çıktısı oluşturulmasına onay vermeyin. Plan onaylanınca Manual üzerinden kontrollü uygulamaya geçin.
+
+Module 01 materyalleri: [Module 01](modules/module-01/README.md). Modül talimatlarının Desktop uyumluluk revizyonu henüz tamamlanmamıştır; mevcut CLI adımları katılımcı gereksinimi olarak uygulanmamalıdır.
 
 ## Demo Execution Guidelines
 
-Her demo gerçekleştirilirken aşağıdaki prensipler dikkate alınmalıdır:
+1. İlgili README.md ve prompts.md dosyalarını Agent'a vermeden ayrı olarak inceleyin.
+2. İş problemini, Business Rules ve Acceptance Criteria kapsamını anlayın.
+3. File Explorer ile temiz Workspace, kaynak dosyalar ve boş output klasörünü kontrol edin.
+4. Claude Desktop Code Local Session, model ve Permission Mode seçimini doğrulayın.
+5. Karmaşık görevlerde Plan Mode ile planı inceleyin; gerekiyorsa revizyon isteyin.
+6. Plan onayından sonra Manual Mode ile uygulamaya geçin; yalnızca kapsam içindeki işlemleri onaylayın.
+7. Beklenmeyen erişim, paket kurulumu veya riskli işlemde durun ve eğitmene danışın.
+8. Fiziksel çıktı dosyalarını File Explorer, Excel veya uygun görüntüleyici ile inceleyin.
+9. Sonuçları Agent'dan ayrı olarak Acceptance Criteria ve Ground Truth ile karşılaştırın.
+10. Hataları Feedback Loop ile düzeltin, tekrar doğrulayın ve test durumlarını kaydedin.
 
-1. İlgili README.md dosyasını inceleyin.
-2. İş problemini ve Business Rules kapsamını anlayın.
-3. Kaynak dosyaları kontrol edin.
-4. prompts.md içerisindeki talimatları inceleyin.
-5. Claude Code Permission ayarlarını kontrol edin.
-6. Gerektiğinde uygulama planını değerlendirin.
-7. Riskli işlemlerden önce kullanıcı onayı alın.
-8. Üretilen çıktı dosyalarını inceleyin.
-9. Sonuçları Acceptance Criteria ile karşılaştırın.
-10. Hatalı sonuçları Feedback Loop aracılığıyla düzeltin.
+Katılımcılar Terminal komutu yazmaz. Agent'ın kullandığı kod ve Shell işlemleri izin ve güvenlik kapsamında değerlendirilir. Eğitmen gerektiğinde CLI kullanabilir.
 
 ## Security & Data Protection
 
 Eğitim kapsamında aşağıdaki güvenlik prensipleri uygulanacaktır:
 
-- Yalnızca sentetik veya eğitim amacıyla hazırlanmış veri setleri kullanılmalıdır.
+- Yalnızca sentetik veri setleri kullanılmalıdır.
 - Gerçek müşteri verileri paylaşılmamalıdır.
 - Personal Data ve Confidential Data kullanılmamalıdır.
 - API Key, Password ve Credentials repository içerisinde saklanmamalıdır.
-- Kaynak dosyalar korunmalıdır.
+- Kaynak dosyalar korunmalı, önce/sonra bağımsız bütünlük kontrolü planlanmalıdır.
+- Ground Truth ve cevap içeren dokümanlar Execution Workspace dışında tutulmalıdır.
+- Plan Mode bir Sandbox değildir; Manual Mode her işlemin ayrı onaylanacağını garanti etmez. Bypass permissions kullanılmaz.
+- Gereksiz Computer Use, browser integration, Remote Control, MCP ve ek klasör erişimleri etkinleştirilmemelidir.
+- Gerçek Production Systems üzerinde işlem yapılmamalıdır.
 - Yetkisiz dosya ve sistem işlemlerine izin verilmemelidir.
 - Least Privilege Principle uygulanmalıdır.
 - Riskli işlemler Human-in-the-Loop yaklaşımı ile değerlendirilmelidir.
@@ -280,6 +350,8 @@ Her demo kapsamında uygun doğrulama kriterleri kullanılacaktır:
 - Acceptance Criteria
 - Human Review
 
+Agent'ın Self-Validation ve Cross-Validation sonuçları bağımsız kullanıcı doğrulamasının yerine geçmez. Excel ve referans sonuçlar ayrı kontrol edilir. Eğitmen gerekirse bağımsız SHA-256 baseline ve son değer alır; Agent'ın tek Hash iddiası veya Git Status tek başına kaynak bütünlüğünü ya da erişim sınırlarını kanıtlamaz.
+
 ## Repository Development Principles
 
 - Dokümantasyon Türkçe hazırlanacaktır.
@@ -289,17 +361,38 @@ Her demo kapsamında uygun doğrulama kriterleri kullanılacaktır:
 - Demo ve LAB çalışmaları kontrollü olarak geliştirilecektir.
 - Kaynak veri setleri korunacaktır.
 - Geçici çıktılar Version Control dışında tutulacaktır.
-- Doğrulanmış referans çıktıları expected/ klasöründe paylaşılacaktır.
+- Doğrulanmış referans çıktıları expected/ klasöründe paylaşılacak, Execution Workspace dışında tutulacaktır.
+- Terminal komutları yalnızca eğitmen/isteğe bağlı teknik eklerde kullanılacaktır.
+- Ek bağımlılıklar ve Desktop özellikleri gerçek katılımcı ortamında doğrulanacaktır.
 - Her demo açık ve doğrulanabilir öğrenme hedefleri içerecektir.
 
 ## Repository Status
 
-Bu repository aktif olarak geliştirilmektedir.
+**Overall Release Status: In Development**
+
+| Component | Status |
+| --- | --- |
+| Desktop-First architecture | Accepted as training design |
+| Foundational documentation / Root README | Updated |
+| Module 01 synthetic dataset and reference outputs | Prepared |
+| Module 01 Desktop PoC | Completed with Findings |
+| Module 01 README, demo instructions and prompts | Desktop revision pending |
+| Module 01 PowerPoint | Compatibility review pending |
+| Clean Workspace rerun / independent source integrity | Pending |
+| Separate Claude Chat comparison | Not Run |
+| Python-free portability and regression tests | Not Tested |
+| Skills, MCP and Application Preview compatibility | Pending |
+| Modules 02–11 implementation and final release | Planned / In Development |
+
+İlk Desktop PoC'de plan onayı ve çıktı üretimi gözlemlendi; raporlanan sayısal sonuçlar referans değerleriyle eşleşti. Ancak eğitim repository'si çalışma alanı olarak seçildiğinden Ground Truth izolasyonu doğrulanamadı. Bu çalışma bütün eğitimin Ready for Training olduğu anlamına gelmez. Release Gates için [Architecture Decisions](docs/decisions.md) incelenmelidir.
 
 Eğitim modülleri, Live Demo içerikleri, Hands-on LAB çalışmaları ve veri setleri aşamalı olarak eklenecektir.
 
 ## Official Resources
 
+- [Claude Desktop Download](https://claude.ai/download)
+- [Claude Code Desktop Quickstart](https://code.claude.com/docs/en/desktop-quickstart)
+- [Claude Code Desktop Reference](https://code.claude.com/docs/en/desktop)
 - [Claude Code Documentation](https://code.claude.com/docs)
 - [Anthropic](https://www.anthropic.com/)
 - [Claude](https://claude.ai/)
