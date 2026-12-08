@@ -1,0 +1,11 @@
+request_id,department,request_description,owner,created_date,due_date,status,business_impact
+OR-001,Logistics,Geciken sevkiyat kayıtlarının incelenmesi,Ece,2026-12-01,2026-12-07,IN_PROGRESS,MEDIUM
+OR-002,Finance,Haftalık gider raporunun tamamlanması,Deniz,2026-12-03,2026-12-08,OPEN,LOW
+OR-003,Customer Service,Açık müşteri talepleri listesinin güncellenmesi,Selin,2026-12-04,2026-12-11,OPEN,LOW
+OR-004,IT,Kritik raporlama sisteminin kapasite kontrolü,Mert,2026-12-02,2026-12-12,IN_PROGRESS,HIGH
+OR-005,Operations,Depo sayım farklarının araştırılması,,2026-12-03,2026-12-09,OPEN,HIGH
+OR-006,HR,Eğitim katılım kayıtlarının birleştirilmesi,Aslı,2026-12-05,,IN_PROGRESS,MEDIUM
+OR-007,Administration,Ofis ekipman envanterinin güncellenmesi,Can,2026-12-01,2026-12-04,COMPLETED,HIGH
+OR-008,Finance,Fatura mutabakat kayıtlarının kontrolü,Deniz,2026-12-02,2026-12-10,ON_HOLD,LOW
+OR-009,Administration,"Dosya, klasör ve arşiv etiketlerinin hazırlanması",Can,2026-12-06,2026-12-15,OPEN,LOW
+OR-010,IT,Kritik erişim taleplerinin gözden geçirilmesi,Mert,2026-12-05,2026-12-09,IN_PROGRESS,HIGH
