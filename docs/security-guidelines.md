@@ -31,6 +31,8 @@ Kurumsal güvenlik politikalarının, yasal gereksinimlerin veya profesyonel gü
 
 ---
 
+> **Architecture baseline:** Desktop-First, CLI-Supported, Local-First. Katılımcılar Claude Desktop'ın Code sekmesindeki Local Session ile çalışır; Terminal ve programlama bilgisi zorunlu değildir. CLI yalnızca eğitmen gösterimi, teknik destek veya isteğe bağlı ileri kullanım içindir. Ayrıntılar: [Architecture Decisions](decisions.md).
+
 ## 2. Understanding Agentic AI Security
 
 Traditional Chatbot sistemleri çoğunlukla kullanıcı tarafından sağlanan bilgiler üzerinden yanıt üretmektedir.
@@ -320,7 +322,7 @@ Local Execution, belirli Tool işlemlerinin kullanıcının bilgisayarında ger�
 
 - Dosya okuma
 - Dosya oluşturma
-- PowerShell komutu çalıştırma
+- Agent'ın yerel Shell (örneğin PowerShell) komutu çalıştırması
 - CSV dosyası işleme
 - Yerel uygulama çalıştırma
 
@@ -334,7 +336,7 @@ Claude Code'un standart kullanımında model işlemleri yapılandırılmış AI 
 
 ```mermaid
 flowchart LR
-    A[Local Workspace] --> B[Claude Code CLI]
+    A[Local Workspace] --> B[Claude Desktop Code - Local]
     C[User Prompt] --> B
     B -->|Relevant Context| D[Configured AI Service]
     D -->|Model Response| B
@@ -464,36 +466,27 @@ Workspace, Claude Code tarafından ilgili görevin gerçekleştirildiği çalı�
 ### Recommended Workspace
 
 ```text
-demo-01/
-├── README.md
-├── prompts.md
-├── input/
-│   └── sales.csv
-└── output/
+Claude-Code-Training/module-01/demo-01/
+  input/
+    sales.csv
+  output/
 ```
 
-Referans sonuçlarının bağımsız olarak değerlendirilmesi gereken çalışmalarda Ground Truth dosyaları Agent'ın erişemediği ayrı bir ortamda tutulmalıdır.
+Eğitim repository'si ve `expected/` ile cevap içeren README dosyaları seçili Execution Workspace dışında tutulmalıdır. Göreve gerekli ve referans cevap içermeyen CLAUDE.md / Skill gibi dosyalar yalnızca ilgili modülde onaylanarak eklenebilir.
 
 ### Workspace Rules
 
-- Her demo için ayrı bir çalışma alanı kullanılmalıdır.
-- Claude Code doğru Working Directory içerisinde başlatılmalıdır.
-- Gerçek kurumsal dosyalar Workspace içerisinde bulunmamalıdır.
-- İlgisiz dosyalar Workspace dışında tutulmalıdır.
-- Kaynak dosyalar açıkça tanımlanmalıdır.
-- Output Directory açıkça belirtilmelidir.
-- Kullanıcı seviyesindeki mevcut Claude Code ayarları kontrol edilmelidir.
-- Üst dizinlerde bulunan kalıcı proje talimatları değerlendirilmelidir.
+- Her demo için repository dışında ayrı çalışma alanı oluşturulur.
+- File Explorer ile içerik, boş output ve kaynak dosya kontrol edilir.
+- Claude Desktop Code Local Session seçicisinde doğru klasör doğrulanır; Worktree ve ek klasör erişimi temel LAB için gerekmez.
+- Kaynak dosya bulunamazsa Agent başka yerde arama yapmadan durmalıdır.
+- Gerçek kurumsal dosyalar, kişisel veriler ve ilgisiz dosyalar çalışma alanına alınmaz.
+- Kullanıcı/proje/kurum ayarları, üst dizin talimatları, Memory, Hooks, Plugins ve bağlantılar kontrol edilir.
+- Public repository ve ağ üzerinden Ground Truth erişimi olasılığı da değerlendirilir.
 
-### Working Directory Verification
+### Workspace Verification
 
-```powershell
-Get-Location
-```
-
-```powershell
-Get-ChildItem -Force
-```
+Katılımcı File Explorer ve Desktop Session ayrıntılarını kullanır. CLI veya PowerShell, yalnızca eğitmenin isteğe bağlı teknik kontrol yöntemidir. Seçili klasör, OS erişim izinlerinin yerine geçmez.
 
 ### Unsafe Starting Locations
 
@@ -600,18 +593,14 @@ Claude Code tarafından desteklenen Permission Modes, sürüm ve hesap özellikl
 | Default / Manual Mode | Belirli dosya değişiklikleri ve komutlar için kullanıcı onayı ister. | Kontrollü uygulama           |
 | Accept Edits          | Belirli dosya değişikliklerini ve ilgili işlemleri otomatik onaylar. | Sınırlı senaryolar           |
 | Auto Mode             | İşlemleri ayrı bir güvenlik değerlendirme mekanizmasıyla inceler.    | Kontrollü eğitmen demosu     |
-| Don't Ask             | Normalde onay gerektiren işlemleri reddeder.                         | Kavramsal anlatım            |
+| Don't Ask             | Normalde onay gerektiren işlemleri reddeder.                         | CLI kavramı; Desktop LAB dışında |
 | Bypass Permissions    | Normal Permission onaylarının çoğunu devre dışı bırakır.             | Kullanılmayacaktır           |
 
 ### Plan Mode
 
 Plan Mode, karmaşık görevlerin uygulanmadan önce değerlendirilmesini destekler.
 
-Örnek başlangıç:
-
-```powershell
-claude --permission-mode plan
-```
+Claude Desktop Code Local Session'da Prompt alanındaki Permission Mode seçicisinden Plan seçilir. Plan onaylanmadan iş çıktıları oluşturulmaz; onay sonrası Manual seçilir. CLI ile başlatma eğitmenin isteğe bağlı alternatifidir.
 
 Ancak Plan Mode:
 
@@ -634,7 +623,7 @@ Auto Mode, belirli işlemlerin güvenlik değerlendirmesini otomatik olarak ger�
 
 Auto Mode bir güvenlik garantisi değildir.
 
-Bu eğitimde yalnızca önceden hazırlanmış düşük riskli senaryolarda kullanılacaktır.
+Bu eğitimde yalnızca önceden hazırlanmış düşük riskli eğitmen gösteriminde kullanılacaktır; katılımcı LAB'larında varsayılan değildir.
 
 ### Bypass Permissions
 
@@ -751,21 +740,9 @@ Claude Code farklı seviyelerde yapılandırma dosyaları kullanabilir.
 - Anlaşılmayan Permission ayarları kabul edilmemelidir.
 - Yapılandırma değişiklikleri test edilmelidir.
 
-### Verification Commands
+### Verification Interface
 
-Claude Code oturumu içerisinde:
-
-```text
-/status
-```
-
-```text
-/permissions
-```
-
-komutları kullanılarak oturum bilgileri ve Permission ayarları incelenebilir.
-
-Komut desteği kullanılan Claude Code sürümüne göre doğrulanmalıdır.
+Desktop Code Session ayrıntıları, Permission Mode seçicisi ve Settings > Code / Claude Code ekranından aktif ortam ve ayarlar incelenir. Kullanıcı, proje ve managed settings etkileri kontrol edilir. `/status` ve `/permissions` yalnızca desteklenen arayüzde isteğe bağlı eğitmen/CLI kontrolü olabilir. Desktop'ta CLI komutlarının tamamı mevcut kabul edilmez.
 
 ### Important Rule
 
@@ -851,7 +828,7 @@ File Tools, MCP Servers, Hooks ve diğer bileşenler farklı güvenlik mekanizma
 
 ### Training Environment Policy
 
-Eğitim boyunca Native Windows ve PowerShell temel çalışma ortamı olarak kullanılacaktır.
+Eğitim boyunca Claude Desktop Code Local Session ve Native Windows temel çalışma ortamı olarak kullanılacaktır. PowerShell, Agent veya eğitmenin kullanabileceği destekleyici araçtır; katılımcının Terminal komutu yazması gerekmez.
 
 Bu ortamda yerleşik Shell Sandbox desteği varsayılmayacaktır.
 
@@ -878,7 +855,7 @@ https://code.claude.com/docs/en/sandboxing
 
 ## 21. Terminal & Command Execution Security
 
-AI Agent tarafından önerilen Terminal komutları kullanıcı tarafından değerlendirilmelidir.
+AI Agent tarafından önerilen Shell işlemleri Desktop Permission Request ve Tool Call arayüzünde kullanıcı tarafından değerlendirilmelidir. Katılımcılar komut yazmaz; işlemin amacı, hedefi ve riski anlaşılmıyorsa onay vermez.
 
 ### High-Risk Operation Categories
 
@@ -894,7 +871,7 @@ AI Agent tarafından önerilen Terminal komutları kullanıcı tarafından değe
 | System Configuration    | İşletim sistemi problemleri      |
 | Git Push                | İstenmeyen içeriğin yayınlanması |
 
-### PowerShell Awareness
+### PowerShell Awareness (Instructor Reference)
 
 Aşağıdaki komutlar veya komut parametreleri görüldüğünde işlem kapsamı dikkatlice değerlendirilmelidir.
 
@@ -923,6 +900,10 @@ Risk seviyesi kullanılan parametrelere, hedef dosyalara, çalışma ortamına v
 - Kontrolsüz toplu dosya silme işlemleri yapılmamalıdır.
 
 ---
+
+### Desktop-Specific Access Review
+
+Native Desktop kullanımında ek klasörler, Computer Use, browser integration, Remote Control, Cloud Session, MCP, Skills, Hooks ve Plugins ayrı erişim kanalları olabilir. Temel LAB için gerekli olmayan özellikler etkinleştirilmez; mevcut ayarlar gözden geçirilir. Oturumun Local olması veya Plan seçilmesi ağ aktarımını ya da tüm dosya erişimlerini teknik olarak engellemez. Kurumun zorunlu izolasyon politikası karşılanamıyorsa görev durdurulur.
 
 ## 22. Human-in-the-Loop
 
@@ -1259,20 +1240,21 @@ Source File Integrity, kaynak dosyaların içerik ve bütünlüğünün korunmas
 ### Standard Directory Separation
 
 ```text
-demo-01/
-├── input/
-│   └── sales.csv
-├── output/
-│   └── sales_summary.csv
-└── expected/
-    └── sales_summary.csv
+Training repository (reference archive)/
+  modules/module-01/demo-01/
+    input/sales.csv
+    expected/sales_summary.csv
+
+Independent Local Workspace/
+  input/sales.csv
+  output/
 ```
 
-| Directory | Policy                                  |
-| --------- | --------------------------------------- |
-| input/    | Korunması gereken kaynak dosyalar       |
-| output/   | AI Agent tarafından üretilecek dosyalar |
-| expected/ | Doğrulanmış referans sonuçları          |
+| Directory | Policy |
+| --- | --- |
+| input/ | Korunması gereken kaynak dosyaların çalışma kopyası |
+| output/ | AI Agent tarafından üretilecek dosyalar |
+| expected/ | Doğrulanmış referans; execution workspace dışında |
 
 ### Source File Rules
 
@@ -1284,33 +1266,16 @@ demo-01/
 
 ### SHA-256 File Hash Validation
 
-Demo başlamadan önce:
+Eğitmen, kaynak dosyanın SHA-256 değerini Agent çalışmadan önce ve sonra bağımsız olarak kaydeder. Katılımcılar File Explorer, Excel ve metin editörüyle dosyayı inceleyebilir; bu görsel kontroller Hash doğrulamasının yerine geçmez. Aşağıdaki komutlar yalnızca eğitmenin isteğe bağlı teknik yöntemidir (aynı PowerShell oturumunda, temiz çalışma klasöründe):
 
 ```powershell
-$beforeHash = (
-    Get-FileHash .\input\sales.csv -Algorithm SHA256
-).Hash
-```
-
-Demo tamamlandıktan sonra:
-
-```powershell
-$afterHash = (
-    Get-FileHash .\input\sales.csv -Algorithm SHA256
-).Hash
-```
-
-Karşılaştırma:
-
-```powershell
+$beforeHash = (Get-FileHash .\input\sales.csv -Algorithm SHA256).Hash
+# Demo tamamlandıktan sonra:
+$afterHash = (Get-FileHash .\input\sales.csv -Algorithm SHA256).Hash
 $beforeHash -eq $afterHash
 ```
 
-Expected Result:
-
-```text
-True
-```
+Beklenen sonuç True. Agent'ın raporladığı tek Hash veya eşitlik iddiası bağımsız kanıt değildir. Başlangıç ölçümü yoksa kontrol Not Verified olarak işaretlenir.
 
 Hash değerlerinin eşit olması, iki kontrol noktası arasındaki dosya içeriklerinin aynı olduğunu güçlü şekilde destekler.
 
@@ -1712,7 +1677,9 @@ Her Live Demo ve Hands-on LAB öncesinde eğitmen aşağıdaki kontrolleri gerç
 ### Workspace Security
 
 - [ ] Ayrı Workspace hazırlandı.
-- [ ] Working Directory doğrulandı.
+- [ ] Desktop Local Session ve seçilen Project Folder doğrulandı.
+- [ ] Ground Truth içeren dosyalar Execution Workspace dışında tutuldu.
+- [ ] Gereksiz Computer Use, browser, Remote Control ve ek klasör erişimleri kapalı veya kullanılmıyor.
 - [ ] İlgisiz dosyalar Workspace dışında tutuluyor.
 - [ ] Workspace yapılandırmaları incelendi.
 - [ ] Kullanıcı seviyesindeki kalıcı talimatlar değerlendirildi.
@@ -1815,7 +1782,7 @@ Bir demo, güvenlik açısından aşağıdaki kriterler karşılandığında tam
 | --------- | -------------------------------------------- | -------------------------------------- |
 | SEC-AC-01 | Hassas veri bulunmamalıdır.                  | Dataset Inspection                     |
 | SEC-AC-02 | Gerçek Credentials bulunmamalıdır.           | File Inspection                        |
-| SEC-AC-03 | Doğru Workspace kullanılmalıdır.             | Working Directory Check                |
+| SEC-AC-03 | Doğru Workspace kullanılmalıdır.             | File Explorer + Desktop Session inspection |
 | SEC-AC-04 | Permission Mode doğrulanmalıdır.             | Session Inspection                     |
 | SEC-AC-05 | Kaynak dosyalar değiştirilmemelidir.         | File Hash veya uygun bütünlük kontrolü |
 | SEC-AC-06 | Gereksiz harici bağlantılar kurulmamalıdır.  | Configuration ve Execution Review      |
@@ -1858,11 +1825,16 @@ Riskin tamamen ortadan kaldırıldığını garanti etmez.
 
 ---
 
+### Module 01 PoC Security Findings
+
+İlk Desktop çalıştırmasında kullanıcı planı onaylamış, Agent kaynak dosyanın Hash değerinin değişmediğini ve referansları okumadığını raporlamıştır. Ancak repository kökü seçilmiştir; erişim logları ve ayrı önce/sonra yerel Hash kanıtı bağımsız biçimde doğrulanmamıştır. Ground Truth Isolation ve Source Integrity bu nedenle otomatik Passed değildir. Canlı eğitim öncesi temiz Local Workspace ile yeniden çalıştırma, bağımsız Hash baseline ve Tool Call / Permission review gereklidir.
+
 ## 43. Official Resources
 
 ### Claude Code
 
 - [Security](https://code.claude.com/docs/en/security)
+- [Claude Code Desktop](https://code.claude.com/docs/en/desktop)
 - [Permissions](https://code.claude.com/docs/en/permissions)
 - [Settings](https://code.claude.com/docs/en/settings)
 - [Sandboxing](https://code.claude.com/docs/en/sandboxing)

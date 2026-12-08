@@ -7,6 +7,8 @@ Bu eğitim, yazılım geliştirme deneyimi olmayan iş profesyonellerinin Claude
 
 Eğitim boyunca AI Agent davranışlarının anlaşılması, güvenli çalışma ortamlarının oluşturulması, iş gereksinimlerinin tanımlanması ve üretilen sonuçların doğrulanması esas alınacaktır.
 
+> **Architecture baseline:** Desktop-First, CLI-Supported, Local-First. Katılımcılar Claude Desktop'ın Code sekmesindeki Local Session ile çalışır; Terminal ve programlama bilgisi zorunlu değildir. CLI yalnızca eğitmen gösterimi, teknik destek veya isteğe bağlı ileri kullanım içindir. Ayrıntılar: [Architecture Decisions](decisions.md).
+
 ## Eğitim Bilgileri
 
 | Özellik             | Açıklama                                |
@@ -18,7 +20,9 @@ Eğitim boyunca AI Agent davranışlarının anlaşılması, güvenli çalışma
 | Modül Sayısı        | 11                                      |
 | Seviye              | Beginner                                |
 | Hedef Kitle         | Non-Developers & Business Professionals |
-| Ön Koşul            | Programlama bilgisi gerektirmez         |
+| Ön Koşul            | Programlama veya Terminal bilgisi gerektirmez |
+| Primary Environment | Claude Desktop — Code (Local) |
+| Secondary Environment | Claude Code CLI (eğitmen / isteğe bağlı) |
 | Eğitim Yöntemi      | Theory, Live Demo & Hands-on LAB        |
 | Dokümantasyon Dili  | Türkçe                                  |
 | Teknik Terminoloji  | English                                 |
@@ -59,12 +63,12 @@ Bu dağılım eğitim genelinde hedeflenen öğretim yaklaşımını temsil etme
 
 ## Günün Amacı
 
-Katılımcıların Claude Code çalışma mantığını anlaması, Terminal ve Workspace ortamlarını kullanabilmesi, AI Agent davranışlarını kontrol edebilmesi ve güvenli bir şekilde görev verebilmesi hedeflenmektedir.
+Katılımcıların Claude Code çalışma mantığını anlaması, Claude Desktop Code ve Local Workspace ortamını kullanabilmesi, AI Agent davranışlarını kontrol edebilmesi ve güvenli bir şekilde görev verebilmesi hedeflenmektedir.
 
 | Module    | Topic                                        | Duration |
 | --------- | -------------------------------------------- | -------: |
 | Module 01 | Claude Code & Agentic AI Fundamentals        |    45 dk |
-| Module 02 | Terminal Fundamentals & Workspace Management |    45 dk |
+| Module 02 | Claude Code Environments & Workspace Management |    45 dk |
 | Module 03 | Permission Modes, Security & Data Protection |    55 dk |
 | Module 04 | Model Selection & Usage Management           |    45 dk |
 | Module 05 | Prompt Engineering for Agentic Workflows     |    60 dk |
@@ -104,9 +108,9 @@ Claude Code'un çalışma mantığının, Agentic AI kavramlarının ve geleneks
 
 ### Live Demo — Sales Performance Reporting
 
-Aynı satış veri setinin Claude Chat ve Claude Code kullanılarak analiz edilmesi.
+Aynı satış veri setinin bağımsız Claude Chat ve Claude Desktop Code oturumlarında analiz edilmesi. Chat oturumuna yalnızca CSV yüklenir; Code oturumu repository dışında hazırlanmış temiz Local Workspace kullanır. Üç aşama tek Live Demo kapsamındadır; referans cevaplar Agent'a verilmez.
 
-#### Demo 01 — Claude Chat
+#### Stage 01 — Claude Chat
 
 - CSV dosyasının yüklenmesi
 - İş kurallarının tanımlanması
@@ -114,7 +118,7 @@ Aynı satış veri setinin Claude Chat ve Claude Code kullanılarak analiz edilm
 - Veri kalitesi problemlerinin belirlenmesi
 - Sonuçların yorumlanması
 
-#### Demo 02 — Claude Code
+#### Stage 02 — Claude Desktop — Code (Local)
 
 - Workspace içerisinde kaynak dosyanın incelenmesi
 - Context Gathering
@@ -124,10 +128,10 @@ Aynı satış veri setinin Claude Chat ve Claude Code kullanılarak analiz edilm
 - İş kurallarının uygulanması
 - CSV ve Markdown raporlarının oluşturulması
 
-#### Demo 03 — Output Validation
+#### Stage 03 — Independent Output Validation
 
-- Source File Integrity
-- Record Count Validation
+- Source File Integrity (eğitmen tarafından bağımsız Hash kontrolü)
+- Excel veya eşdeğer Spreadsheet ile Record Count Validation
 - Calculation Accuracy
 - Regional Sales Validation
 - Exception Report Validation
@@ -151,64 +155,63 @@ Katılımcılar:
 
 ---
 
-## Module 02 — Terminal Fundamentals & Workspace Management
+## Module 02 — Claude Code Environments & Workspace Management
 
 **Süre:** 45 dakika
 
 ### Module Objective
 
-Katılımcıların Terminal kullanımına alışması, temel dosya ve klasör işlemlerini gerçekleştirebilmesi ve Claude Code çalışma ortamını yönetebilmesi.
+Katılımcıların Claude Desktop Code arayüzünü kullanabilmesi, yerel dosya ve klasörleri yönetebilmesi, bağımsız Local Workspace seçebilmesi ve kontrollü bir oturum başlatabilmesi.
 
 ### Topics
 
-- Terminal Fundamentals
+- Claude Code CLI, Desktop & Web
+- Claude Desktop Chat, Cowork ve Code sekmelerinin farkı
 - Graphical User Interface (GUI)
-- Command Line Interface (CLI)
-- Terminal vs. GUI
-- Windows PowerShell
-- File
-- Directory
-- File Extension
-- Absolute Path
-- Relative Path
-- Working Directory
-- Workspace
-- Claude Code kurulum doğrulaması
-- Claude Code başlatma
-- Session sonlandırma
-- Temel Terminal hata mesajları
+- Basic Terminal / Command Line Interface (CLI) Awareness
+- Local vs. Cloud Execution
+- File, Directory ve File Extension
+- Absolute Path ve Relative Path
+- Working Directory ve Local Workspace
+- Windows File Explorer
+- Workspace Isolation
+- Claude Desktop kurulum ve erişim doğrulaması
+- Local Session başlatma ve sonlandırma
+- File Change Inspection
+- Application Preview (özellik ve ortam uyumluluğuna bağlı)
+- Temel dosya erişimi ve Session hata mesajları
 
-### Essential Commands
+### Interface Operations
 
-| Command            | Description                         |
-| ------------------ | ----------------------------------- |
-| `pwd`              | Mevcut çalışma dizinini görüntüleme |
-| `ls`               | Dosya ve klasörleri listeleme       |
-| `cd`               | Çalışma dizinini değiştirme         |
-| `mkdir`            | Yeni klasör oluşturma               |
-| `claude --version` | Claude Code sürümünü görüntüleme    |
-| `claude`           | Claude Code başlatma                |
-| `exit`             | Terminal oturumunu sonlandırma      |
+| Operation | Participant Approach |
+| --- | --- |
+| Workspace oluşturma | File Explorer |
+| Local Session başlatma | Claude Desktop — Code |
+| Klasör seçme | Desktop Project Folder / Environment seçici |
+| Dosya inceleme | File Explorer, Desktop file pane veya uygun uygulama |
+| Model ve Permission Mode | Desktop arayüzündeki seçiciler |
+| Oturum yönetimi | Desktop Session listesi |
+| CLI tanıtımı | Eğitmenin isteğe bağlı gösterimi; katılımcı komut yazmaz |
 
-### Hands-on LAB 01 — First Workspace
+### Hands-on LAB 01 — First Local Workspace
 
-- Yeni bir Workspace oluşturulması
-- Workspace içerisinde dosya ve klasörlerin incelenmesi
-- Claude Code oturumunun başlatılması
+- Repository dışında bağımsız bir Workspace oluşturulması
+- Kaynak dosyaların ve boş output klasörünün kontrolü
+- Claude Desktop Code içerisinde Local Session başlatılması
 - İlk doğal dil talimatının verilmesi
-- İlk çıktı dosyasının oluşturulması
-- Session sonlandırılması
+- İşlem onaylarının incelenmesi ve ilk çıktı dosyasının oluşturulması
+- Dosyanın bağımsız incelenmesi ve Session sonlandırılması
 
 ### Learning Outcomes
 
 Katılımcılar:
 
-- Terminal kullanımının amacını açıklayabilir.
-- Temel Terminal komutlarını kullanabilir.
-- File ve Directory kavramlarını ayırt edebilir.
-- Working Directory kavramını açıklayabilir.
-- Claude Code için bağımsız Workspace oluşturabilir.
-- Claude Code oturumunu başlatabilir ve sonlandırabilir.
+- Desktop, CLI ve Web çalışma ortamlarının temel farklarını açıklayabilir.
+- Local Execution ile Cloud Execution arasındaki farkı açıklayabilir.
+- File, Directory, Working Directory ve Workspace kavramlarını ayırt edebilir.
+- File Explorer üzerinden bağımsız bir Local Workspace oluşturabilir.
+- Claude Desktop Code oturumunu başlatabilir, çıktılarını inceleyebilir ve sonlandırabilir.
+- Agent tarafından kullanılan komutların amacını değerlendirebilir; komut yazmak zorunda değildir.
 
 ---
 
@@ -242,21 +245,21 @@ Claude Code tarafından gerçekleştirilen işlemlerin güvenli ve kontrollü bi
 - Personal Data
 - Confidential Data
 - Prompt Injection
-- Riskli Terminal komutları
+- Agent tarafından önerilen riskli Shell işlemleri (komut yazmadan değerlendirme)
 - Checkpointing
 - Backup
 - Recovery
-- `/permissions`
-- `/rewind`
+- Desktop Permission seçici, Session / Settings ve desteklenen Recovery seçenekleri
+- `/permissions` ve `/rewind` (yalnızca destekleniyorsa, eğitmen gösterimi)
 
 ### Permission Modes
 
-- Default Mode
-- Plan Mode
-- Accept Edits
-- Auto Mode
-- Don't Ask
-- Bypass Permissions
+- Plan (Plan Mode)
+- Manual (CLI Default Mode)
+- Accept edits (sınırlı eğitmen gösterimi)
+- Auto (uygun hesap ve kontrollü eğitmen gösterimi)
+- Don't Ask (CLI kavramı; Desktop LAB gereksinimi değil)
+- Bypass permissions (yasak; yalnızca risk farkındalığı)
 
 Permission Mode desteği, model erişimi, Claude Code sürümü ve kurum politikalarına göre değişebilir.
 
@@ -313,9 +316,8 @@ Katılımcılar:
 - Context Window
 - Usage Limits
 - Usage Consumption
-- `/model`
-- `/effort`
-- `/usage`
+- Desktop Model Selector, Effort ve Usage göstergeleri (erişime bağlı)
+- `/model`, `/effort`, `/usage` (isteğe bağlı CLI karşılıkları; katılımcı gereksinimi değil)
 
 Model aileleri, sürümleri, komutlar ve erişilebilir özellikler eğitim öncesinde güncel resmi dokümantasyon üzerinden doğrulanacaktır.
 
@@ -526,18 +528,15 @@ Claude Code çalışma oturumlarının, Context bilgilerinin ve kalıcı proje t
 - Session Continuation
 - Workspace Separation
 
-### Essential Commands
+### Desktop Session & Context Operations
 
-- `/context`
-- `/compact`
-- `/clear`
-- `/memory`
-- `/init`
-- `/resume`
-- `/status`
-- `/rewind`
+- Desktop Session listesi üzerinden yeni oturum ve önceki oturuma dönüş
+- Context kullanımını ve varsa compaction seçeneklerini inceleme
+- File Explorer veya Desktop file pane ile CLAUDE.md dosyasını inceleme
+- Auto Memory ve kullanıcı/proje talimatlarının etkisini değerlendirme
+- Desteklenen Recovery seçeneklerini inceleme
 
-Komut desteği eğitim öncesinde kullanılan Claude Code sürümüne göre doğrulanacaktır.
+CLI karşılıkları (eğitmen için isteğe bağlı): `/context`, `/compact`, `/clear`, `/memory`, `/init`, `/resume`, `/status`, `/rewind`. Desktop arayüzünde aynı komutların tamamının kullanılabilir olduğu varsayılmaz. Eğitim öncesi sürüm ve hesap özellikleri doğrulanır.
 
 ### Hands-on LAB 06 — Creating a Business Workspace with CLAUDE.md
 
@@ -662,6 +661,8 @@ Tekrar eden iş görevlerinin yeniden kullanılabilir Workflow yapılarına dön
 
 Tekrar eden satış raporlama sürecinin yeniden kullanılabilir bir Skill haline getirilmesi.
 
+Skill oluşturma ve çağırma işlemleri Desktop Local Session üzerinde önceden test edilir. MCP yalnızca eğitmen tarafından onaylı, sentetik veri kullanan, dar yetkili bir bağlantıyla gösterilir; katılımcılara kurulum veya gerçek sistem erişimi zorunlu tutulmaz.
+
 ### Workflow
 
 ```mermaid
@@ -727,6 +728,8 @@ Programlama bilgisi olmayan katılımcıların doğal dil kullanarak basit, kont
 ### Hands-on LAB 09 — Personal Expense Management Tool
 
 Doğal dil kullanılarak basit bir masraf yönetim uygulamasının geliştirilmesi.
+
+İlk uygulama için ek Runtime gerektirmeyen yerel HTML/CSS/JavaScript yaklaşımı tercih edilir. Desktop Preview veya normal Web Browser ile uygulama test edilir; Node.js veya başka bir bağımlılık ancak doğrulanmış gereksinim varsa önceden bildirilir.
 
 ### Functional Requirements
 
@@ -900,6 +903,7 @@ Eğitim boyunca aşağıdaki güvenlik prensipleri uygulanacaktır:
 Aşağıdaki konular eğitimin kapsamı dışındadır veya yalnızca farkındalık seviyesinde ele alınacaktır:
 
 - Transformer Architecture
+- Zorunlu Terminal / Git komutları ve CLI tabanlı otomasyon
 - Programming Language Syntax
 - Advanced Software Engineering
 - Advanced Git & GitHub Workflows
@@ -931,6 +935,8 @@ hedeflenmektedir.
 
 # Official Resources
 
+- [Claude Code Desktop Quickstart](https://code.claude.com/docs/en/desktop-quickstart)
+- [Claude Code Desktop Reference](https://code.claude.com/docs/en/desktop)
 - [Claude Code Documentation](https://code.claude.com/docs)
 - [Anthropic](https://www.anthropic.com/)
 - [Claude](https://claude.ai/)

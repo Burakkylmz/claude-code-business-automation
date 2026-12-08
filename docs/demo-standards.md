@@ -22,6 +22,8 @@ Bu doküman, repository içerisindeki tüm modüller için ortak referans niteli
 
 ---
 
+> **Architecture baseline:** Desktop-First, CLI-Supported, Local-First. Katılımcılar Claude Desktop'ın Code sekmesindeki Local Session ile çalışır; Terminal ve programlama bilgisi zorunlu değildir. CLI yalnızca eğitmen gösterimi, teknik destek veya isteğe bağlı ileri kullanım içindir. Ayrıntılar: [Architecture Decisions](decisions.md).
+
 ## 2. Target Audience
 
 Eğitim materyalleri yazılım geliştirme deneyimi olmayan iş profesyonelleri için hazırlanacaktır.
@@ -31,7 +33,7 @@ Demo geliştirme sürecinde aşağıdaki varsayımlar dikkate alınmalıdır:
 | Knowledge Area             | Expected Level      |
 | -------------------------- | ------------------- |
 | Programming                | Not Required        |
-| Terminal                   | Beginner            |
+| Terminal                   | Not Required        |
 | Git                        | Not Required        |
 | Artificial Intelligence    | Beginner            |
 | Prompt Engineering         | Beginner            |
@@ -408,7 +410,7 @@ Platforma özel Markdown özellikleri kullanıldığında GitHub ve GitBook uyum
 
 ### 10.3. Command Documentation
 
-Terminal komutları uygun Language Identifier ile gösterilmelidir.
+Katılımcı talimatları Desktop arayüzü, File Explorer ve Natural Language Prompts ile yazılmalıdır. Terminal komutları yalnızca eğitmen/isteğe bağlı teknik eklerde uygun Language Identifier ile gösterilmelidir. Aşağıdaki örnekler katılımcı gereksinimi değildir.
 
 Örnek:
 
@@ -439,7 +441,7 @@ JSON içeriği:
 }
 ```
 
-PowerShell komutları, Claude Code komutları ve Natural Language Prompts birbirinden açıkça ayrılmalıdır.
+PowerShell komutları, Claude Code slash commands ve Natural Language Prompts ayrı tutulmalıdır. CLI komutlarının Desktop'ta mevcut olduğu varsayılmamalıdır.
 
 ---
 
@@ -844,38 +846,25 @@ Ancak kaynak dosyaların değiştirilmesi, çoklu dosya işlemleri, harici siste
 
 ## 18. Workspace Isolation
 
-Her demo mümkün olduğunca bağımsız bir Workspace içerisinde gerçekleştirilmelidir.
+Her demo, eğitim repository'sinin dışında bağımsız bir Local Workspace içerisinde gerçekleştirilmelidir. File Explorer ile yeni klasör oluşturulur, yalnızca gerekli kaynak dosyalar kopyalanır ve boş output klasörü hazırlanır.
 
-Örnek:
-
-```powershell
-cd modules/module-01/demo-01
+```text
+Claude-Code-Training/module-01/demo-01/
+  input/
+    sales.csv
+  output/
 ```
 
-Claude Code başlatılmadan önce:
-
-```powershell
-Get-Location
-```
-
-```powershell
-Get-ChildItem -Force
-```
-
-komutları ile mevcut çalışma alanı kontrol edilmelidir.
+Claude Desktop Code > Local Session üzerinden bu demo klasörü seçilir; repository kökü veya geniş kişisel klasör seçilmez. Worktree zorunlu değildir. `expected/`, Ground Truth içeren README, önceki çıktı ve referans cevaplar çalışma kopyasına alınmaz. İlgili modülde gerekli, cevap içermeyen CLAUDE.md veya Skill dosyaları istisnadır.
 
 ### Workspace Principles
 
-- Claude Code gereksiz şekilde repository kök dizininde başlatılmamalıdır.
-- Farklı demo çalışmaları ayrı Session içerisinde gerçekleştirilebilir.
-- Önceki demo çalışmaları yeni görevleri etkilememelidir.
-- Kaynak dosyalar açıkça tanımlanmalıdır.
-- Beklenen çıktı dosyalarının konumu belirtilmelidir.
-- İlgisiz dosyalar Context içerisine dahil edilmemelidir.
-
-Working Directory kullanımı tek başına bir güvenlik sınırı oluşturmaz.
-
-Dosya erişimleri, Permission Rules ve işletim sistemi yetkileri ayrıca değerlendirilmelidir.
+- File Explorer ve Session ayrıntılarıyla doğru klasör ve başlangıç içeriği doğrulanmalıdır.
+- Kaynak veya klasör bulunamazsa Agent başka dizinde arama yapmadan durmalıdır.
+- Her bağımsız karşılaştırma için yeni Session; kullanıcı/üst dizin talimatları ve Auto Memory etkileri gözden geçirilir.
+- Output Directory açıkça belirlenir; kaynak dosyalar korunur.
+- Agent'ın Tool Call kayıtları ve Permission Requests incelenir; kapsam dışı erişim reddedilir.
+- Repo dışındaki temiz klasör, tek başına teknik izolasyon sınırı değildir; Permission Rules, OS yetkileri ve kurum politikaları ayrıca değerlendirilir.
 
 ---
 
@@ -886,13 +875,15 @@ Her demo gerçekleştirilmeden önce Claude Code Permission Mode kontrol edilmel
 | Permission Approach | Usage                                                      |
 | ------------------- | ---------------------------------------------------------- |
 | Plan Mode           | Karmaşık veya riskli görevlerin planlanması                |
-| Default Mode        | Kontrollü uygulama ve kullanıcı onayı                      |
-| Accept Edits        | Sınırları önceden belirlenmiş düşük riskli dosya işlemleri |
+| Manual (CLI Default) | Kontrollü uygulama ve kullanıcı onayı                      |
+| Accept edits        | Yalnızca sınırlı, önceden test edilmiş eğitmen gösterimi |
 | Auto Mode           | İlgili modülde kontrollü eğitmen gösterimi                 |
-| Don't Ask           | Kavramsal anlatım ve uygun kontrollü senaryolar            |
+| Don't Ask           | CLI kavramı; Desktop LAB gereksinimi değildir             |
 | Bypass Permissions  | Normal eğitim uygulamalarında kullanılmayacaktır.          |
 
 Permission Mode erişimi kullanılan Claude Code sürümüne, model erişimine ve kurum politikalarına göre değişebilir.
+
+Desktop seçicisinden Plan ile başlanır, plan incelendikten sonra Manual ile uygulamaya geçilir. Plan Mode bir Sandbox değildir; Manual modunda mevcut kurallar nedeniyle bazı işlemler ayrı onay gerektirmeyebilir. Bypass permissions kullanılmaz.
 
 ### Human Approval Gates
 
@@ -1069,7 +1060,7 @@ Claude Code'a verilen görev sırasında:
 - Modelden referans sonuçların kopyalanması istenmemelidir.
 - Çıktı üretimi sırasında Ground Truth verilerine gereksiz erişim verilmemelidir.
 
-Bağımsız değerlendirme gereken çalışmalarda `expected/` klasörü Agent'ın erişemediği ayrı bir konumda tutulmalıdır.
+Bağımsız değerlendirme gereken çalışmalarda `expected/` ve cevap içeren diğer materyaller seçili Local Workspace dışında, erişim kontrolleri değerlendirilmiş ayrı bir konumda tutulmalıdır. Public repository ve ağ erişimi üzerinden referanslara erişim riski de göz önüne alınmalıdır.
 
 Prompt içerisindeki bir yasak tek başına Ground Truth erişimini teknik olarak engellemez.
 
@@ -1175,6 +1166,8 @@ flowchart TD
 | Exception Validation     | Geçersiz kayıtların doğru raporlandığını kontrol etmek     |
 | Human Review             | İş çıktısının kullanıcı tarafından değerlendirilmesi       |
 
+Agent'ın farklı araçlarla yaptığı hesaplamalar ve dosya geri okuma, Self-Validation / Cross-Validation olarak kaydedilir. Bunlar Agent'dan bağımsız insan doğrulaması yerine geçmez. Raporlanan işlem, dosyanın gerçek içeriği veya Tool Call kanıtı olmadan kesin olarak doğrulanmış sayılmaz.
+
 ### Independent Validation
 
 Claude Code tarafından gerçekleştirilen Self-Validation, tek başına bağımsız doğrulama olarak kabul edilmemelidir.
@@ -1210,41 +1203,18 @@ Bu kontroller tek başına dosya içeriğinin değişmediğini kesin olarak kan�
 
 ### Hash-Based Validation
 
-Gerektiğinde SHA-256 File Hash kullanılacaktır.
+Katılımcılar File Explorer, metin editörü ve Excel ile temel kontrolleri yapar. İçerik değişmedi iddiasını güçlü biçimde doğrulamak için eğitmen bağımsız SHA-256 baseline ve son değer alır. Agent'ın raporladığı tek Hash, önce-sonra bağımsız doğrulama değildir.
 
-Demo başlamadan önce:
-
-```powershell
-$beforeHash = (
-    Get-FileHash .\input\sales.csv -Algorithm SHA256
-).Hash
-```
-
-Demo tamamlandıktan sonra:
+Eğitmenin isteğe bağlı PowerShell örneği (seçili temiz Workspace içinde, aynı oturumda):
 
 ```powershell
-$afterHash = (
-    Get-FileHash .\input\sales.csv -Algorithm SHA256
-).Hash
-```
-
-Sonuçları karşılaştırmak için:
-
-```powershell
+$beforeHash = (Get-FileHash .\input\sales.csv -Algorithm SHA256).Hash
+# Demo tamamlandıktan sonra:
+$afterHash = (Get-FileHash .\input\sales.csv -Algorithm SHA256).Hash
 $beforeHash -eq $afterHash
 ```
 
-Beklenen sonuç:
-
-```text
-True
-```
-
-Hash değerlerinin eşit olması, dosya içeriğinin iki kontrol noktası arasında aynı olduğunu güçlü şekilde destekler.
-
-Bu kontrol, dosyanın işlem sırasında geçici olarak değiştirilip daha sonra eski haline döndürülmediğini kanıtlamaz.
-
-SHA-256 File Hash kullanımı ile Git Repository Object Hash Algorithm birbirinden bağımsız konulardır.
+Beklenen sonuç: True. Her iki değeri ayrı kaydedin. Eşitlik yalnızca iki kontrol noktasındaki içeriğin aynı olduğunu destekler; geçici değişiklik, erişim veya veri aktarımı olmadığını kanıtlamaz. Hash kontrolü yoksa Not Verified olarak işaretlenir. Git object hash ile SHA-256 dosya hash'i farklıdır.
 
 ---
 
@@ -1382,7 +1352,9 @@ Bir demonun tekrar gerçekleştirilebilir olması için aşağıdaki bilgiler do
 
 | Information         | Description                    |
 | ------------------- | ------------------------------ |
-| Claude Code Version | Test edilen Claude Code sürümü |
+| Desktop / Code Version | Desktop sürümü ve görülebiliyorsa motor sürümü |
+| Execution Surface | Desktop Code / Local; varsa ayrı CLI gösterimi |
+| Shell / Runtime | Agent'ın kullandığı araçlar ve sürümleri |
 | Model               | Kullanılan Claude modeli       |
 | Operating System    | Kullanılan işletim sistemi     |
 | Permission Mode     | Kullanılan çalışma modu        |
@@ -1436,7 +1408,7 @@ Demo çalışmalarında gereksiz teknik bağımlılıklar oluşturulmamalıdır.
 - Bilinmeyen kaynaklardan paket veya script indirilmemelidir.
 - Kurumsal IT politikalarına uyulmalıdır.
 
-Python veya Node.js gerektiren demo çalışmalarında ilgili araçların sürüm ve kurulum gereksinimleri ayrıca dokümante edilmelidir.
+Python veya Node.js gerektiren demo çalışmalarında ilgili araçların sürüm ve kurulum gereksinimleri ayrıca dokümante edilmelidir. Module 01 PoC, Python 3.10 ve PowerShell kullanmıştır; Python olmayan cihazda test henüz yapılmamıştır. Python 3.10+ önerilir, zorunluluğu temiz ortam testi belirler. Module 10 için bağımlılıksız yerel HTML/CSS/JavaScript tercih edilir. Hiçbir katılımcı komut yazmak veya eğitim sırasında izinsiz paket yüklemek zorunda değildir.
 
 ---
 
@@ -1446,12 +1418,14 @@ Her Live Demo gerçekleştirilmeden önce eğitmen aşağıdaki hazırlıkları 
 
 ### Environment
 
-- [ ] Claude Code kurulumu doğrulandı.
-- [ ] Claude Code sürümü kaydedildi.
+- [ ] Claude Desktop ve Code sekmesi erişimi doğrulandı.
+- [ ] Desktop ve erişilebiliyorsa motor sürümü kaydedildi.
+- [ ] Local Session, Plan ve Manual seçenekleri doğrulandı.
+- [ ] Katılımcı benzeri ortamda Runtime ve bağımlılıklar doğrulandı.
 - [ ] Kullanılacak model doğrulandı.
 - [ ] Permission Mode kontrol edildi.
 - [ ] Gerekli bağımlılıklar doğrulandı.
-- [ ] Workspace hazırlandı.
+- [ ] Repository dışında temiz Workspace hazırlandı; Ground Truth dahil edilmedi.
 
 ### Demo Materials
 
@@ -1500,7 +1474,8 @@ flowchart TD
 
 ### Student Guidelines
 
-- [ ] İlgili README dosyası incelendi.
+- [ ] İlgili README dosyası Agent'a verilmeden ayrı olarak incelendi.
+- [ ] File Explorer ve Desktop Code Local Session ile doğru çalışma klasörü seçildi.
 - [ ] İş problemi anlaşıldı.
 - [ ] Kaynak dosyalar kontrol edildi.
 - [ ] Business Rules incelendi.
@@ -1558,7 +1533,8 @@ Bir demo aşağıdaki zorunlu kriterler karşılandığında tamamlanmış kabul
 
 ### Execution
 
-- [ ] Demo başarıyla gerçekleştirildi.
+- [ ] Demo Desktop Local Session üzerinde, katılımcının Terminal komutu yazması gerekmeden başarıyla gerçekleştirildi.
+- [ ] Temiz Workspace ve onaylı Runtime gereksinimleri doğrulandı.
 - [ ] Gerekli Tool Execution işlemleri doğrulandı.
 - [ ] Beklenen Deliverables oluşturuldu.
 - [ ] Uygulama adımları tekrar gerçekleştirilebilir durumda.
@@ -1655,7 +1631,7 @@ Her demo ilgili modülün Learning Objectives kapsamına uygun olmalıdır.
 | Module    | Primary Focus                  |
 | --------- | ------------------------------ |
 | Module 01 | Agentic AI Fundamentals        |
-| Module 02 | Terminal and Workspace         |
+| Module 02 | Claude Code Environments and Workspace |
 | Module 03 | Permissions and Security       |
 | Module 04 | Model Selection                |
 | Module 05 | Prompt Engineering             |
@@ -1708,6 +1684,10 @@ Bu nedenle:
 Başarılı bir test sonucu, gelecekteki tüm çalıştırmaların aynı şekilde sonuçlanacağını garanti etmez.
 
 ---
+
+### PoC Findings and Regression Requirements
+
+Module 01 Desktop PoC'de kullanıcı planı onayladı; raporlanan sayılar referansla eşleşti ve iki çıktı dosyası üretildi. Ancak repository kökü kullanıldığı için Ground Truth izolasyonu doğrulanamadı. Python olmayan cihaz testi ve ayrı Claude Chat karşılaştırması yapılmadı. Bunlar Release Readiness öncesi kapatılmalıdır. Geçersiz kayıt sayımı satır bazında yapılmalı; çoklu kural ihlali, tekrar eden ID, NaN/Infinity ve mevcut Shell ile uyumluluk ayrı test edilir. Bu Edge Case kontrolleri mevcut on kayıtlı fixture'ın Passed sonucu ile eş tutulmaz.
 
 ## 40. Official Resources
 
