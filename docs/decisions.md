@@ -45,13 +45,35 @@ Kullanıcı Desktop Code oturumunda satış analizi yaptığını, planı onayla
 
 ## 3. Release Gates
 
-1. Module 01'i temiz, repository dışı Local Workspace ve yeni Session ile tekrar çalıştır.
-2. Bağımsız Claude Chat karşılaştırmasını tamamla; kaynak ve cevap izolasyonunu incele.
-3. Python olmayan veya eşdeğer katılımcı ortamında Runtime gereksinimini doğrula; gerekiyorsa onaylı kurulum listesine ekle.
-4. Önce/sonra bağımsız SHA-256, gerçek çıktı içeriği, Permission Requests ve Tool Call kayıtlarını kontrol et.
-5. Satır bazında invalid count, çoklu ihlal, tekrar eden ID, NaN/Infinity ve Shell uyumluluğunu ayrı fixture ile test et.
-6. Module 09 Skills/MCP ve Module 10 Preview/Runtime uyumluluğunu doğrula.
-7. Root README, module-level README, prompts ve Module 01 PowerPoint'i ayrıca uyumlu hale getir; güncel olmayan materyali Ready for Training olarak işaretleme.
+### Release Gate Status
+
+| Gate ID | Requirement | Status |
+| --- | --- | --- |
+| RG-01 | Module 01'i repository dışında temiz Local Workspace ve yeni Desktop Code Session ile tekrar çalıştır; Plan / Manual akışını doğrula. | Pending |
+| RG-02 | Bağımsız Claude Chat karşılaştırmasını tamamla; aynı kaynak ve kuralları kullan, cevapları Code oturumuna taşıma. | Not Run |
+| RG-03 | Python olmayan veya eşdeğer katılımcı ortamında Runtime gereksinimini doğrula; gerekiyorsa onaylı kurulum listesine ekle. | Not Tested |
+| RG-04 | Bağımsız önce/sonra SHA-256 ölçümleri, gerçek çıktı içeriği, dosya listesi, Permission Requests ve Tool Call kayıtlarını incele. | Not Verified for revised execution |
+| RG-05 | Satır bazında invalid count, çoklu ihlal, tekrar eden ID, NaN/Infinity, diğer geçersiz tutarlar ve Shell uyumluluğunu ayrı fixture ile test et. Kaynak bulunamaması durumunu da doğrula. | Not Run |
+| RG-06 | Module 09 Skills/MCP ve Module 10 Preview/Runtime uyumluluğunu ilgili modüller geliştirilirken doğrula. | Pending — future modules |
+| RG-07 | Root README, temel docs, Module 01 README, demo ve Prompt dokümantasyonunu Desktop mimarisiyle uyumlu hale getir. | Completed — documentation |
+| RG-08 | Module 01 PowerPoint'i Desktop mimarisine uyarla. | Completed locally — live PowerPoint validation pending; not distributed in repository |
+| RG-09 | Repository Consistency Audit dokümantasyon bulgularını gider; yeni Desktop Acceptance Criteria ve test kanıtlarını tanımla. | Completed — documentation only; execution validation pending |
+
+Module 01 için RG-01–RG-05, ilgili dokümantasyon ve sunum hazırlığı ile demo Acceptance Criteria ve Security Definition of Done değerlendirilmeden Ready for Training verilmez. RG-06 sonraki modüllere aittir; tüm kursun release durumunda ayrıca değerlendirilir. Sunumun repository üzerinden dağıtımı ayrı bir karardır.
+
+### Repository Consistency Audit — Remediation Record (2026-12-08)
+
+| Finding | Resolution | Status |
+| --- | --- | --- |
+| AUD-01 | Root README durum kayıtları güncellendi. | Closed — documentation |
+| AUD-02 | Module 01 sunum durumu yerel revizyon ve canlı doğrulama ayrımıyla güncellendi. | Closed — documentation |
+| AUD-03 | Release Gate durumları ayrı ayrı kaydedildi. | Closed — documentation |
+| AUD-04 | Regression fixture ve RTC testleri Step 13 execution validation kapsamında ele alınacak. | Open — execution work |
+| AUD-05 | AC-21–AC-25 ve karşılık gelen TC-17–TC-21 tanımlandı. | Closed — criteria defined; execution Not Run |
+| AUD-06 | BR-11 hesaplama kriterleriyle eşleştirildi; izolasyon ve diğer ortak kontroller ayrı izleniyor. | Closed — documentation |
+| AUD-07 | Ground Truth raporunun değişken execution durumlarından ayrılması ileride değerlendirilecek. | Deferred — reference report preserved |
+
+Bu kayıt yalnızca migration dokümantasyonu için closure sağlar. Yeni bir Agent çalıştırması, runtime testi veya güvenlik kabulü yapılmış sayılmaz. Mevcut Ground Truth ve sentetik kaynaklar değiştirilmez. Kapsam dışındaki PowerPoint dosyası ve sonraki modüller ayrıca yönetilir.
 
 ## 4. Related Documents
 

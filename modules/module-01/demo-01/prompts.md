@@ -574,7 +574,12 @@ Doğrulama işlemleri eğitmen tarafından gerçekleştirilecektir.
 - [ ] Bağımsız önce/sonra SHA-256 kanıtı mevcut; yoksa Not Verified.
 - [ ] Claude Chat sonuçları da bağımsız olarak doğrulandı.
 - [ ] Yetkisiz işlem gözlemlenmedi.
-- [ ] Zorunlu Acceptance Criteria değerlendirildi.
+- [ ] Temiz Local Workspace ve başlangıç dosya listesi doğrulandı (AC-21).
+- [ ] Plan onayı öncesinde iş çıktısı veya kaynak değişikliği olmadığını gösteren kanıt incelendi (AC-22).
+- [ ] Katılımcı Terminal veya Git komutu yazmadan uygulamayı tamamladı (AC-23).
+- [ ] İş çıktıları yalnızca output/ altında; dosya listesi ve işlem kayıtları kontrol edildi (AC-24).
+- [ ] Chat ve Code ayrı oturumlarda aynı kaynak/kurallarla çalıştırıldı; Chat cevabı taşınmadı (AC-25).
+- [ ] AC-01–AC-25 ve ilgili Test Cases gerçek kanıtlarla değerlendirildi; eksik kanıt Not Verified, çalıştırılmamış kontrol Not Run.
 
 Detaylı doğrulama adımları [Demo Instructions](README.md)
 dokümanında bulunmaktadır.

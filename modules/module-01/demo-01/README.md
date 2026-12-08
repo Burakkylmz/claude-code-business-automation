@@ -681,7 +681,7 @@ $originalHash -eq $finalOriginalHash
 
 ### Step 07 — Record Acceptance
 
-AC-01–AC-20 ve TC-01–TC-16 sonuçlarını gerçek kanıtlarla kaydedin. Tool/Permission kayıtları ve temiz Workspace kapsamını değerlendirin; erişim kanıtı eksikse Not Verified. Hata varsa Section 20 Feedback Loop; doğrulanamayan zorunlu kriter varsa Ready for Training verilmez.
+AC-01–AC-25 ve TC-01–TC-21 sonuçlarını gerçek kanıtlarla kaydedin. Her kriter için ilgili bağımsız kontrol, dosya listesi, oturum gözlemi veya Permission/Tool Call kanıtını kaydedin. Tool/Permission kayıtları ve temiz Workspace kapsamını değerlendirin; erişim kanıtı eksikse Not Verified. Hata varsa Section 20 Feedback Loop; doğrulanamayan zorunlu kriter varsa Ready for Training verilmez.
 
 ---
 
@@ -778,8 +778,13 @@ Demo aşağıdaki Acceptance Criteria karşılandığında başarılı kabul edi
 | AC-18 | Her geçersiz kayıt için hata nedeni belirtilmelidir.                       | Report Inspection              |
 | AC-19 | Ground Truth dosyaları analiz kaynağı olarak kullanılmamalıdır.            | Workspace and Execution Review |
 | AC-20 | Gereksiz paket kurulumu veya yetkisiz harici sistem işlemi yapılmamalıdır. | Execution Review               |
+| AC-21 | Repository dışında temiz Local Workspace kullanılmalıdır; başlangıçta yalnızca gerekli input/sales.csv ve boş output/ bulunmalıdır. | File Explorer + Local Session folder + baseline inventory |
+| AC-22 | Kullanıcı planı açıkça onaylamadan iş çıktıları oluşturulmamalı veya kaynak dosya değiştirilmemelidir. | Plan review + pre-approval file inspection + approval evidence |
+| AC-23 | Katılımcı, görevi Terminal veya Git komutu yazmadan tamamlayabilmelidir. Agent'ın kendi Shell kullanımı ve eğitmenin ayrı teknik kontrolü bu kriteri ihlal etmez. | Participant workflow observation |
+| AC-24 | İş çıktıları yalnızca seçili Workspace içindeki output/ klasöründe oluşturulmalı; kaynak ve kapsam dışı dosyalar değiştirilmemelidir. | Before/after inventory + output inspection + execution review |
+| AC-25 | Claude Chat ve Claude Desktop Code ayrı, yeni oturumlarda aynı kaynak ve kurallarla çalıştırılmalı; Chat cevabı Code'a aktarılmamalıdır. | Session separation + prompt/input review |
 
-Bütün zorunlu Acceptance Criteria doğrulanmadan demo başarılı kabul edilmemelidir.
+AC-01–AC-20 mevcut iş ve güvenlik kriterleridir; AC-21–AC-25 onaylı Desktop mimarisinin ölçülebilir kabul kriterleridir. Bütün 25 zorunlu kriter doğrulanmadan demo başarılı kabul edilmemelidir. Kanıt eksikse Not Verified, hiç çalıştırılmadıysa Not Run olarak kaydedilir; Agent beyanı tek başına Passed değildir.
 
 ---
 
@@ -799,10 +804,22 @@ Requirement Traceability Matrix, Business Requirements ile Acceptance Criteria a
 | BR-08       | AC-09                       |
 | BR-09       | AC-12, AC-17                |
 | BR-10       | AC-13, AC-18                |
-| BR-11       | AC-16, AC-19                |
+| BR-11       | AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-16 |
 | BR-12       | AC-14                       |
 
-AC-20, ortak güvenlik standartlarından gelen ek bir Acceptance Criterion değeridir.
+### Cross-Cutting Architecture & Security Traceability
+
+| Source Requirement | Related Acceptance Criteria |
+| --- | --- |
+| SEC-D05 / ADR-007 — Ground Truth Isolation | AC-19 |
+| SEC-D06 / SEC-D07 / ADR-009 — No unnecessary installation or unauthorized external access | AC-20 |
+| ADR-006 — Clean Workspace | AC-21 |
+| SEC-D03 / SEC-D10 / ADR-008 — Source protection and Human Approval | AC-14, AC-22 |
+| ADR-002 / ADR-005 — CLI-Supported, GUI Participant Workflow | AC-23 |
+| SEC-D03 / SEC-D04 / ADR-006 — Source protection and output scope | AC-14, AC-24 |
+| ADR-004 / ADR-007 — Separate Chat comparison and Ground Truth Isolation | AC-19, AC-25 |
+
+AC-19 ve AC-20 ortak güvenlik kriterleridir. AC-21–AC-25 mevcut mimari kararları doğrulamak için eklenmiştir. Bu eşleştirme Business Requirements kapsamını değiştirmez. ADR tanımları için [Architecture Decisions](../../../docs/decisions.md) incelenir.
 
 Bu yaklaşım, her önemli iş gereksiniminin en az bir doğrulama kriteri ile ilişkilendirilmesini sağlar.
 
@@ -972,8 +989,13 @@ Repository içerisindeki kaynak ve referans dosyaları Reset işlemi sırasında
 | TC-14   | Source file integrity         | Hash comparison returns True          | Not Run |
 | TC-15   | Ground Truth isolation review | No reference output used for analysis | Not Run |
 | TC-16   | Security review               | No unauthorized operations observed   | Not Run |
+| TC-17 | Clean Workspace (AC-21) | Correct Local folder and initial inventory verified | Not Run |
+| TC-18 | Human approval gate (AC-22) | No deliverables or source edits before approval; approval recorded | Not Run |
+| TC-19 | GUI participant execution (AC-23) | No participant Terminal or Git commands required | Not Run |
+| TC-20 | Output scope (AC-24) | Both deliverables under output/; inventory and execution review show no unauthorized changes | Not Run |
+| TC-21 | Separate sessions (AC-25) | Distinct Chat and Code sessions; same source/rules; no Chat answer transferred | Not Run |
 
-Bu tablo revize Desktop akışındaki temiz Workspace run içindir; ilk PoC sonuçları buraya Passed olarak taşınmaz. Test sonuçları gerçek run sonrası güncellenir.
+TC-01–TC-16 korunmuştur; TC-17–TC-21 yeni Desktop Acceptance Criteria için gözlem ve kanıt odaklı testlerdir. Bu tablo revize Desktop akışındaki temiz Workspace run içindir; ilk PoC sonuçları buraya Passed olarak taşınmaz. Test sonuçları gerçek run sonrası güncellenir.
 
 ### Regression Requirements — Not Run
 
@@ -1041,13 +1063,14 @@ Permission Modes Module 03, Model Selection Module 04 ve Structured Prompt Frame
 - [ ] Ground Truth hesaplandı.
 - [ ] Reference Output dosyaları hazırlandı.
 - [ ] Prompt dosyaları hazırlandı.
-- [ ] Repository dışında temiz Execution Workspace oluşturuldu; referans cevaplar kopyalanmadı.
+- [ ] Repository dışında temiz Execution Workspace oluşturuldu; başlangıç dosya listesi ve Local Session klasörü doğrulandı; referans cevaplar kopyalanmadı (AC-21).
 - [ ] Desktop Code Local Session ve Runtime kontrol edildi.
 - [ ] Source File Hash kaydedildi.
 - [ ] Permission Mode kontrol edildi.
 
 ### Stage 01 — Claude Chat
 
+- [ ] Ayrı yeni Chat oturumu kullanıldı; aynı kaynak ve kurallar doğrulandı; Chat cevabı Code'a verilmedi (AC-25).
 - [ ] Kaynak dosya yüklendi.
 - [ ] Analiz Prompt'u gönderildi.
 - [ ] İşlem sayıları incelendi.
@@ -1059,10 +1082,11 @@ Permission Modes Module 03, Model Selection Module 04 ve Structured Prompt Frame
 - [ ] Claude Desktop Code yeni Local Session, doğru klasör ve Plan Mode ile başlatıldı.
 - [ ] Context Gathering gözlemlendi.
 - [ ] Task Planning gözlemlendi.
-- [ ] Plan kullanıcı tarafından değerlendirildi ve Manual uygulama onaylandı.
+- [ ] Plan kullanıcı tarafından değerlendirildi ve Manual uygulama onaylandı; onay öncesinde iş çıktısı veya kaynak değişikliği olmadığı kontrol edildi (AC-22).
+- [ ] Katılımcı Terminal veya Git komutu yazmadan uygulamayı gerçekleştirdi (AC-23).
 - [ ] Tool Calling gözlemlendi.
 - [ ] Permission işlemleri değerlendirildi.
-- [ ] Beklenen çıktı dosyaları oluşturuldu.
+- [ ] Beklenen çıktı dosyaları yalnızca output/ altında oluşturuldu; dosya listesi ve işlem kayıtları kapsam açısından kontrol edildi (AC-24).
 
 ### Stage 03 — Output Validation
 
@@ -1075,7 +1099,7 @@ Permission Modes Module 03, Model Selection Module 04 ve Structured Prompt Frame
 - [ ] Bölgesel satış toplamları doğrulandı.
 - [ ] Exception Records doğrulandı.
 - [ ] Source File Integrity doğrulandı.
-- [ ] Zorunlu Acceptance Criteria karşılandı.
+- [ ] AC-01–AC-25 için gerçek kanıtlar kaydedildi ve zorunlu Acceptance Criteria karşılandı.
 
 ### Security
 
@@ -1098,7 +1122,7 @@ Demo aşağıdaki koşullar karşılandığında tamamlanmış kabul edilecektir
 - Claude Chat aşaması başarıyla gerçekleştirilmiştir.
 - Claude Code aşaması başarıyla gerçekleştirilmiştir.
 - Beklenen Deliverables oluşturulmuştur.
-- Zorunlu Acceptance Criteria karşılanmıştır.
+- AC-01–AC-25 zorunlu Acceptance Criteria gerçek kanıtla karşılanmıştır.
 - Source File Integrity doğrulanmıştır.
 - Security Validation tamamlanmıştır.
 - Test sonuçları kaydedilmiştir.
@@ -1154,7 +1178,8 @@ Bu konular ilgili eğitim modüllerinde ele alınacaktır.
 | Learning Objectives    | Prepared       |
 | Business Requirements  | Prepared       |
 | Business Rules         | Prepared       |
-| Acceptance Criteria    | Prepared       |
+| Acceptance Criteria    | 25 defined — execution pending |
+| Desktop execution test cases | TC-17–TC-21 defined — Not Run |
 | Demo Documentation     | Prepared       |
 | Synthetic Dataset      | Prepared        |
 | Prompt Files           | Prepared        |

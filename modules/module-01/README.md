@@ -593,10 +593,11 @@ Modül sonunda katılımcıların aşağıdaki yetkinlikleri kazanması hedeflen
 | ------------------- | -------------- |
 | Module Overview     | Prepared       |
 | Learning Objectives | Prepared       |
-| Module Presentation | Prepared — Desktop compatibility review pending |
-| Demo Documentation  | Desktop revision prepared |
+| Module Presentation | Desktop revision completed locally — live PowerPoint validation pending; not in repository |
+| Demo Documentation  | Desktop revision completed |
 | Synthetic Dataset   | Prepared        |
-| Demo Prompts        | Desktop revision prepared — clean run pending |
+| Demo Prompts        | Desktop revision completed — clean run pending |
+| Desktop Acceptance Criteria | AC-01–AC-25 defined; validation pending |
 | Expected Outputs    | Prepared        |
 | Desktop PoC | Completed with Findings |
 | Separate Claude Chat comparison | Not Run |
@@ -606,7 +607,7 @@ Modül sonunda katılımcıların aşağıdaki yetkinlikleri kazanması hedeflen
 | Runtime portability / regression tests | Not Run |
 | Release Readiness   | In Development |
 
-2026-12-08 Desktop PoC'de kullanıcı planı onayladı ve iki çıktı üretildiği raporlandı; bildirilen sayısal değerler referansla eşleşti. Ancak repository kökü kullanıldı, ayrı Chat karşılaştırması yapılmadı, bağımsız Hash baseline/son değer ve referans erişimi doğrulanmadı. Python-free ortam ve satır bazlı sayım Edge Cases test edilmedi. Bu nedenle revize edilmiş clean run ve zorunlu Acceptance Criteria tamamlanmadan Ready for Training verilmez. Ayrıntılar: [Architecture Decisions](../../docs/decisions.md).
+2026-12-08 Desktop PoC'de kullanıcı planı onayladı ve iki çıktı üretildiği raporlandı; bildirilen sayısal değerler referansla eşleşti. Ancak repository kökü kullanıldı, ayrı Chat karşılaştırması yapılmadı, bağımsız Hash baseline/son değer ve referans erişimi doğrulanmadı. Python-free ortam ve satır bazlı sayım Edge Cases test edilmedi. Bu nedenle revize edilmiş clean run ve zorunlu AC-01–AC-25 tamamlanmadan Ready for Training verilmez. Sunumun yerel revizyonu tamamlandı; PowerPoint uygulamasında canlı sunum doğrulaması ve eğitim provası bekliyor. Sunum repository içinde dağıtılmamaktadır. Ayrıntılar: [Architecture Decisions](../../docs/decisions.md).
 
 ---
 

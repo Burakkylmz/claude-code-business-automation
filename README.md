@@ -300,7 +300,7 @@ Repository dışında ilgili demo klasörünü File Explorer ile oluşturun. Kay
 
 Code sekmesinde yeni Local Session başlatın. İlgili demo klasörünü seçin, uygun modeli ve Plan Mode'u kontrol edin. Planı incelemeden iş çıktısı oluşturulmasına onay vermeyin. Plan onaylanınca Manual üzerinden kontrollü uygulamaya geçin.
 
-Module 01 materyalleri: [Module 01](modules/module-01/README.md). Modül talimatlarının Desktop uyumluluk revizyonu henüz tamamlanmamıştır; mevcut CLI adımları katılımcı gereksinimi olarak uygulanmamalıdır.
+Module 01 materyalleri: [Module 01](modules/module-01/README.md). Modül talimatlarının Desktop uyumluluk revizyonu tamamlanmıştır. Revize akışın Clean Workspace Live Demo doğrulaması henüz gerçekleştirilmemiştir.
 
 ## Demo Execution Guidelines
 
@@ -376,8 +376,10 @@ Agent'ın Self-Validation ve Cross-Validation sonuçları bağımsız kullanıc�
 | Foundational documentation / Root README | Updated |
 | Module 01 synthetic dataset and reference outputs | Prepared |
 | Module 01 Desktop PoC | Completed with Findings |
-| Module 01 README, demo instructions and prompts | Desktop revision pending |
-| Module 01 PowerPoint | Compatibility review pending |
+| Module 01 README, demo instructions and prompts | Desktop revision completed |
+| Module 01 PowerPoint | Desktop revision completed locally; repository distribution not included, live validation pending |
+| Repository Consistency Audit | Completed with Findings — documentation remediation completed |
+| Module 01 Desktop Acceptance Criteria | 25 defined; execution validation pending |
 | Clean Workspace rerun / independent source integrity | Pending |
 | Separate Claude Chat comparison | Not Run |
 | Python-free portability and regression tests | Not Tested |
