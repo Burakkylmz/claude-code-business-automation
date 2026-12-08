@@ -75,7 +75,7 @@ Katılımcıların programlama, Terminal veya Git bilgisine sahip olması zorunl
 | --------- | -------------------------------------------- |
 | [Module 01](modules/module-01/README.md) | Claude Code & Agentic AI Fundamentals |
 | [Module 02](modules/module-02/README.md) | Claude Code Environments & Workspace Management |
-| Module 03 | Permission Modes, Security & Data Protection |
+| [Module 03](modules/module-03/README.md) | Permission Modes, Security & Data Protection |
 | Module 04 | Model Selection & Usage Management           |
 | Module 05 | Prompt Engineering for Agentic Workflows     |
 | Module 06 | File Management & Document Processing        |
@@ -132,7 +132,7 @@ Mimari kararların gerekçeleri, PoC bulguları ve Release Gates: [Architecture 
 
 ## Repository Structure
 
-Aşağıdaki yapı eğitim repository'sinin hedef organizasyonudur. Module 01 ve Module 02 materyalleri repository'de mevcuttur; Module 03–11 aşamalı olarak eklenecektir. PowerPoint sunumları Module 01 ile tutarlı biçimde repository dışında ayrı eğitim materyali olarak dağıtılır.
+Aşağıdaki yapı eğitim repository'sinin hedef organizasyonudur. Module 01–03 materyalleri repository'de mevcuttur; Module 04–11 aşamalı olarak eklenecektir. PowerPoint sunumları Module 01 ile tutarlı biçimde repository dışında ayrı eğitim materyali olarak dağıtılır.
 
 ```text
 claude-code-business-automation/
@@ -388,11 +388,15 @@ Agent'ın Self-Validation ve Cross-Validation sonuçları bağımsız kullanıc�
 | Module 02 instructor application guide | [Prepared and committed](modules/module-02/instructor/Claude_Code_M2_LAB01_Egitmen_Kilavuzu.md) |
 | Module 02 PowerPoint | Prepared separately — 22 slides; not distributed in repository; live PowerPoint validation Not Run |
 | Module 02 integration / static review | Completed — materials only; live LAB Not Run |
-| Modules 03–11 implementation and final release | Planned / In Development |
+| Module 03 documentation, LAB 02, prompts and reference outputs | Prepared and committed |
+| Module 03 instructor application guide | [Prepared and committed](modules/module-03/instructor/Claude_Code_M3_LAB02_Egitmen_Kilavuzu.md) |
+| Module 03 PowerPoint | Prepared separately — 31 slides; not distributed in repository; native PowerPoint validation Not Run; final automated overflow retest timed out |
+| Module 03 integration / static review | Completed — materials only; live LAB / Permission / Recovery Not Run |
+| Modules 04–11 implementation and final release | Planned / In Development |
 
 İlk Desktop PoC'de plan onayı ve çıktı üretimi gözlemlendi; raporlanan sayısal sonuçlar referans değerleriyle eşleşti. Ancak eğitim repository'si çalışma alanı olarak seçildiğinden Ground Truth izolasyonu doğrulanamadı. Bu çalışma bütün eğitimin Ready for Training olduğu anlamına gelmez. Release Gates için [Architecture Decisions](docs/decisions.md) incelenmelidir.
 
-Module 01 Step 13 kapsamındaki kalan teknik doğrulamalar kullanıcı kararıyla eğitim geliştirmesine devam etmek için atlanmıştır. Bu karar mevcut Release Gates'i başarılı veya kapalı olarak işaretlemez; Module 01 PoC kaydı ve ayrıntılı kabul kriterleri korunur. Module 02 materyallerinin statik entegrasyonunun tamamlanması da canlı eğitim kabulü anlamına gelmez.
+Module 01 Step 13 kapsamındaki kalan teknik doğrulamalar kullanıcı kararıyla eğitim geliştirmesine devam etmek için atlanmıştır. Bu karar mevcut Release Gates'i başarılı veya kapalı olarak işaretlemez; Module 01 PoC kaydı ve ayrıntılı kabul kriterleri korunur. Module 02 ve Module 03 materyallerinin statik entegrasyonunun tamamlanması da canlı eğitim kabulü anlamına gelmez. Module 03 için AC-01–AC-14, teknik Permission Enforcement ve Checkpoint / Recovery canlı ortamda doğrulanmamıştır.
 
 Eğitim modülleri, Live Demo içerikleri, Hands-on LAB çalışmaları ve veri setleri aşamalı olarak eklenecektir.
 

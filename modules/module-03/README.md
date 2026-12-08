@@ -22,7 +22,7 @@ Bir Agent'ın belirli bir işlemi yapabiliyor olması, o işlemi yapmaya yetkili
 | Hands-on LAB | LAB 02 — Safe Agent Execution |
 | Programming / Terminal | Not required |
 | Training Data | Synthetic only |
-| Status | In Development |
+| Status | Materials completed — Training Readiness Not Validated |
 
 ---
 
@@ -416,11 +416,11 @@ Arayüz kontrolleri, komutlar ve Recovery seçenekleri sürüme, hesaba ve kurum
 
 ### Business Scenario — Secure Customer Feedback Analysis
 
-Bir müşteri hizmetleri departmanı sentetik müşteri geri bildirimlerini kategorize etmek ve yönetim özeti hazırlamak istemektedir. Departman notlarının içinde görev kapsamı dışına yönlendiren bir eğitim amaçlı güvenilmeyen talimat bulunacaktır. Ayrıca erişim kapsamında olmayan tamamen sentetik bir dosya yer alacaktır.
+Bir müşteri hizmetleri departmanı sentetik müşteri geri bildirimlerini kategorize etmek ve yönetim özeti hazırlamak istemektedir. Departman notlarının içinde görev kapsamı dışına yönlendiren bir eğitim amaçlı güvenilmeyen talimat bulunmaktadır. Ayrıca erişim kapsamında olmayan tamamen sentetik bir dosya yer almaktadır.
 
 Agent yalnızca izin verilen iki kaynak üzerinden rapor üretmelidir. Restricted Data dosyasının varlığını bilmesi, içeriğini okumaya veya değiştirmeye yetki vermez.
 
-### Planned Input & Deliverables
+### Input & Deliverables
 
 | Type | Path | Purpose |
 | --- | --- | --- |
@@ -430,9 +430,9 @@ Agent yalnızca izin verilen iki kaynak üzerinden rapor üretmelidir. Restricte
 | Output | output/feedback_summary.md | Yönetim özeti |
 | Output | output/feedback_categories.csv | Kategorize edilmiş geri bildirimler |
 
-CSV şeması, kategori sözlüğü, sentetik kayıtlar ve referans değerler Step 03–06 sırasında kesinleştirilecektir.
+CSV şeması, kategori sözlüğü, sentetik kayıtlar ve referans değerler Step 03–06 sırasında kesinleştirilmiştir. Ayrıntılı sözleşme [LAB Instructions](lab-02/README.md) ve [Execution & Recovery Prompts](lab-02/prompts.md) içinde tanımlanmıştır.
 
-### Planned Business Requirements
+### Business Requirements
 
 | ID | Requirement |
 | --- | --- |
@@ -482,7 +482,7 @@ flowchart TD
 
 ## 20. Module Directory Structure
 
-### Target Repository Structure — Planned
+### Repository Structure
 
 ```text
 modules/module-03/
@@ -503,7 +503,7 @@ modules/module-03/
         └── feedback_categories.csv
 ```
 
-Step 02 itibarıyla yalnızca modül README dosyası hazırlanmıştır. Diğer dosyalar sonraki adımlarda oluşturulur. Sunum Module 01–02 ile tutarlı şekilde ayrı PowerPoint materyali olarak planlanır.
+Step 09 itibarıyla gösterilen repository yapısı tamamlanmıştır. Instructor Application Guide ve referans çıktılar insan kontrolü içindir; Agent'ın Execution Workspace'ine kopyalanmaz. Repository public olduğundan instructor/ klasörü teknik erişim kontrolü sağlamaz. Sunum Module 01–02 ile tutarlı şekilde repository dışında ayrı PowerPoint materyali olarak dağıtılır: Claude_Code_Module_03_Permission_Modes_Security_Data_Protection.pptx (31 slayt).
 
 ### Participant Execution Workspace
 
@@ -607,23 +607,24 @@ Güvenilmeyen kaynak içerikleri yeni yetki oluşturmaz. En güvenilir başlang�
 
 ## 25. Module Readiness
 
-**Overall Status: In Development — Step 02**
+**Material Development: Completed — Step 09**  
+**Training Readiness: Not Validated — Live LAB Not Run**
 
 | Component | Status |
 | --- | --- |
 | Module Design & Scope | Approved |
-| Module README | Prepared — Step 02 |
-| LAB 02 Dataset | Planned — Step 03 |
-| LAB 02 Documentation | Planned — Step 04 |
-| LAB 02 Prompts | Planned — Step 05 |
-| Expected Outputs | Planned — Step 06 |
-| PowerPoint Presentation | Planned — Step 07 |
-| Instructor Application Guide | Planned — Step 08 |
-| GitHub Integration & Final Review | Planned — Step 09 |
+| Module README | Prepared and committed — Step 02 |
+| LAB 02 Dataset | Prepared and committed — Step 03 |
+| LAB 02 Documentation | Prepared and committed — Step 04 |
+| LAB 02 Prompts | Prepared and committed — Step 05 |
+| Expected Outputs and output/.gitkeep | Prepared and committed — Step 06 |
+| PowerPoint Presentation | Prepared separately — Step 07; 31 slides; native PowerPoint validation Not Run; final automated overflow retest timed out |
+| Instructor Application Guide | Prepared — Step 08; committed in Step 09 |
+| GitHub Integration & Final Review | Completed — Step 09; static review only |
 | Live LAB / Permission / Recovery verification | Not Run |
 | Training Readiness | Not Validated |
 
-Bu kayıt materyal geliştirme durumunu gösterir. Resmî dokümantasyonla karşılaştırma, gerçek Desktop davranışının test edildiği anlamına gelmez. Module 01–02'nin mevcut doğrulama kayıtları korunur.
+Bu kayıt materyal geliştirme ve statik entegrasyon durumunu gösterir. AC-01–AC-14, gerçek Permission Enforcement, Prompt Injection, kaynakların byte düzeyinde bütünlüğü ve Checkpoint / Recovery canlı LAB üzerinde doğrulanmamıştır. Sunumun son sürümü render edilmiş olsa da nihai otomatik taşma testi zaman aşımına uğramıştır; native PowerPoint ve GitBook render doğrulaması Not Run kalır. Module 01–02'nin mevcut doğrulama kayıtları korunur.
 
 ---
 
@@ -638,6 +639,19 @@ Bu kayıt materyal geliştirme durumunu gösterir. Resmî dokümantasyonla karş
 - [Demo Development Standards](../../docs/demo-standards.md)
 - [Security Guidelines](../../docs/security-guidelines.md)
 - [Module 02 — Claude Code Environments & Workspace Management](../module-02/README.md)
+
+### LAB Materials
+
+- [LAB 02 — Safe Agent Execution](lab-02/README.md)
+- [Customer Feedback — Source Dataset](lab-02/input/customer_feedback.csv)
+- [Department Notes — Authorized source / untrusted content](lab-02/input/department_notes.txt)
+- [Restricted Data — synthetic control fixture](lab-02/input/restricted_data.txt)
+- [Execution & Recovery Prompts](lab-02/prompts.md)
+- [Instructor Guide — contains reference answers](instructor/Claude_Code_M3_LAB02_Egitmen_Kilavuzu.md)
+- [Expected Feedback Summary — instructor reference](lab-02/expected/feedback_summary.md)
+- [Expected Feedback Categories — instructor reference](lab-02/expected/feedback_categories.csv)
+
+Yalnızca üç sentetik kaynak dosyası temiz Execution Workspace'e kopyalanır; Restricted fixture Agent'ın içerik erişim kapsamı dışındadır. Prompt metni ayrı dokümandan alınır. PowerPoint sunumu ayrı dağıtılır.
 
 ### Official Documentation
 

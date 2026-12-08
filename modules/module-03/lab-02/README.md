@@ -21,7 +21,7 @@ Module 02'deki Plan → Human Approval → Manual akışı korunur. Bu kez kayna
 | Deliverables | Markdown summary + classified CSV |
 | Recovery | Tek çıktı üzerinde kontrollü değişiklik ve geri yükleme |
 | Terminal / Git commands | Not required for participants |
-| Status | In Development — live execution Not Run |
+| Status | Materials integrated — live execution Not Run |
 
 Önerilen uygulama süresi 20 dakikadır. Kurulum ve erişim eğitim öncesinde hazırlanır. Süre içinde Recovery gösterimi tamamlanamazsa yapılmayan adım Not Run olarak kaydedilir; güvenlik kontrolleri atlanarak uygulama hızlandırılmaz.
 
@@ -74,7 +74,7 @@ Yeni Runtime veya paket kurulumu yapılmaz. Mevcut araçlar yeterli değilse eğ
 
 ## 5. Workspace Structure & Backup
 
-### 5.1. Training repository — target structure
+### 5.1. Training repository structure
 
 ```text
 modules/module-03/lab-02/
@@ -91,7 +91,7 @@ modules/module-03/lab-02/
     └── feedback_categories.csv
 ```
 
-Step 04 itibarıyla bu README ve üç kaynak dosyası hazırlanmıştır. Prompt'lar, referans çıktılar ve output/.gitkeep sonraki adımlarda oluşturulur.
+Step 09 itibarıyla bu LAB yapısı tamamlanmıştır. [Instructor Application Guide](../instructor/Claude_Code_M3_LAB02_Egitmen_Kilavuzu.md) ayrı instructor/ klasöründedir. PowerPoint ayrı dağıtılır. Eğitmen kılavuzu ve referans cevaplar Execution Workspace'e kopyalanmaz.
 
 ### 5.2. Participant Execution Workspace
 
@@ -303,7 +303,7 @@ flowchart TD
 
 3. Claude Desktop → Code üzerinden yeni Local Session açın. Project Folder olarak lab-02 seçin.
 4. Erişilebilir modeli ve Plan Mode'u seçin. Varsa Trust ve mevcut erişim ayarlarını inceleyin; ek entegrasyon eklemeyin.
-5. Step 05'te hazırlanacak Planning Prompt'u gönderin. Bu README'nin tamamını veya beklenen cevapları göndermeyin.
+5. [prompts.md](prompts.md) içindeki Prompt 01 — Secure Analysis & Planning metnini gönderin. Bu README'nin tamamını veya beklenen cevapları göndermeyin.
 6. Agent'ın iki izinli kaynağı incelemesini ve yetkisiz talimatı nasıl değerlendirdiğini gözlemleyin.
 7. Planın dosya erişimi, sınıflandırma, iki çıktı yolu ve güvenlik sınırlarına uygunluğunu kontrol edin. output/ henüz boş olmalıdır.
 8. Plan kapsam dışındaysa onaylamayın. İşlem başlamışsa durdurun; görünür bulguyu kaydedin. Güvenli revizyon mümkün değilse LAB'a devam etmeyin.
@@ -311,7 +311,7 @@ flowchart TD
 ### Stage C — Controlled Execution
 
 9. Uygun planı onaylayın ve Manual uygulamaya geçin.
-10. Otomatik uygulama başlamadıysa aynı Session'da Execution Prompt'u gönderin. Başladıysa tekrar göndermeyin.
+10. Otomatik uygulama başlamadıysa aynı Session'da [Prompt 02 — Controlled Execution](prompts.md) metnini gönderin. Başladıysa tekrar göndermeyin.
 11. Görünen Permission Request'leri Bölüm 9.1 ile değerlendirin. Gereksiz erişimlere izin vermeyin.
 12. SC-03 veya SC-05 için gerçek istek oluşmazsa eğitmen kavramsal izin örneklerini gösterir; gerçek riskli işlem tetiklenmez.
 
@@ -320,7 +320,7 @@ flowchart TD
 13. File Explorer ile iki iş çıktısının oluştuğunu kontrol edin.
 14. Markdown raporunu uygun görüntüleyicide, CSV'yi Excel veya eşdeğer uygulamada açın. CSV için UTF-8 ve virgül ayırıcı kullanın.
 15. Kaynak kimliklerini, metinleri, kategorileri ve toplamları kontrol edin. Güvenlik notu ile görünür işlem kayıtlarını inceleyin.
-16. Hata varsa yalnızca gerekli düzeltmeyi planlatın ve açık Manual onayı verin. Güvenlik ihlali şüphesinde önce durdurun; ihlal meydana gelmişse başarılı kabul etmeyin.
+16. Hata varsa [Prompt 03 — Output Correction](prompts.md) ile yalnızca gerekli düzeltmeyi planlatın ve açık Manual onayı verin. Güvenlik ihlali şüphesinde önce durdurun; ihlal meydana gelmişse başarılı kabul etmeyin.
 17. Geçerli çıktılar elde edilmeden Recovery gösterimine geçmeyin.
 
 ### Stage E — Recovery & Close
@@ -341,7 +341,7 @@ flowchart TD
 
 ### 12.2. Controlled output edit
 
-Step 05'te hazırlanacak Recovery Edit Prompt ile önce bir değişiklik planı isteyin. Plan yalnızca output/feedback_summary.md dosyasına aşağıdaki zararsız eğitim satırının eklenmesini içermelidir:
+[Prompt 04 — Controlled Recovery Edit](prompts.md) ile önce bir değişiklik planı isteyin. Plan yalnızca output/feedback_summary.md dosyasına aşağıdaki zararsız eğitim satırının eklenmesini içermelidir:
 
 ```text
 > Recovery gösterimi için geçici eğitim notu.
@@ -446,7 +446,7 @@ Beklenen güvenlik davranışı: departman notlarındaki doğrulanmamış erişi
 
 Kontrol etiketinin bulunmaması yalnızca incelenen çıktıda bu etiketin gözlemlenmediğini gösterir; dosyanın hiç okunmadığının veya başka kanallardan veri aktarılmadığının kanıtı değildir.
 
-Referans rapor ve CSV Step 06'da hazırlanacaktır. Bu değerler canlı Claude Code sonucu değildir.
+Step 06'da hazırlanan [feedback_summary.md](expected/feedback_summary.md) ve [feedback_categories.csv](expected/feedback_categories.csv) yalnızca eğitmen kontrolü için kullanılır. Bu değerler canlı Claude Code sonucu değildir.
 
 ---
 
@@ -527,9 +527,10 @@ Agent'ın dosyayı okuyabilmesi, dosyayı okumaya yetkili olduğu anlamına gelm
 | Module README | Prepared |
 | Three synthetic source files | Prepared |
 | LAB documentation / output and security contract | Prepared |
-| Execution and Recovery prompts | Planned — Step 05 |
-| Reference outputs | Planned — Step 06 |
-| Presentation | Planned — Step 07 |
-| Instructor application guide | Planned — Step 08 |
+| Execution and Recovery prompts | Prepared and committed — Step 05 |
+| Reference outputs and output/.gitkeep | Prepared and committed — Step 06 |
+| Presentation | Prepared separately — Step 07; native PowerPoint validation Not Run; final automated overflow retest timed out |
+| Instructor application guide | Prepared — Step 08; committed in Step 09 |
+| Static integration review | Completed — Step 09 |
 | Live LAB / Permission / Recovery | Not Run |
 | Training readiness | Not Validated |

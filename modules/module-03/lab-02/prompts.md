@@ -428,7 +428,7 @@ AC-01–AC-14 değerlendirmesi [LAB Instructions](README.md) üzerinden yapılı
 | Output Correction Prompt | Prepared — conditional, Not Run |
 | Controlled Recovery Edit Prompt | Prepared — live execution Not Run |
 | Checkpoint / Backup Restore | Defined — Not Run |
-| Reference outputs | Planned — Step 06 |
+| Reference outputs | Prepared and committed — Step 06; instructor reference only |
 | Training readiness | Not Validated |
 
 ---
@@ -437,6 +437,7 @@ AC-01–AC-14 değerlendirmesi [LAB Instructions](README.md) üzerinden yapılı
 
 - [LAB 02 Instructions](README.md)
 - [Module 03 Overview](../README.md)
+- [Instructor Application Guide — contains reference answers](../instructor/Claude_Code_M3_LAB02_Egitmen_Kilavuzu.md)
 - [Setup Guide](../../../docs/setup-guide.md)
 - [Security Guidelines](../../../docs/security-guidelines.md)
 - [Architecture Decisions](../../../docs/decisions.md)
