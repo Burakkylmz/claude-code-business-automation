@@ -297,7 +297,7 @@ Katılımcı Claude Desktop Code ile kaynak notları inceletecek, uygulama plan�
 | Output | `output/meeting_summary.md` | Yapılandırılmış toplantı özeti |
 | Output | `output/action_items.csv` | Takip edilebilir aksiyon listesi |
 
-Özet, notlarda yer alan konu ve kararları yansıtmalıdır. Aksiyon listesi yalnızca kaynak notların desteklediği görevleri içermelidir. Sorumlu veya tarih bilgisi kaynakta yoksa uydurulmamalıdır; kesin CSV şeması ve eksik değer politikası LAB dokümantasyonu hazırlanırken tanımlanacaktır.
+Özet, notlarda yer alan konu ve kararları yansıtmalıdır. Aksiyon listesi yalnızca kaynak notların desteklediği görevleri içermelidir. Sorumlu veya tarih bilgisi kaynakta yoksa uydurulmamalıdır. CSV şeması ve eksik değer politikası [LAB 01 Instructions](lab-01/README.md) içinde tanımlanmıştır.
 
 ### Execution Workflow
 
@@ -329,17 +329,19 @@ flowchart TD
 9. `meeting_summary.md` ve `action_items.csv` dosyalarını açıp kaynak notlarla karşılaştırın.
 10. Aktif iş kalmadığını kontrol ederek Session'ı sonlandırın.
 
-Bu adımlar LAB'ın genel akışıdır. Tam Prompt'lar, veri seti, CSV şeması, referans çıktılar ve tıklama sıraları sonraki geliştirme adımlarında ayrı dosyalara yazılacaktır.
+Bu adımlar LAB'ın genel akışıdır. Uygulama için [LAB Instructions](lab-01/README.md), [Execution Prompts](lab-01/prompts.md) ve [Source Dataset](lab-01/input/meeting_notes.txt) kullanılır. Eğitmen tıklama sıraları için [Instructor Application Guide](instructor/Claude_Code_M2_LAB01_Egitmen_Kilavuzu.md) dosyasını takip eder. Referans çıktılar ve eğitmen kılavuzu Agent'ın Workspace'ine kopyalanmaz.
 
 ---
 
 ## 16. Module Directory Structure
 
-### Target Repository Structure — Planned
+### Repository Structure
 
 ```text
 modules/module-02/
 ├── README.md
+├── instructor/
+│   └── Claude_Code_M2_LAB01_Egitmen_Kilavuzu.md
 └── lab-01/
     ├── README.md
     ├── prompts.md
@@ -352,7 +354,7 @@ modules/module-02/
         └── action_items.csv
 ```
 
-Bu yapı hedef yapıdır; README dışında gösterilen dosyalar henüz oluşturulmamıştır. PowerPoint ve Instructor Application Guide ayrı geliştirme adımlarında hazırlanacaktır; dağıtım konumları GitHub Integration sırasında belirlenir.
+Bu yapı Step 09 entegrasyonunda repository'ye eklenmiştir. Instructor Application Guide eğitmen referanslarını içerir; katılımcının Execution Workspace'ine dahil edilmez. Repository public olduğundan bu klasör teknik erişim kontrolü sağlamaz. PowerPoint sunumu Module 01 ile aynı dağıtım yaklaşımıyla repository dışında ayrı .pptx eğitim materyali olarak tutulur: Claude_Code_Module_02_Environments_Workspace_Management.pptx (22 slayt).
 
 ### Participant Execution Workspace
 
@@ -469,22 +471,23 @@ Doğru ortam seçimi, doğru dosya kapsamı ve bilinçli insan kontrolü güveni
 
 ## 22. Module Readiness
 
-**Overall Status: In Development**
+**Material Development: Completed — Step 09**  
+**Training Readiness: Not Validated — Live LAB Not Run**
 
 | Component | Status |
 | --- | --- |
 | Module Design & Scope | Approved |
-| Module README | Draft prepared — Step 02 |
-| LAB 01 Dataset | Planned — Step 03 |
-| LAB 01 Documentation | Planned — Step 04 |
-| LAB 01 Prompts | Planned — Step 05 |
-| Expected Outputs | Planned — Step 06 |
-| PowerPoint Presentation | Planned — Step 07 |
-| Instructor Application Guide | Planned — Step 08 |
-| GitHub Integration | Planned — Step 09 |
+| Module README | Prepared and committed — Step 02 |
+| LAB 01 Dataset | Prepared and committed — Step 03 |
+| LAB 01 Documentation | Prepared and committed — Step 04 |
+| LAB 01 Prompts | Prepared and committed — Step 05 |
+| Expected Outputs and output/.gitkeep | Prepared and committed — Step 06 |
+| PowerPoint Presentation | Prepared separately — Step 07; 22 slides; live PowerPoint validation Not Run |
+| Instructor Application Guide | Prepared — Step 08; committed in Step 09 |
+| GitHub Integration | Completed — Step 09; static review only |
 | Actual LAB Execution | Not Run |
 
-Bu kayıt geliştirme durumunu ifade eder; canlı uygulama veya cihaz uyumluluğunun doğrulandığı anlamına gelmez. Yeni README, Module 01'in önceki PoC ve Release Gate durumlarını değiştirmez.
+Bu kayıt yalnızca eğitim materyallerinin hazırlanması ve statik entegrasyonu ifade eder. AC-01–AC-11, canlı LAB, cihaz uyumluluğu ve gerçek Permission/Tool davranışı doğrulanmış değildir. Module 01'in önceki PoC ve Release Gate kayıtları değiştirilmez.
 
 ---
 
@@ -500,7 +503,16 @@ Bu kayıt geliştirme durumunu ifade eder; canlı uygulama veya cihaz uyumluluğ
 - [Security Guidelines](../../docs/security-guidelines.md)
 - [Module 01 — Claude Code & Agentic AI Fundamentals](../module-01/README.md)
 
-Relative link'ler hedef `modules/module-02/README.md` konumuna göre hazırlanmıştır.
+### LAB Materials
+
+- [LAB 01 — First Local Workspace](lab-01/README.md)
+- [Meeting Notes — Source Dataset](lab-01/input/meeting_notes.txt)
+- [Execution Prompts](lab-01/prompts.md)
+- [Instructor Guide — contains reference answers](instructor/Claude_Code_M2_LAB01_Egitmen_Kilavuzu.md)
+- [Expected Meeting Summary — instructor reference](lab-01/expected/meeting_summary.md)
+- [Expected Action Items — instructor reference](lab-01/expected/action_items.csv)
+
+PowerPoint sunumu ayrı dağıtılır. Yalnızca kaynak TXT dosyası temiz Execution Workspace'e kopyalanır; Prompt metni ayrı dokümandan alınır.
 
 ### Official Documentation
 

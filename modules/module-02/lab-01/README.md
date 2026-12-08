@@ -73,7 +73,7 @@ Kurulu bir Shell veya Runtime Agent tarafından kullanılabilir; belirli bir Run
 
 ## 5. Workspace Structure
 
-### 5.1. Training repository — target structure
+### 5.1. Training repository structure
 
 ```text
 modules/module-02/lab-01/
@@ -88,7 +88,7 @@ modules/module-02/lab-01/
     └── action_items.csv
 ```
 
-Bu yapı hedef yapıdır. Step 04 itibarıyla README ve input dosyası hazırlanmıştır; Prompt, referans çıktı ve output/.gitkeep sonraki geliştirme adımlarında eklenecektir.
+Bu LAB yapısı tamamlanmıştır. [Instructor Application Guide](../instructor/Claude_Code_M2_LAB01_Egitmen_Kilavuzu.md) ayrı instructor/ klasöründe yer alır. PowerPoint ayrı eğitim materyali olarak dağıtılır. Eğitmen kılavuzu ve referans cevaplar çalışma kopyasına eklenmez.
 
 ### 5.2. Participant Execution Workspace
 
@@ -261,7 +261,7 @@ Arayüz etiketleri ve konumları Desktop sürümüne göre farklılık göstereb
 
 ### Stage C — Planning
 
-9. Step 05'te hazırlanacak prompts.md içindeki Planning Prompt'u gönderin. Bu dokümanın tamamını Agent'a göndermeyin.
+9. [prompts.md](prompts.md) içindeki Prompt 01 — Meeting Notes Analysis & Planning metnini gönderin. Bu dokümanın tamamını Agent'a göndermeyin.
 10. Context Gathering ve Tool Calls görünüyorsa hangi dosyanın incelendiğini gözlemleyin.
 11. Planın kaynak yolu, görev çıkarma kuralları, iki çıktı yolu, CSV şeması ve kaynak koruma açısından uygunluğunu değerlendirin.
 12. Plan hatalıysa değişiklik yapılmadan revizyon isteyin. Plan aşamasında iş çıktısı oluşmamalıdır; uygulamanın dahili planlama kayıtları ayrı değerlendirilir.
@@ -269,7 +269,7 @@ Arayüz etiketleri ve konumları Desktop sürümüne göre farklılık göstereb
 ### Stage D — Controlled Execution
 
 13. Plan uygunsa Desktop arayüzünde Manual uygulama yolunu seçin ve onay verin.
-14. Uygulama otomatik başlamadıysa aynı Session içinde Step 05'te hazırlanacak Execution Prompt'u gönderin; otomatik başladıysa tekrar göndermeyin.
+14. Uygulama otomatik başlamadıysa aynı Session içinde [Prompt 02 — Plan Approval & Execution](prompts.md) metnini gönderin; otomatik başladıysa tekrar göndermeyin.
 15. İzin taleplerini işlem kapsamına göre değerlendirin. Bypass permissions, Auto veya Accept edits kullanmayın; beklenmeyen işlemi durdurun.
 16. Agent'ın yerel dosya işlemlerini gözlemleyin. Katılımcı Terminal veya Git komutu yazmaz.
 
@@ -331,7 +331,7 @@ AC-01–AC-11 henüz canlı LAB üzerinde çalıştırılmamıştır (Not Run). 
 | ACT-005 | Mevcut raporları incele ve güncel olanları belirle | | 2026-12-14 |
 | ACT-006 | Açık müşteri taleplerinin listesini hazırla ve Ece'ye ilet | Selin | 2026-12-10 |
 
-Aksiyon metinleri birebir aynı olmak zorunda değildir; anlam ve alan değerleri korunmalıdır. Gerçek referans Markdown ve CSV dosyaları Step 06'da hazırlanacaktır.
+Aksiyon metinleri birebir aynı olmak zorunda değildir; anlam ve alan değerleri korunmalıdır. Step 06'da hazırlanan [meeting_summary.md](expected/meeting_summary.md) ve [action_items.csv](expected/action_items.csv) yalnızca eğitmen kontrolü için kullanılır.
 
 ---
 
@@ -420,9 +420,10 @@ Bu LAB'da detaylı Permission Management (Module 03), Model Selection (Module 04
 | Module README | Prepared |
 | Synthetic meeting notes | Prepared |
 | LAB documentation / output contract | Prepared |
-| Execution prompts | Planned — Step 05 |
-| Reference outputs | Planned — Step 06 |
-| Presentation | Planned — Step 07 |
-| Instructor application guide | Planned — Step 08 |
+| Execution prompts | Prepared and committed — Step 05 |
+| Reference outputs and output/.gitkeep | Prepared and committed — Step 06 |
+| Presentation | Prepared separately — Step 07; live PowerPoint validation Not Run |
+| Instructor application guide | Prepared — Step 08; committed in Step 09 |
+| Static integration review | Completed — Step 09 |
 | Live LAB execution | Not Run |
-| Training readiness | In Development |
+| Training readiness | Not Validated |

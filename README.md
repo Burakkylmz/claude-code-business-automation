@@ -73,8 +73,8 @@ Katılımcıların programlama, Terminal veya Git bilgisine sahip olması zorunl
 
 | Module    | Topic                                        |
 | --------- | -------------------------------------------- |
-| Module 01 | Claude Code & Agentic AI Fundamentals        |
-| Module 02 | Claude Code Environments & Workspace Management |
+| [Module 01](modules/module-01/README.md) | Claude Code & Agentic AI Fundamentals |
+| [Module 02](modules/module-02/README.md) | Claude Code Environments & Workspace Management |
 | Module 03 | Permission Modes, Security & Data Protection |
 | Module 04 | Model Selection & Usage Management           |
 | Module 05 | Prompt Engineering for Agentic Workflows     |
@@ -132,7 +132,7 @@ Mimari kararların gerekçeleri, PoC bulguları ve Release Gates: [Architecture 
 
 ## Repository Structure
 
-Repository geliştirme sürecinde aşağıdaki hedef klasör yapısı kullanılacaktır. Module 02–11 klasörleri henüz oluşturulmuş kabul edilmemelidir; modüller aşamalı olarak eklenir.
+Aşağıdaki yapı eğitim repository'sinin hedef organizasyonudur. Module 01 ve Module 02 materyalleri repository'de mevcuttur; Module 03–11 aşamalı olarak eklenecektir. PowerPoint sunumları Module 01 ile tutarlı biçimde repository dışında ayrı eğitim materyali olarak dağıtılır.
 
 ```text
 claude-code-business-automation/
@@ -380,13 +380,19 @@ Agent'ın Self-Validation ve Cross-Validation sonuçları bağımsız kullanıc�
 | Module 01 PowerPoint | Desktop revision completed locally; repository distribution not included, live validation pending |
 | Repository Consistency Audit | Completed with Findings — documentation remediation completed |
 | Module 01 Desktop Acceptance Criteria | 25 defined; execution validation pending |
-| Clean Workspace rerun / independent source integrity | Pending |
-| Separate Claude Chat comparison | Not Run |
-| Python-free portability and regression tests | Not Tested |
+| Clean Workspace rerun / independent source integrity | Skipped — Not Validated (Module 01 Step 13; user decision) |
+| Separate Claude Chat comparison | Skipped — Not Run (Module 01 Step 13) |
+| Python-free portability and regression tests | Skipped — Not Tested (Module 01 Step 13) |
 | Skills, MCP and Application Preview compatibility | Pending |
-| Modules 02–11 implementation and final release | Planned / In Development |
+| Module 02 documentation, LAB 01, prompts and reference outputs | Prepared and committed |
+| Module 02 instructor application guide | [Prepared and committed](modules/module-02/instructor/Claude_Code_M2_LAB01_Egitmen_Kilavuzu.md) |
+| Module 02 PowerPoint | Prepared separately — 22 slides; not distributed in repository; live PowerPoint validation Not Run |
+| Module 02 integration / static review | Completed — materials only; live LAB Not Run |
+| Modules 03–11 implementation and final release | Planned / In Development |
 
 İlk Desktop PoC'de plan onayı ve çıktı üretimi gözlemlendi; raporlanan sayısal sonuçlar referans değerleriyle eşleşti. Ancak eğitim repository'si çalışma alanı olarak seçildiğinden Ground Truth izolasyonu doğrulanamadı. Bu çalışma bütün eğitimin Ready for Training olduğu anlamına gelmez. Release Gates için [Architecture Decisions](docs/decisions.md) incelenmelidir.
+
+Module 01 Step 13 kapsamındaki kalan teknik doğrulamalar kullanıcı kararıyla eğitim geliştirmesine devam etmek için atlanmıştır. Bu karar mevcut Release Gates'i başarılı veya kapalı olarak işaretlemez; Module 01 PoC kaydı ve ayrıntılı kabul kriterleri korunur. Module 02 materyallerinin statik entegrasyonunun tamamlanması da canlı eğitim kabulü anlamına gelmez.
 
 Eğitim modülleri, Live Demo içerikleri, Hands-on LAB çalışmaları ve veri setleri aşamalı olarak eklenecektir.
 

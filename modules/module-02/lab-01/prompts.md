@@ -346,8 +346,8 @@ Prompt 02 ve 03 aynı Session içindeki önceki kuralları devralır. AC-01–AC
 | Planning Prompt | Prepared — live execution Not Run |
 | Execution Prompt | Prepared — live execution Not Run |
 | Correction Prompt | Prepared — conditional, Not Run |
-| Reference outputs | Planned — Step 06 |
-| LAB readiness | In Development |
+| Reference outputs | Prepared and committed — Step 06; instructor reference only |
+| LAB readiness | Materials integrated — live execution Not Run |
 
 ---
 
@@ -355,6 +355,7 @@ Prompt 02 ve 03 aynı Session içindeki önceki kuralları devralır. AC-01–AC
 
 - [LAB 01 Instructions](README.md)
 - [Module 02 Overview](../README.md)
+- [Instructor Application Guide — contains reference answers](../instructor/Claude_Code_M2_LAB01_Egitmen_Kilavuzu.md)
 - [Setup Guide](../../../docs/setup-guide.md)
 - [Architecture Decisions](../../../docs/decisions.md)
 - [Security Guidelines](../../../docs/security-guidelines.md)
