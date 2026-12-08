@@ -1,0 +1,11 @@
+request_id,department,item_description,category,requested_amount,available_budget,supplier_status,urgency,justification,decision,reason_codes
+PR-001,IT,Dizüstü bilgisayar bağlantı istasyonu,IT,12500.00,20000.00,APPROVED,NORMAL,Yeni çalışma istasyonunun bağlantı ihtiyacı.,APPROVED,POLICY_COMPLIANT
+PR-002,Operations,Depo raf sistemleri,OPERATIONS,22000.00,18000.00,APPROVED,NORMAL,Depo kapasitesinin artırılması.,REJECTED,BUDGET_EXCEEDED
+PR-003,Administration,Ofis sandalyesi,OFFICE,7500.00,15000.00,UNAPPROVED,NORMAL,Yıpranan sandalyenin değiştirilmesi.,REJECTED,SUPPLIER_UNAPPROVED
+PR-004,Finance,Raporlama yazılımı lisansı,IT,8000.00,15000.00,APPROVED,NORMAL,,REQUIRES_REVIEW,JUSTIFICATION_MISSING
+PR-005,Operations,Ekipman bakım hizmeti,SERVICES,75000.00,100000.00,PENDING,NORMAL,Planlı bakım çalışmasının gerçekleştirilmesi.,REQUIRES_REVIEW,SUPPLIER_PENDING;HIGH_VALUE_REVIEW
+PR-006,IT,Ağ ekipmanı,IT,49999.99,49999.99,APPROVED,NORMAL,Mevcut ağ kapasitesinin artırılması.,APPROVED,POLICY_COMPLIANT
+PR-007,HR,Eğitim hizmeti,SERVICES,50000.00,60000.00,APPROVED,NORMAL,Personel gelişim programı için eğitim hizmeti.,REQUIRES_REVIEW,HIGH_VALUE_REVIEW
+PR-008,Operations,Konveyör yedek parça seti,OPERATIONS,65000.00,40000.00,UNAPPROVED,URGENT,,REJECTED,BUDGET_EXCEEDED;SUPPLIER_UNAPPROVED;JUSTIFICATION_MISSING;HIGH_VALUE_REVIEW
+PR-009,Administration,"Yazıcı, toner ve kâğıt seti",OFFICE,15000.00,15000.00,APPROVED,URGENT,Günlük ofis operasyonunun devamlılığı.,APPROVED,POLICY_COMPLIANT
+PR-010,IT,Sunucu bakım hizmeti,SERVICES,55000.00,80000.00,UNAPPROVED,URGENT,Kritik bakım ihtiyacının karşılanması.,REJECTED,SUPPLIER_UNAPPROVED;HIGH_VALUE_REVIEW
