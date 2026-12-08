@@ -1,0 +1,13 @@
+feedback_id,feedback_text,category
+FB-001,Siparişim belirtilen teslim tarihinden iki gün sonra ulaştı.,Delivery
+FB-002,Ürünün kutusu hasarlıydı ve ürünün üzerinde çizik vardı.,Product
+FB-003,Müşteri hizmetleri temsilcisine uzun süre ulaşamadım.,Customer Service
+FB-004,Faturada aynı hizmet bedeli iki kez yer alıyor.,Billing
+FB-005,Kargo takip bilgisi güncellenmediği için teslimat durumunu öğrenemedim.,Delivery
+FB-006,Satın aldığım ürün açıklamasındaki özellikleri karşılamıyor.,Product
+FB-007,Müşteri hizmetleri temsilcisi sorumu açık ve anlaşılır biçimde yanıtladı.,Customer Service
+FB-008,Paketim zamanında teslim edildi.,Delivery
+FB-009,Faturada uygulanan indirim görünmüyor.,Billing
+FB-010,Ürünün malzeme kalitesinden memnun kaldım.,Product
+FB-011,Destek talebime verilen yanıt sorumu çözmedi.,Customer Service
+FB-012,Teslimat sırasında belirtilen adres yerine farklı bir teslim noktasına bırakıldı.,Delivery
