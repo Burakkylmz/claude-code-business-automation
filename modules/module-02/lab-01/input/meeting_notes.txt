@@ -1,0 +1,26 @@
+OPERASYON EKİBİ - HAFTALIK TOPLANTI / HAM NOTLAR
+
+Tarih: 08.12.2026
+Saat: 09:30-10:00
+Katılımcılar: Ece (Operasyon), Mert (Lojistik), Selin (Müşteri Hizmetleri), Deniz (Raporlama).
+Eğitim amaçlı sentetik senaryo. Kişiler, olaylar ve sayılar kurgusaldır.
+
+- Geçen haftanın 24 sevkiyat kaydından 5 tanesinde teslimat tarihi eksik. Mert bu kayıtları kontrol edip eksik tarihleri ilgili kaynaklardan tamamlayacak. Son tarih: 10.12.2026.
+
+- Depo ve müşteri hizmetleri ekipleri farklı rapor formatları kullanıyor. Karar: Haftalık operasyon raporlarında tek bir ortak şablon kullanılacak. Deniz yeni rapor şablonunun taslağını hazırlayacak, 11.12.2026 tarihine kadar ekiple paylaşacak.
+
+- Selin, müşteri taleplerinin farklı kategoriler altında kaydedildiğini söyledi. Talep kategorilerini gözden geçirip önerilen kategori listesini hazırlamayı üstlendi. Bu işin teslim tarihi henüz belirlenmedi.
+
+- Ece, açık operasyon taleplerinin cuma günü birlikte değerlendirilmesini önerdi. Ekip kabul etti: bundan sonra her cuma açık talepler gözden geçirilecek. İlk değerlendirme toplantısının davetini Ece gönderecek. Davetin gönderilmesi için son tarih 09.12.2026.
+
+- Ortak dosya klasöründe eski ve güncel raporlar karışmış durumda. Güncel raporların ayrı bir klasörde toplanması kararlaştırıldı. Mevcut raporları inceleyip güncel olanları belirleme görevi oluşturuldu; sorumlu kişi henüz atanmadı. Son tarih: 14.12.2026. Eski dosyaların silinmesine karar verilmedi.
+
+- Deniz mevcut haftalık raporda geciken teslimatların sayısının ayrı gösterilmesini önerdi. Öneri değerlendirildi ancak kabul edilmedi; konu sonraki toplantıda yeniden görüşülecek. Şu an için herhangi bir görev veya sorumlu atanmadı.
+
+- Selin, açık müşteri taleplerinin kısa bir listesini hazırlayacak ve Ece'ye iletecek. Son tarih: 10.12.2026.
+
+- Kapanışta Mert, eksik teslimat tarihlerini 10.12.2026 tarihine kadar kontrol edip tamamlayacağını tekrar doğruladı.
+
+- Yeni bir yazılım satın alınması da konuşuldu. Bütçe kararı alınmadı ve satın alma görevi oluşturulmadı.
+
+Toplantı sona erdi.
