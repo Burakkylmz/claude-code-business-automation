@@ -332,7 +332,7 @@ Execution Time saf model inference latency değildir. İnsan onayı, Tool işlem
 
 Erişilebilir run bazlı Usage ölçümü varsa gerçek değeri, birimi ve kapsamını kaydedin. Hesap genelindeki before/after farkı aynı ölçüm dönemi ve birimde yalnızca proxy olarak not edilebilir; başka kullanım, reset, yuvarlama ve gösterge gecikmesi etkileyebilir. Context yüzdesi abonelik tüketimi yerine kullanılmaz. Farklı birim veya dönem karşılaştırılmaz. Gerçek run bazlı ölçüm yoksa Not Available yazılır.
 
-Step 06'da hazırlanacak evaluation/model_comparison.csv insan tarafından doldurulur. Agent bu dosyaya erişmez.
+Step 06'da hazırlanan [evaluation/model_comparison.csv](evaluation/model_comparison.csv) insan tarafından doldurulur. Agent bu dosyaya erişmez.
 
 ---
 
@@ -392,7 +392,7 @@ Prompt metni tek başına teknik erişim engeli, model karşılaştırma sonucu 
 | Standard Planning Prompt | Prepared — live execution Not Run |
 | Controlled Execution Prompt | Prepared — conditional, Not Run |
 | First-run comparison protocol | Defined — Not Run |
-| Reference outputs and evaluation template | Planned — Step 06 |
+| Reference outputs and evaluation template | Prepared and committed — Step 06; human only |
 | Live model performance / Usage measurement | Not Run |
 | Training readiness | Not Validated |
 
@@ -403,6 +403,8 @@ Prompt metni tek başına teknik erişim engeli, model karşılaştırma sonucu 
 - [LAB 03 Instructions](README.md)
 - [Procurement Policy](input/procurement_policy.md)
 - [Module 04 Overview](../README.md)
+- [Instructor Application Guide — contains reference answers](../instructor/Claude_Code_M4_LAB03_Egitmen_Kilavuzu.md)
+- [Human Model Comparison Template](evaluation/model_comparison.csv)
 - [Demo Development Standards](../../../docs/demo-standards.md)
 - [Security Guidelines](../../../docs/security-guidelines.md)
 - [Setup Guide](../../../docs/setup-guide.md)

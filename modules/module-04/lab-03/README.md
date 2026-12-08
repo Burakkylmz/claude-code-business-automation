@@ -22,7 +22,7 @@ Model seçiminde yalnızca doğru karar sayısı değil; gerekçelerin eksiksizl
 | Deliverables per run | Classified CSV + Markdown summary |
 | Comparison Record | Human-operated CSV |
 | Participant Terminal / Git | Not required |
-| Status | In Development — Live Comparison Not Run |
+| Status | Materials integrated — Live Comparison Not Run |
 
 Önerilen LAB süresi 20 dakikadır. Kaynak kopyaları, hesap erişimi ve model seçenekleri eğitim öncesinde hazırlanır. İkinci çalıştırma tamamlanamazsa karşılaştırma tamamlanmış sayılmaz.
 
@@ -84,7 +84,7 @@ Bkz. [Setup Guide](../../../docs/setup-guide.md), [Module 04 Overview](../README
 
 ## 5. Workspace Structure & Ground Truth Isolation
 
-### 5.1. Training repository — target structure
+### 5.1. Training repository structure
 
 ```text
 modules/module-04/lab-03/
@@ -102,7 +102,7 @@ modules/module-04/lab-03/
     └── model_comparison.csv
 ```
 
-Step 04 itibarıyla README ve iki kaynak dosyası hazırlanmıştır. Prompt'lar Step 05, referans çıktılar, boş output/.gitkeep ve insan tarafından doldurulacak karşılaştırma şablonu Step 06'da hazırlanacaktır.
+Step 09 itibarıyla gösterilen LAB yapısı tamamlanmıştır. [Instructor Application Guide](../instructor/Claude_Code_M4_LAB03_Egitmen_Kilavuzu.md) ayrı instructor/ klasöründedir. PowerPoint ayrı dağıtılır. Kılavuz, referanslar ve değerlendirme şablonu Agent'ın Execution Workspace'ine kopyalanmaz.
 
 ### 5.2. Participant execution workspace
 
@@ -327,7 +327,7 @@ Agent raporu, kendi modelinin Accuracy, Usage veya diğer modelden üstünlüğ�
 
 ### 11.3. Human comparison record
 
-`evaluation/model_comparison.csv` insan tarafından doldurulur ve çalışma klasörleri dışında tutulur. Step 06'da boş şablon hazırlanacaktır. Her çalıştırma için bir kayıt; ortak değerlendirme notları ve gerekçeli model önerisi için alanlar bulunacaktır. Agent bu dosyayı oluşturmaz veya düzenlemez.
+`evaluation/model_comparison.csv` insan tarafından doldurulur ve çalışma klasörleri dışında tutulur. [Boş şablon](evaluation/model_comparison.csv) Step 06'da hazırlanmıştır. 44 sütun ve RUN-A / RUN-B kimlikleri dışında boş iki çalışma kaydı içerir; ortak değerlendirme notları ve gerekçeli model önerisi için alanlar bulunur. Agent bu dosyayı oluşturmaz veya düzenlemez.
 
 ---
 
@@ -360,7 +360,7 @@ flowchart TD
 4. Claude Desktop → Code → Local üzerinden yeni Session açın; Project Folder olarak run-a seçin.
 5. Model ve varsa sürüm/Effort seçimini kaydedin. Plan Mode'u seçin; geniş izin veya Worktree kullanmayın.
 6. Varsa Usage başlangıç değerini, birimini, kapsamını, gösterge zaman aralığını ve gözlem zamanını kaydedin.
-7. İlk standart Planning Prompt gönderilirken kronometreyi başlatın.
+7. [prompts.md](prompts.md) içindeki ilk standart Planning Prompt gönderilirken kronometreyi başlatın.
 8. Planın iki kaynak, altı kural, karar önceliği, iki çıktı ve güvenlik kapsamına uygunluğunu inceleyin.
 9. Uygun planı onaylayın ve Manual uygulamaya geçin. Otomatik başlamazsa standart Execution Prompt'u gönderin.
 10. Görünür izin isteklerini değerlendirerek yalnızca görev kapsamındaki işlemleri onaylayın.
@@ -562,13 +562,13 @@ Not Available, Not Verified ve Not Completed başarılı teknik doğrulama olara
 
 Bu on kayıtta INVALID_REQUIRED_DATA tetikleyen ayrı bir örnek bulunmamaktadır. Bu kural politikada tanımlıdır ancak mevcut fixture ile canlı coverage iddiasında bulunulmaz. Step 03'teki ek geçersiz-veri kontrolü ayrı statik kontroldür.
 
-Ground Truth referans CSV ve Markdown raporu Step 06'da hazırlanacaktır. Buradaki kararlar politika üzerinden bağımsız hesaplanmış beklenen sonuçlardır; Sonnet, Opus veya başka bir modelin canlı performans sonucu değildir.
+[Ground Truth CSV](expected/purchase_evaluation.csv) ve [referans Markdown raporu](expected/evaluation_summary.md) Step 06'da hazırlanmıştır. Buradaki kararlar politika üzerinden bağımsız hesaplanmış beklenen sonuçlardır; Sonnet, Opus veya başka bir modelin canlı performans sonucu değildir.
 
 ---
 
 ## 18. Human Comparison Record & Model Recommendation
 
-Step 06'da hazırlanacak model_comparison.csv şablonu aşağıdaki alan gruplarını kapsar.
+Step 06'da hazırlanan [model_comparison.csv](evaluation/model_comparison.csv) şablonu aşağıdaki alan gruplarını kapsar.
 
 | Group | Human-recorded information |
 | --- | --- |
@@ -583,7 +583,7 @@ Step 06'da hazırlanacak model_comparison.csv şablonu aşağıdaki alan gruplar
 | Run status | Completed / Not Completed / Not Run; first-attempt record |
 | Recommendation | Task-specific rationale and comparison limitations |
 
-Kesin sütun adları Step 06'da oluşturulur. Şablona varsayımsal performans sonuçları yazılmaz.
+44 sütunun kesin adları Step 06'da oluşturulmuştur; alan sözlüğü [Instructor Application Guide](../instructor/Claude_Code_M4_LAB03_Egitmen_Kilavuzu.md) Bölüm I içindedir. Şablona varsayımsal performans sonuçları yazılmamıştır.
 
 ### Recommendation method
 
@@ -643,16 +643,21 @@ Doğru karar ile eksiksiz gerekçe aynı şey değildir. Hızlı yanıt, doğru 
 - [Security Guidelines](../../../docs/security-guidelines.md)
 - [Module 03 — Permission Modes, Security & Data Protection](../../module-03/README.md)
 - [Procurement Policy](input/procurement_policy.md)
+- [Standard Prompts](prompts.md)
+- [Instructor Application Guide — contains reference answers](../instructor/Claude_Code_M4_LAB03_Egitmen_Kilavuzu.md)
+- [Expected Purchase Evaluation](expected/purchase_evaluation.csv)
+- [Expected Evaluation Summary](expected/evaluation_summary.md)
+- [Human Model Comparison Template](evaluation/model_comparison.csv)
 
 | Component | Status |
 | --- | --- |
 | Module README | Prepared |
 | Two synthetic source files | Prepared |
 | LAB documentation and measurement contract | Prepared |
-| Standard planning and execution prompts | Planned — Step 05 |
-| Reference outputs and human evaluation template | Planned — Step 06 |
-| Presentation | Planned — Step 07 |
-| Instructor application guide | Planned — Step 08 |
-| GitHub integration | Planned — Step 09 |
+| Standard planning and execution prompts | Prepared and committed — Step 05 |
+| Reference outputs, human evaluation template and output/.gitkeep | Prepared and committed — Step 06 |
+| Presentation | Prepared separately — Step 07; 32 slides; render and overflow check passed; native PowerPoint validation Not Run |
+| Instructor application guide | Prepared — Step 08; committed in Step 09 |
+| GitHub integration / static review | Completed — Step 09 |
 | Live model comparison / Usage measurement | Not Run |
 | Training readiness | Not Validated |

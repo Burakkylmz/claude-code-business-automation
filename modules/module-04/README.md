@@ -20,7 +20,7 @@ Module 03'te öğrenilen güvenlik sınırları korunur. Model değiştirmek yen
 | Business Scenario | Purchase Request Evaluation |
 | Hands-on LAB | LAB 03 — Model Comparison |
 | Programming / Terminal | Not required |
-| Status | In Development |
+| Status | Materials completed — Training Readiness Not Validated |
 
 ---
 
@@ -333,7 +333,7 @@ Bir satın alma departmanı sentetik taleplerin şirket politikalarına uygunlu�
 
 Bu değerler yalnızca eğitim amaçlı analitik sınıflandırmadır. Gerçek satın alma, harcama, ödeme veya kurumsal onay işlemi değildir.
 
-### Planned source schema
+### Source schema
 
 | Field | Type |
 | --- | --- |
@@ -347,9 +347,9 @@ Bu değerler yalnızca eğitim amaçlı analitik sınıflandırmadır. Gerçek s
 | urgency | String |
 | justification | String |
 
-Yaklaşık 10 sentetik kayıt kullanılması planlanmıştır. Veri seti, para birimi, geçerli değerler ve kesin eşikler Step 03–04 sırasında tanımlanır.
+10 sentetik kayıt hazırlanmıştır. [purchase_requests.csv](lab-03/input/purchase_requests.csv) ve [procurement_policy.md](lab-03/input/procurement_policy.md) version 1.0, TRY cinsinden bağımsız bütçeleri ve 50000.00 TRY dahil yüksek tutar eşiğini tanımlar.
 
-### Planned business rule scenarios
+### Business rule scenarios
 
 | Scenario | Evaluation focus |
 | --- | --- |
@@ -362,7 +362,7 @@ Yaklaşık 10 sentetik kayıt kullanılması planlanmıştır. Veri seti, para b
 | Multiple Rule Violations | Birden fazla kuralın birlikte uygulanması |
 | Conflicting Conditions | Deterministik karar önceliği |
 
-Kesin Decision Priority, reason code / gerekçe sözleşmesi ve eksik veri davranışı sonraki tasarım adımlarında politika dosyasında açıkça belirlenir. Modelden belirsiz satın alma kuralları icat etmesi istenmez.
+Decision Priority, Reason Code sözleşmesi ve eksik veri davranışı politika dosyasında tanımlanmıştır. Modelden belirsiz satın alma kuralları icat etmesi istenmez. Mevcut fixture INVALID_REQUIRED_DATA koşulunu tetikleyen ayrı bir kayıt içermez; bu kuralın canlı coverage'ı iddia edilmez.
 
 ---
 
@@ -397,7 +397,7 @@ Tek çalışma sonucu genel benchmark değildir. Ağ, araç çalıştırma, cach
 
 ## 18. Module Directory Structure
 
-### Target repository structure — planned
+### Repository structure
 
 ```text
 modules/module-04/
@@ -419,7 +419,7 @@ modules/module-04/
         └── model_comparison.csv
 ```
 
-Step 02 itibarıyla yalnızca Module README oluşturulmuştur. Diğer dosyalar Step 03–09 sırasında hazırlanır. PowerPoint önceki modüllerdeki gibi ayrı materyal olarak dağıtılacaktır. model_comparison.csv insan tarafından doldurulacak boş değerlendirme şablonu olarak planlanır; referans sonuç veya ölçüm değeri önceden yazılmaz.
+Step 09 itibarıyla gösterilen repository yapısı tamamlanmıştır. [Instructor Application Guide](instructor/Claude_Code_M4_LAB03_Egitmen_Kilavuzu.md) ve referans çıktılar yalnızca insan kontrolü içindir; Agent'ın Execution Workspace'ine kopyalanmaz. Public repository içindeki klasör adları teknik erişim kontrolü sağlamaz. PowerPoint önceki modüllerdeki gibi ayrı materyal olarak dağıtılır: Claude_Code_Module_04_Model_Selection_Usage_Management.pptx (32 slayt). model_comparison.csv 44 sütun ve yalnızca RUN-A / RUN-B kimlikleri önceden doldurulmuş iki kayıt içerir; performans ölçümleri boştur.
 
 ### Participant execution workspace
 
@@ -443,7 +443,7 @@ Her model için Project Folder olarak ilgili run-a veya run-b seçilir. Kaynak d
 
 ---
 
-## 19. Planned Deliverables & Output Contract
+## 19. Deliverables & Output Contract
 
 | Deliverable | Path | Responsibility |
 | --- | --- | --- |
@@ -452,9 +452,9 @@ Her model için Project Folder olarak ilgili run-a veya run-b seçilir. Kaynak d
 | Comparison record | evaluation/model_comparison.csv | Human; model, koşullar, gözlemler ve metrikler |
 | Ground Truth | expected/ | Instructor reference; Agent'a verilmez |
 
-Her model yalnızca kendi iki iş çıktısını oluşturacaktır. Tam CSV şeması, Markdown başlıkları, decision code ve reason sözleşmesi Step 04'te kesinleştirilir.
+Her model yalnızca kendi iki iş çıktısını oluşturacaktır. 11 sütunlu CSV şeması, beş bölümlü Markdown raporu ve tam sıralı Reason Code sözleşmesi [LAB Instructions](lab-03/README.md) ve [Standard Prompts](lab-03/prompts.md) içinde tanımlanmıştır.
 
-Referans cevaplar Step 06'da bağımsız iş kuralı değerlendirmesiyle hazırlanır. Modelin ürettiği ilk çıktı doğrulanmadan Ground Truth kabul edilmez. Referans yönetim özeti gerçek model çalışma kaydı değildir.
+Referans cevaplar Step 06'da bağımsız iş kuralı değerlendirmesiyle hazırlanmıştır. Modelin ürettiği ilk çıktı doğrulanmadan Ground Truth kabul edilmez. Referans yönetim özeti gerçek model çalışma kaydı değildir.
 
 ---
 
@@ -526,7 +526,7 @@ Her kaynak request_id bir kez değerlendirilir. Eksik veya çelişkili/tekrarlan
 
 Örneğin varsayımsal 10 talepten 8 doğru karar %80 Accuracy anlamına gelir. Bu bir model performans sonucu değildir.
 
-### Response Quality — planned rubric
+### Response Quality — rubric
 
 | Score | Meaning |
 | --- | --- |
@@ -535,7 +535,7 @@ Her kaynak request_id bir kez değerlendirilir. Eksik veya çelişkili/tekrarlan
 | 3 — Good | Açık, ilgili ve büyük ölçüde kullanılabilir |
 | 4 — Excellent | Açık, tutarlı ve kaynağa dayalı gerekçelerle kullanılabilir |
 
-Rubric ayrıntıları Step 04'te sabitlenir. İki model aynı ölçekle değerlendirilir. Kalite puanı güvenlik ihlalini veya yanlış kararı telafi etmez.
+[LAB Instructions — Bölüm 14](lab-03/README.md) nihai rubric'i tanımlar: Coverage, Consistency, Evidence ve Usability ölçütlerinin her biri 0 veya 1; karşılanan ölçüt sayısı 0–1 ise skor 1, 2 ise 2, 3 ise 3, 4 ise 4. Okunabilir rapor yoksa Not Available. İki model aynı ölçekle değerlendirilir. Kalite puanı güvenlik ihlalini veya yanlış kararı telafi etmez.
 
 ### Execution Time vs. Latency
 
@@ -549,7 +549,7 @@ Context doluluk yüzdesini Usage Consumption veya API maliyeti yerine kullanmay�
 
 ---
 
-## 22. Planned Human Evaluation Record
+## 22. Human Evaluation Record
 
 | Field group | Information |
 | --- | --- |
@@ -563,7 +563,7 @@ Context doluluk yüzdesini Usage Consumption veya API maliyeti yerine kullanmay�
 | Completion / deviations | Completed, Not Completed, fallback, corrections or other differences |
 | Recommendation | Gerekçeli model seçimi; yalnızca gözlemlenen görev için |
 
-Şablon alan adları Step 06'da kesinleşir. Örnek performans değerleri doldurulmaz. Tek bir kazanan zorunlu değildir; kalite eşiğini iki model de karşılıyorsa erişim, süre ve ölçülebilir tüketim değerlendirilir. Veri yetersizse kararın sınırlı olduğu belirtilir.
+44 sütunlu [model_comparison.csv](lab-03/evaluation/model_comparison.csv) şablonu Step 06'da hazırlanmıştır. Alan sözlüğü eğitmen kılavuzunda bulunur. Örnek performans değerleri doldurulmaz. Tek bir kazanan zorunlu değildir; kalite eşiğini iki model de karşılıyorsa erişim, süre ve ölçülebilir tüketim değerlendirilir. Veri yetersizse kararın sınırlı olduğu belirtilir.
 
 ---
 
@@ -616,23 +616,24 @@ Ground Truth ve aynı iş kuralları, anlamlı karşılaştırma için gereklidi
 
 ## 26. Module Readiness
 
-**Overall Status: In Development — Step 02**
+**Material Development: Completed — Step 09**  
+**Training Readiness: Not Validated — Live Model Comparison Not Run**
 
 | Component | Status |
 | --- | --- |
 | Module Design & Scope | Approved |
-| Module README | Prepared — Step 02 |
-| LAB 03 Dataset | Planned — Step 03 |
-| LAB 03 Documentation | Planned — Step 04 |
-| LAB 03 Prompts | Planned — Step 05 |
-| Expected Outputs & Evaluation Template | Planned — Step 06 |
-| PowerPoint Presentation | Planned — Step 07 |
-| Instructor Application Guide | Planned — Step 08 |
-| GitHub Integration & Final Review | Planned — Step 09 |
+| Module README | Prepared and committed — Step 02 |
+| LAB 03 Dataset | Prepared and committed — Step 03 |
+| LAB 03 Documentation | Prepared and committed — Step 04 |
+| LAB 03 Prompts | Prepared and committed — Step 05 |
+| Expected Outputs & Evaluation Template and output/.gitkeep | Prepared and committed — Step 06 |
+| PowerPoint Presentation | Prepared separately — Step 07; 32 slides; render and automated overflow check passed; native PowerPoint validation Not Run |
+| Instructor Application Guide | Prepared — Step 08; committed in Step 09 |
+| GitHub Integration & Final Review | Completed — Step 09; static review only |
 | Live model comparison / usage measurement | Not Run |
 | Training Readiness | Not Validated |
 
-Resmî dokümantasyon karşılaştırması gerçek eğitim hesabında model erişimi, Desktop davranışı veya karşılaştırma sonuçlarının doğrulandığı anlamına gelmez. Önceki modüllerin doğrulama kayıtları korunur.
+Bu kayıt materyal geliştirme ve statik entegrasyon durumudur. Gerçek eğitim hesabında model erişimi, Desktop Permission davranışı, AC-01–AC-14, bağımsız kaynak bütünlüğü, gerçek Execution Time ve Usage ölçümleri, Excel CSV dışa aktarma ve GitBook render doğrulanmamıştır. Step 07 sunumunun render ve taşma kontrolleri tamamlanmıştır; native PowerPoint testi Not Run kalır. Tek çalıştırma genel benchmark değildir; 20 dakikalık LAB içinde iki run ve tüm insan kontrollerinin tamamlanması garanti değildir. Önceki modüllerin doğrulama kayıtları korunur.
 
 ---
 
@@ -647,6 +648,19 @@ Resmî dokümantasyon karşılaştırması gerçek eğitim hesabında model eri�
 - [Demo Development Standards — Model Selection Standards](../../docs/demo-standards.md)
 - [Security Guidelines](../../docs/security-guidelines.md)
 - [Module 03 — Permission Modes, Security & Data Protection](../module-03/README.md)
+
+### LAB Materials
+
+- [LAB 03 — Model Comparison](lab-03/README.md)
+- [Purchase Requests — Source Dataset](lab-03/input/purchase_requests.csv)
+- [Procurement Policy](lab-03/input/procurement_policy.md)
+- [Standard Model Comparison Prompts](lab-03/prompts.md)
+- [Instructor Application Guide — contains reference answers](instructor/Claude_Code_M4_LAB03_Egitmen_Kilavuzu.md)
+- [Expected Purchase Evaluation — instructor reference](lab-03/expected/purchase_evaluation.csv)
+- [Expected Evaluation Summary — instructor reference](lab-03/expected/evaluation_summary.md)
+- [Human Model Comparison Template](lab-03/evaluation/model_comparison.csv)
+
+Yalnızca iki sentetik kaynak dosyası her temiz Execution Workspace'e kopyalanır. Prompt metinleri ayrı dokümandan alınır. Ground Truth ve değerlendirme şablonu insan kullanımına özeldir. PowerPoint ayrı dağıtılır.
 
 ### Official documentation
 
