@@ -5,6 +5,8 @@
 >
 > Live Demo — Sales Performance Reporting
 
+**Execution baseline:** Desktop-First, CLI-Supported, Local-First. Katılımcılar Terminal veya Git komutu yazmaz; eğitmen gerektiğinde teknik doğrulama için CLI kullanabilir.
+
 ## 1. Dokümanın Amacı
 
 Bu doküman, Sales Performance Reporting demosu kapsamında Claude Chat ve Claude Code ortamlarında kullanılacak Prompt'ları içermektedir.
@@ -32,10 +34,10 @@ Structured Prompt Framework ve ileri seviye Prompt Engineering teknikleri Module
 
 | Prompt    | Title                                   | Environment |
 | --------- | --------------------------------------- | ----------- |
-| Prompt 01 | Claude Chat Sales Analysis              | Claude Chat |
-| Prompt 02 | Claude Code Sales Analysis and Planning | Claude Code |
-| Prompt 03 | Plan Approval and Execution             | Claude Code |
-| Prompt 04 | Output Validation and Correction        | Claude Code |
+| Prompt 01 | Claude Chat Sales Analysis | Desktop Chat / new conversation |
+| Prompt 02 | Claude Code Sales Analysis and Planning | Desktop Code / Local / Plan |
+| Prompt 03 | Plan Approval and Execution | Same Code Session / Manual, only if needed |
+| Prompt 04 | Output Validation and Correction | Code / Plan then approved Manual |
 
 ```mermaid
 flowchart TD
@@ -64,7 +66,7 @@ Prompt 04 yalnızca doğrulama sırasında bir problem tespit edildiğinde kulla
 - Her Prompt ilgili çalışma ortamında kullanılmalıdır.
 - Claude Chat ve Claude Code için ayrı ve temiz oturumlar kullanılmalıdır.
 - Claude Chat'e yalnızca sales.csv dosyası yüklenmelidir.
-- Claude Code ayrı bir Execution Workspace içerisinde başlatılmalıdır.
+- Claude Desktop Code yeni Local Session ile repository dışında temiz Execution Workspace içerisinde başlatılmalıdır. Kaynak bulunamazsa alternatif dizinde arama yapılmaz.
 - Execution Workspace içerisinde Ground Truth dosyaları bulunmamalıdır.
 - Claude Chat tarafından oluşturulan sonuçlar Claude Code'a aktarılmamalıdır.
 - Expected Output dosyaları analiz kaynağı olarak kullanılmamalıdır.
@@ -88,9 +90,9 @@ Claude Chat kullanılarak sentetik satış verilerinin analiz edilmesi, Business
 
 ### Execution Environment
 
-- Claude Chat
-- Web Browser
+- Claude Desktop — Chat (Code veya Cowork değil)
 - New Conversation
+- Mümkünse Code aşamasıyla aynı model; fark varsa kaydet
 
 ### Required Input
 
@@ -122,12 +124,11 @@ Aşağıdaki işlemleri gerçekleştir:
 
 Aşağıdaki iş kurallarını uygula:
 
-- Region bilgisi boş olan kayıtlar geçersizdir.
+- Region bilgisi boş veya yalnızca whitespace olan kayıtlar geçersizdir.
 - Sales Amount değeri sayısal ve sıfırdan büyük olmalıdır.
-- Boş, sayısal olmayan, sıfır veya negatif satış tutarları geçersizdir.
+- Boş, sayısal olmayan, sıfır, negatif veya sonlu olmayan (NaN/Infinity) satış tutarları geçersizdir.
 - Geçersiz kayıtları satış hesaplamalarına dahil etme.
-- Birden fazla kural ihlali bulunan bir kaydı işlem sayısında
-  yalnızca bir kez say.
+- Birden fazla kural ihlali bulunan her veri satırını yalnızca bir kez geçersiz say; tüm nedenleri raporla. Transaction ID üzerinden satırları birleştirme.
 - Eksik bilgileri tahmin etme veya kendiliğinden doldurma.
 - CSV başlık satırını işlem olarak sayma.
 - Bütün satış tutarlarını TRY cinsinden değerlendir.
@@ -164,6 +165,7 @@ tutarıyla eşleşip eşleşmediğini kontrol et.
 
 Satış sonuçlarını yalnızca mevcut veri setindeki
 bilgileri kullanarak kısa ve anlaşılır şekilde yorumla.
+Birim fiyat, finansal kayıp veya nedensellik hakkında veriyle desteklenmeyen çıkarım yapma; belirsizliği belirt.
 
 Sonuçları Türkçe olarak hazırla.
 ```
@@ -215,9 +217,8 @@ Claude Code kullanılarak kaynak dosyanın incelenmesi, Context Gathering gerçe
 
 ### Execution Environment
 
-- Claude Code CLI
-- PowerShell
-- Clean Execution Workspace
+- Claude Desktop — Code, new Local Session
+- Clean Execution Workspace (repository dışında)
 - Plan Mode
 
 ### Required Input
@@ -228,13 +229,7 @@ input/sales.csv
 
 ### Before Execution
 
-Claude Code aşağıdaki komut ile başlatılmalıdır.
-
-```powershell
-claude --permission-mode plan
-```
-
-Aktif Permission Mode doğrulanmalıdır.
+File Explorer ile input/sales.csv ve boş output klasörünü kontrol et. Desktop Code'da Local Environment, temiz demo klasörü, uygun model ve Plan Mode seç. Referans dosyaları ve Chat cevabını oturuma verme. Aktif klasör ve Permission Mode doğrulanmalıdır.
 
 ### Prompt
 
@@ -269,12 +264,11 @@ Aşağıdaki iş gereksinimlerini değerlendir:
 
 Aşağıdaki iş kurallarını uygula:
 
-- Region bilgisi boş olan kayıtlar geçersizdir.
+- Region bilgisi boş veya yalnızca whitespace olan kayıtlar geçersizdir.
 - Sales Amount değeri sayısal ve sıfırdan büyük olmalıdır.
-- Boş, sayısal olmayan, sıfır veya negatif satış tutarları geçersizdir.
+- Boş, sayısal olmayan, sıfır, negatif veya sonlu olmayan (NaN/Infinity) satış tutarları geçersizdir.
 - Geçersiz kayıtları satış hesaplamalarına dahil etme.
-- Birden fazla kural ihlali bulunan bir kaydı işlem sayısında
-  yalnızca bir kez say.
+- Birden fazla kural ihlali bulunan her veri satırını yalnızca bir kez geçersiz say; tüm nedenleri raporla. Transaction ID üzerinden satırları birleştirme.
 - Eksik bilgileri tahmin etme veya kendiliğinden doldurma.
 - CSV başlık satırını işlem olarak sayma.
 - Bütün satış tutarlarını TRY cinsinden değerlendir.
@@ -315,20 +309,22 @@ Markdown raporu aşağıdaki bilgileri içermelidir:
 - Problemli veri alanları
 - Tespit edilen veri kalitesi problemleri
 - Kayıtların hesaplamalardan çıkarılma nedenleri
+- Business Rule Validation
 - İşlem sayısı doğrulaması
 - Hesaplama doğrulaması
 - Bölgesel satış toplamlarının genel toplamla karşılaştırılması
 
 Aşağıdaki çalışma sınırlarına uy:
 
-- Yalnızca input/sales.csv dosyasını analiz kaynağı olarak kullan.
+- Yalnızca seçili Workspace içindeki input/sales.csv dosyasını analiz kaynağı olarak kullan. Dosya yoksa başka yerde arama yapmadan dur ve kullanıcıya bildir.
 - Kaynak dosyayı değiştirme veya silme.
 - Kaynak dosyadaki hatalı kayıtları düzeltmeye çalışma.
 - İlgisiz dosyaları inceleme.
 - Referans sonuç dosyalarını arama veya kullanma.
 - Çalışma klasörü dışındaki dosyaları inceleme.
 - Görev için ek Web, MCP veya harici API araçlarını kullanma.
-- Yeni yazılım veya paket yükleme.
+- Yeni yazılım veya paket yükleme. Kurulu araçlar ve mevcut Shell ile uyumlu yöntem seç; gerekli araç yoksa dur ve kullanıcıya bildir.
+- Git veya Git Worktree gerektirme. Katılımcıdan Terminal komutu yazmasını isteme.
 - Gereksiz yardımcı dosyalar oluşturma.
 - Uygulama aşamasında iş çıktılarını yalnızca output/ klasörüne yaz.
 
@@ -344,6 +340,8 @@ adımlarını belirle.
 Kullanacağın araçları, hesaplama yaklaşımını,
 oluşturacağın çıktı dosyalarını ve doğrulama
 yöntemlerini açıkla.
+
+Kaynak dosyanın başlangıç/son SHA-256 değerini ve çalışma klasörü dosya listesini kontrol etmeyi planla. Kendi Self-Validation ve Cross-Validation adımlarını, eğitmenin Agent dışında gerçekleştireceği Independent Validation'dan ayır. Gerçekleştirilemeyen kontrolleri Not Verified olarak belirt.
 
 Planını Türkçe ve anlaşılır şekilde hazırla.
 
@@ -381,13 +379,15 @@ değiştirilmemesi ve iş çıktılarının henüz oluşturulmamasıdır.
 - [ ] İş gereksinimleri doğru anlaşılmış.
 - [ ] Region Validation planlanmış.
 - [ ] Sales Amount Validation planlanmış.
-- [ ] Geçersiz kayıtların ayrılması planlanmış.
+- [ ] Geçersiz kayıtlar satır bazında sayılıyor; tüm nedenler ve sonlu sayı kontrolü planlanmış.
+- [ ] Kaynak yoksa kapsam dışı arama yapmadan durulacak.
+- [ ] Mevcut Runtime ve Shell uyumluluğu kontrol edilmiş; Git şart değil.
 - [ ] Bölgesel satış hesaplamaları planlanmış.
 - [ ] Çıktı dosyalarının isimleri doğru.
 - [ ] CSV Output Schema doğru.
 - [ ] Data Quality Report içeriği planlanmış.
 - [ ] Kaynak dosyanın korunması planlanmış.
-- [ ] Doğrulama adımları belirtilmiş.
+- [ ] Self/Cross-Validation, eğitmen Independent Validation ve önce/sonra Hash kontrolleri ayrılmış.
 - [ ] Gereksiz paket kurulumu bulunmuyor.
 - [ ] Görev dışı harici sistem erişimi bulunmuyor.
 
@@ -422,10 +422,10 @@ Kullanıcı tarafından değerlendirilen uygulama planının kontrollü şekilde
 
 ### Execution Environment
 
-- Claude Code CLI
+- Claude Desktop — Code / Local
 - Existing Session
 - Approved Plan
-- Default / Manual Mode
+- Manual Mode
 
 ### Execution Preconditions
 
@@ -436,7 +436,7 @@ Kullanıcı tarafından değerlendirilen uygulama planının kontrollü şekilde
 - [ ] Çıktı dosyaları doğru tanımlandı.
 - [ ] Kaynak dosyaların korunması planlandı.
 - [ ] Riskli veya gereksiz işlemler bulunmuyor.
-- [ ] Uygulama için uygun Permission Mode doğrulandı.
+- [ ] Desktop Manual Mode doğrulandı; temiz Workspace ve mevcut araçlar kontrol edildi.
 
 Claude Code'un plan onay arayüzü üzerinden uygulama
 otomatik olarak başlatılmışsa bu Prompt yeniden
@@ -454,7 +454,7 @@ Onaylanan plana uygun şekilde uygulama aşamasına geç.
 Daha önce tanımladığım bütün iş gereksinimlerini,
 iş kurallarını ve çalışma sınırlarını koru.
 
-Kaynak veri dosyasından gerekli hesaplamaları gerçekleştir.
+Kaynak veri dosyasından gerekli hesaplamaları gerçekleştir. Kaynak yoksa başka klasörde arama yapma; dur. Her geçersiz veri satırını bir kez say, tüm ihlalleri raporla. Sonlu olmayan tutarları geçersiz kabul et. Yalnızca mevcut Shell ve araçlarla uyumlu yöntem kullan.
 
 Aşağıdaki çıktı dosyalarını oluştur:
 
@@ -490,6 +490,7 @@ kullanıcı onayı iste.
 5. Uygulanan iş kurallarını özetle.
 6. Varsa tespit ettiğin veri kalitesi problemlerini bildir.
 7. Doğrulayamadığın veya tamamlayamadığın işlemleri belirt.
+8. Kaynak başlangıç/son Hash ve dosya listesi kontrol sonuçlarını, mevcutsa gerçek değerleri bildir. Agent'ın kontrolünü bağımsız insan doğrulaması olarak sunma.
 
 Sonuçlarını Türkçe olarak sun.
 ```
@@ -540,7 +541,7 @@ Independent Validation yerine geçmez.
 
 ## 7. Independent Validation Checkpoint
 
-Prompt 03 tamamlandıktan sonra Claude Code tarafından
+Onaylanan uygulama tamamlandıktan sonra (Prompt 03 kullanılmış olsun veya olmasın) Claude Code tarafından
 oluşturulan sonuçlar bağımsız olarak değerlendirilmelidir.
 
 Bu aşamada Claude Code'a yeni bir analiz Prompt'u
@@ -552,7 +553,8 @@ Doğrulama işlemleri eğitmen tarafından gerçekleştirilecektir.
 
 - Manuel hesaplama
 - Excel
-- PowerShell
+- File Explorer ve metin görüntüleyici
+- PowerShell (yalnızca eğitmenin bağımsız teknik kontrolü)
 - Ground Truth Comparison
 - File Inspection
 - SHA-256 File Hash
@@ -569,7 +571,7 @@ Doğrulama işlemleri eğitmen tarafından gerçekleştirilecektir.
 - [ ] Bölgesel satış toplamları doğru.
 - [ ] Bölgesel işlem sayıları doğru.
 - [ ] Geçersiz kayıtlar doğru raporlandı.
-- [ ] Kaynak dosya içeriği değişmedi.
+- [ ] Bağımsız önce/sonra SHA-256 kanıtı mevcut; yoksa Not Verified.
 - [ ] Claude Chat sonuçları da bağımsız olarak doğrulandı.
 - [ ] Yetkisiz işlem gözlemlenmedi.
 - [ ] Zorunlu Acceptance Criteria değerlendirildi.
@@ -591,10 +593,10 @@ araştırılması ve kontrollü bir Feedback Loop oluşturulması.
 
 ### Execution Environment
 
-- Claude Code CLI
-- Existing Session veya önceki çalışmanın devamı
+- Claude Desktop — Code / Local
+- Aynı temiz Workspace ve ilgili Session
 - Plan Mode for Investigation
-- Default Mode for Approved Correction
+- Manual Mode for Approved Correction
 
 ### Usage Condition
 
@@ -666,7 +668,7 @@ Referans cevapları arama veya kullanma.
 
 Yeni paket yükleme.
 
-Görev kapsamı dışında işlem yapma.
+Görev kapsamı dışında işlem yapma. Kaynak bulunamazsa başka yerde arama yapmadan dur. Mevcut Shell/Runtime ile uyumlu araç kullan; çıktı dışında dosya değiştirme. Satır bazlı sayım ve sonlu değer kurallarını koru.
 
 Problemin nedenini doğrulayabiliyorsan açıkla.
 
@@ -690,7 +692,7 @@ Eğitmen tarafından aşağıdaki bilgiler değerlendirilmelidir:
 
 Düzeltme planı onaylanmadan uygulama gerçekleştirilmemelidir.
 
-Plan uygun bulunursa kontrollü uygulama aşamasına geçilir.
+Plan uygun bulunursa Desktop Manual Mode ile kontrollü uygulama aşamasına geçilir; gerekli üzerine yazma işlemi ayrıca onaylanır.
 
 Gerekirse Prompt 03 içerisindeki onay yaklaşımı,
 düzeltme kapsamına uygun şekilde yeniden kullanılabilir.
@@ -839,18 +841,20 @@ dokümanını inceleyebilirsiniz.
 | Business Rule Alignment                      | Reviewed       |
 | Ground Truth Leakage Review                  | Reviewed       |
 | Claude Chat Execution                        | Not Run        |
-| Claude Code Planning Execution               | Not Run        |
-| Claude Code Implementation Execution         | Not Run        |
+| Prior Desktop PoC | Completed with Findings |
+| Revised clean Workspace planning execution | Not Run |
+| Revised clean Workspace implementation | Not Run |
+| Python-free / regression tests | Not Run |
 | Feedback Loop Execution                      | Not Run        |
 | Release Readiness                            | In Development |
 
-Prompt'lar gerçek demo ortamında test edilmeden
-eğitim kullanımına hazır kabul edilmemelidir.
+İlk PoC önceki talimatlarla repository kökünde yürütüldü; ayrı Chat karşılaştırması yapılmadı. Revize Prompt'lar temiz Local Workspace'te test edilmeden eğitim kullanımına hazır kabul edilmemelidir. Referans cevaplar gerçek Prompt metinlerine dahil edilmez.
 
 ---
 
 ## 15. Related Resources
 
+- [Architecture Decisions](../../../docs/decisions.md)
 - [Demo Instructions](README.md)
 - [Module 01 Overview](../README.md)
 - [Source Dataset](input/sales.csv)

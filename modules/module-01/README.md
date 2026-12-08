@@ -3,6 +3,8 @@
 
 > Claude Code: Agentic AI Productivity & Business Automation
 
+**Execution baseline:** Desktop-First, CLI-Supported, Local-First. Katılımcılar Terminal veya Git komutu yazmaz; eğitmen gerektiğinde teknik doğrulama için CLI kullanabilir.
+
 ## 1. Module Overview
 
 Bu modül, Claude Code ve Agentic AI sistemlerinin temel çalışma prensiplerini açıklamak amacıyla hazırlanmıştır.
@@ -33,27 +35,21 @@ Bu modülün temel amaçları:
 
 ## 3. Prerequisites
 
-Bu modül herhangi bir programlama bilgisi gerektirmez.
+Bu modül 45 dakikalık, eğitmen tarafından yönetilen Live Demo ve kavramsal anlatımdan oluşur; programlama, Terminal veya Git bilgisi gerekmez.
 
-Live Demo ortamı eğitmen tarafından önceden hazırlanacaktır.
+| Component | Requirement |
+| --- | --- |
+| Claude Desktop — Chat / Code | Required |
+| Claude Code erişimli hesap, internet | Required |
+| Local Session, Plan ve Manual | Eğitim öncesi doğrulanır |
+| File Explorer ve Web Browser | Required |
+| Spreadsheet / Text Editor | Excel veya uyumlu uygulama / Notepad |
+| Python 3.10+ | Recommended; PoC'de kullanıldı, Python-free test pending |
+| Git for Windows | Recommended; Worktree kullanılmayacak |
+| Claude Code CLI | Instructor / Optional |
+| Node.js, MCP, CLAUDE.md | Not required for Module 01 |
 
-Katılımcıların demo çalışmasını kendi bilgisayarlarında tekrar gerçekleştirebilmesi için aşağıdaki gereksinimler karşılanmalıdır.
-
-| Component                | Requirement                     |
-| ------------------------ | ------------------------------- |
-| Claude Account           | Required                        |
-| Claude Chat Access       | Required                        |
-| Claude Code Access       | Required                        |
-| Claude Code Installation | Required                        |
-| Terminal                 | PowerShell veya uyumlu Terminal |
-| Internet Connection      | Required                        |
-| Spreadsheet Application  | Excel veya uyumlu uygulama      |
-| Text Editor              | Notepad veya Visual Studio Code |
-| Programming Knowledge    | Not Required                    |
-| Git Knowledge            | Not Required                    |
-| External Dependencies    | Not Required                    |
-
-Kurulum ve ortam hazırlığı için [Setup Guide](../../docs/setup-guide.md) dokümanını inceleyebilirsiniz.
+Kurulum için [Setup Guide](../../docs/setup-guide.md), mimari için [Architecture Decisions](../../docs/decisions.md) incelenir. Runtime veya araç bulunamazsa kurulum yapmadan eğitmene bildirilir.
 
 ---
 
@@ -114,8 +110,8 @@ Claude Chat ve Claude Code, Claude modelleriyle farklı çalışma ortamları ü
 | Document Analysis            | Supported                                         | Supported                                 |
 | Data Analysis                | Supported                                         | Supported                                 |
 | File Generation              | Depends on available features                     | Supported through tools                   |
-| Execution Environment        | Browser-based service and available tools         | Local CLI environment and available tools |
-| Local Workspace Access       | Not available by default in standard browser chat | Subject to permissions                    |
+| Execution Environment        | Desktop Chat and available service tools          | Desktop Code Local Session and local tools |
+| Local Workspace Access       | Not assumed in standard Chat; integration-dependent | Subject to permissions                    |
 | Permission Management        | Environment-dependent                             | Configurable                              |
 | Local File Operations        | Integration-dependent                             | Supported through tools                   |
 | Terminal Operations          | Environment-dependent                             | Supported through local tools             |
@@ -175,7 +171,7 @@ Claude Code tarafından kullanılan bazı Tool işlemleri yerel bilgisayarda ger
 
 Ancak Claude modelinin Inference işlemleri, standart kullanımda yapılandırılan AI hizmeti üzerinden yürütülür.
 
-Claude Code'un Terminal içerisinde çalışması, bütün AI işlemlerinin yerel bilgisayarda gerçekleştirildiği anlamına gelmez.
+Claude Desktop Code Local Session, Tool işlemlerinin yerel yürütülmesini sağlar; Prompt, dosya içeriği ve Tool Results yapılandırılmış AI hizmetine gönderilebilir. Local Execution, Local Inference değildir.
 
 ---
 
@@ -252,7 +248,7 @@ Tool Calling, AI Agent'ın belirli bir işlemi gerçekleştirmek için uygun bir
 | File Writing       | Yeni raporların oluşturulması                             |
 | File Editing       | Mevcut çalışma dosyalarının düzenlenmesi                  |
 | File Discovery     | İlgili dosyaların bulunması                               |
-| Terminal Execution | Hesaplama ve dosya işleme görevlerinin gerçekleştirilmesi |
+| Shell Tool Execution | Agent'ın hesaplama ve dosya işleme görevlerini gerçekleştirmesi; kullanıcı komut yazmaz |
 | External Tools     | Harici sistemlerle yetkili etkileşim kurulması            |
 
 Tool Calling sırasında gerçekleştirilebilecek işlemler, kullanılan ortam ve erişim yetkilerine bağlıdır.
@@ -362,11 +358,11 @@ Live Demo kapsamında aşağıdaki kavramlar gözlemlenecektir:
 
 | Stage    | Title                        | Environment        |
 | -------- | ---------------------------- | ------------------ |
-| Stage 01 | Traditional Chat Interaction | Claude Chat        |
-| Stage 02 | Agentic Workflow             | Claude Code        |
-| Stage 03 | Output Validation            | Excel & PowerShell |
+| Stage 01 | Traditional Chat Interaction | Claude Desktop — Chat, new conversation |
+| Stage 02 | Agentic Workflow             | Claude Desktop — Code, new Local Session, Plan → Manual |
+| Stage 03 | Independent Output Validation | File Explorer, Excel, text viewer; instructor SHA-256 |
 
-Üç aşama aynı iş senaryosuna ait olduğu için tek bir demo Workspace yapısı altında geliştirilecektir.
+Üç aşama tek Live Demo kapsamındadır. Chat'e yalnızca CSV yüklenir; Code için repository dışında temiz Local Workspace seçilir. Aynı Business Rules ve mümkünse aynı model kullanılır. Chat çıktısı, referans sonuçları ve README Agent'a verilmez. Bu bir model benchmark'ı değildir.
 
 ### Demo Workflow
 
@@ -388,7 +384,7 @@ flowchart TD
 | Demo Instructions | `demo-01/README.md`       |
 | Prompts           | `demo-01/prompts.md`      |
 | Source Dataset    | `demo-01/input/sales.csv` |
-| Generated Outputs | `demo-01/output/`         |
+| Generated Outputs | Temiz Local Workspace içindeki `output/` |
 | Expected Outputs  | `demo-01/expected/`       |
 
 ### Expected Deliverables
@@ -404,7 +400,7 @@ Demo kapsamındaki ayrıntılı Business Requirements, Business Rules, Prompt ta
 
 ## 14. Module Directory Structure
 
-Modül tamamlandığında aşağıdaki klasör yapısı kullanılacaktır.
+Eğitim materyallerinin arşiv yapısı aşağıdaki gibidir; bu dizin Agent'ın çalışma klasörü olarak seçilmez.
 
 ```text
 module-01/
@@ -434,7 +430,7 @@ Generated Output Files, Version Control kapsamı dışında tutulacaktır.
 
 Expected Outputs, yalnızca doğrulama amacıyla kullanılmalıdır.
 
-Bağımsız doğrulama gerektiren çalışmalarda referans sonuçları Agent'ın erişemediği bir ortamda tutulmalıdır.
+File Explorer ile repository dışında `Claude-Code-Training/module-01/demo-01/` gibi temiz bir klasör oluşturulur. Yalnızca `input/sales.csv` kopyalanır, boş `output/` hazırlanır. `expected/`, cevap içeren dokümanlar ve önceki çıktılar ayrı tutulur. Klasör seçimi tek başına teknik güvenlik sınırı değildir; erişim izinleri ve Tool Call kayıtları değerlendirilir.
 
 ---
 
@@ -467,7 +463,7 @@ flowchart TD
 | Source File Integrity    | Kaynak dosyaların korunması            |
 | Ground Truth Comparison  | Referans sonuçlarla karşılaştırma      |
 
-AI Agent tarafından gerçekleştirilen Self-Validation işlemi, tek başına Independent Validation olarak değerlendirilmemelidir.
+AI Agent'ın Self-Validation ve farklı araçlarla Cross-Validation işlemleri Independent Validation değildir. Eğitmen fiziksel dosyaları, manuel/Excel hesaplarını ve referansları ayrı değerlendirir; bağımsız önce/sonra SHA-256 kanıtı yoksa Source File Integrity Not Verified kalır. Sayısal doğruluk, yönetim yorumlarının doğruluğunu garanti etmez.
 
 ---
 
@@ -483,7 +479,8 @@ Modül kapsamında aşağıdaki güvenlik prensipleri uygulanacaktır:
 - Bypass Permissions kullanılmayacaktır.
 - Gereksiz paket kurulumu yapılmayacaktır.
 - Yetkisiz harici sistem erişimleri gerçekleştirilmeyecektir.
-- Ground Truth dosyaları analiz kaynağı olarak kullanılmayacaktır.
+- Ground Truth dosyaları ve cevap içeren README çalışma klasörü dışında tutulacaktır.
+- Plan incelenmeden Manual uygulamaya geçilmeyecek; kapsam dışı erişim, Computer Use, browser integration, Remote Control ve gereksiz MCP kullanılmayacaktır.
 - AI-generated sonuçlar bağımsız olarak doğrulanacaktır.
 
 Working Directory ve Prompt içerisindeki kısıtlamalar tek başına teknik güvenlik sınırı oluşturmaz.
@@ -500,7 +497,7 @@ Aşağıdaki konular sonraki modüllerde detaylı olarak ele alınacaktır.
 
 | Topic                              | Related Module |
 | ---------------------------------- | -------------- |
-| Terminal Fundamentals              | Module 02      |
+| Claude Code Environments / Basic CLI Awareness | Module 02 |
 | Workspace Management               | Module 02      |
 | Permission Modes                   | Module 03      |
 | Security Settings                  | Module 03      |
@@ -596,17 +593,20 @@ Modül sonunda katılımcıların aşağıdaki yetkinlikleri kazanması hedeflen
 | ------------------- | -------------- |
 | Module Overview     | Prepared       |
 | Learning Objectives | Prepared       |
-| Module Presentation | Prepared       |
-| Demo Documentation  | Prepared        |
+| Module Presentation | Prepared — Desktop compatibility review pending |
+| Demo Documentation  | Desktop revision prepared |
 | Synthetic Dataset   | Prepared        |
-| Demo Prompts        | Prepared        |
+| Demo Prompts        | Desktop revision prepared — clean run pending |
 | Expected Outputs    | Prepared        |
-| Live Demo Execution | Not Run        |
-| Output Validation   | Not Run        |
-| Security Validation | Not Run        |
+| Desktop PoC | Completed with Findings |
+| Separate Claude Chat comparison | Not Run |
+| Clean Workspace Live Demo | Not Run |
+| Final Output Validation | Not Run (revised workflow) |
+| Security Validation | Not Verified / clean run pending |
+| Runtime portability / regression tests | Not Run |
 | Release Readiness   | In Development |
 
-Live Demo çalışmaları tamamlanmadan ve zorunlu Acceptance Criteria doğrulanmadan modül Ready for Training durumuna geçirilmeyecektir.
+2026-12-08 Desktop PoC'de kullanıcı planı onayladı ve iki çıktı üretildiği raporlandı; bildirilen sayısal değerler referansla eşleşti. Ancak repository kökü kullanıldı, ayrı Chat karşılaştırması yapılmadı, bağımsız Hash baseline/son değer ve referans erişimi doğrulanmadı. Python-free ortam ve satır bazlı sayım Edge Cases test edilmedi. Bu nedenle revize edilmiş clean run ve zorunlu Acceptance Criteria tamamlanmadan Ready for Training verilmez. Ayrıntılar: [Architecture Decisions](../../docs/decisions.md).
 
 ---
 
@@ -614,6 +614,7 @@ Live Demo çalışmaları tamamlanmadan ve zorunlu Acceptance Criteria doğrulan
 
 ### Repository Documentation
 
+- [Architecture Decisions](../../docs/decisions.md)
 - [Training Curriculum](../../docs/curriculum.md)
 - [Setup Guide](../../docs/setup-guide.md)
 - [Demo Development Standards](../../docs/demo-standards.md)
@@ -623,7 +624,8 @@ Live Demo çalışmaları tamamlanmadan ve zorunlu Acceptance Criteria doğrulan
 ### Official Documentation
 
 - [Claude Code Documentation](https://code.claude.com/docs)
-- [Claude Code Quickstart](https://code.claude.com/docs/en/quickstart)
+- [Claude Code Desktop](https://code.claude.com/docs/en/desktop)
+- [Claude Code Quickstart — instructor CLI](https://code.claude.com/docs/en/quickstart)
 - [Claude Code Security](https://code.claude.com/docs/en/security)
 - [Claude Code Permissions](https://code.claude.com/docs/en/permissions)
 - [Claude](https://claude.ai/)
@@ -633,6 +635,6 @@ Live Demo çalışmaları tamamlanmadan ve zorunlu Acceptance Criteria doğrulan
 
 ## 23. Next Module
 
-**Module 02 — Terminal Fundamentals & Workspace Management**
+**Module 02 — Claude Code Environments & Workspace Management**
 
-Bir sonraki modülde Terminal kullanımı, File System, Directory Management, Working Directory ve Claude Code Workspace yönetimi uygulamalı olarak ele alınacaktır.
+Bir sonraki modülde Desktop, CLI ve Web farkları, File Explorer, File System, Working Directory, Local Workspace ve Session Management uygulamalı ele alınacaktır. Terminal farkındalık seviyesindedir; katılımcılar komut yazmaz.
