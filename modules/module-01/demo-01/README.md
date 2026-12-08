@@ -1494,9 +1494,9 @@ Bu konular ilgili eğitim modüllerinde ele alınacaktır.
 | Business Rules         | Prepared       |
 | Acceptance Criteria    | Prepared       |
 | Demo Documentation     | Prepared       |
-| Synthetic Dataset      | Pending        |
-| Prompt Files           | Pending        |
-| Reference Output Files | Pending        |
+| Synthetic Dataset      | Prepared        |
+| Prompt Files           | Prepared        |
+| Reference Output Files | Prepared        |
 | Claude Chat Execution  | Not Run        |
 | Claude Code Execution  | Not Run        |
 | Output Validation      | Not Run        |

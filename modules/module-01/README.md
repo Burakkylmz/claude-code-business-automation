@@ -597,10 +597,10 @@ Modül sonunda katılımcıların aşağıdaki yetkinlikleri kazanması hedeflen
 | Module Overview     | Prepared       |
 | Learning Objectives | Prepared       |
 | Module Presentation | Prepared       |
-| Demo Documentation  | Pending        |
-| Synthetic Dataset   | Pending        |
-| Demo Prompts        | Pending        |
-| Expected Outputs    | Pending        |
+| Demo Documentation  | Prepared        |
+| Synthetic Dataset   | Prepared        |
+| Demo Prompts        | Prepared        |
+| Expected Outputs    | Prepared        |
 | Live Demo Execution | Not Run        |
 | Output Validation   | Not Run        |
 | Security Validation | Not Run        |
