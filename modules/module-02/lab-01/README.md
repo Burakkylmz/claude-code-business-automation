@@ -3,7 +3,7 @@
 > Module 02 — Claude Code Environments & Workspace Management  
 > Claude Code: Agentic AI Productivity & Business Automation
 
-## 1. LAB Overview
+## 1. LAB Overview & Business Scenario
 
 Bu LAB, iş profesyonellerinin Claude Desktop Code kullanarak bağımsız bir Local Workspace oluşturmasını, doğal dil ile görev vermesini ve yerel dosya çıktıları üretmesini amaçlar. Odak noktası programlama değil; dosya yollarını, çalışma alanını, oturumları ve Agent'ın işlem kapsamını yönetmektir.
 
@@ -23,24 +23,6 @@ Bu LAB, iş profesyonellerinin Claude Desktop Code kullanarak bağımsız bir Lo
 
 Modülün önerilen uygulama süresi 20 dakikadır. Kurulum ve hesap erişimi eğitim öncesinde hazırlanmalıdır. Süre dolarsa görev kapsamı genişletilmez; eğitmen mevcut çıktılar üzerinden açıklamayı tamamlar.
 
----
-
-## 2. Learning Objectives
-
-Katılımcılar:
-
-- File Explorer ile bağımsız bir Local Workspace oluşturabilir.
-- File, Directory, File Extension, Absolute Path ve Relative Path kavramlarını uygulayabilir.
-- Doğru Project Folder ile yeni bir Local Session başlatabilir.
-- Agent'ın inceleme, planlama ve dosya oluşturma adımlarını gözlemleyebilir.
-- Planı değerlendirebilir ve gerekli işlemlere kontrollü onay verebilir.
-- Üretilen Markdown ve CSV dosyalarını bağımsız olarak açıp inceleyebilir.
-- Görevi tamamladıktan sonra aktif işlemi kontrol edip Session'ı sonlandırabilir.
-
----
-
-## 3. Business Scenario
-
 Bir operasyon ekibi haftalık toplantısında sevkiyat kayıtları, ortak raporlama şablonu, müşteri talep kategorileri ve açık operasyon taleplerini değerlendirmiştir.
 
 Ham toplantı notları farklı konuları, kararları, gelecekte yapılacak işleri, tekrar edilen görevleri ve henüz karara bağlanmamış önerileri aynı metinde içerir.
@@ -52,28 +34,15 @@ Operasyon ekibi bu notlardan iki kullanılabilir iş çıktısı elde etmek iste
 
 Bu LAB'da Agent görevleri yalnızca **raporlar**. Toplantı daveti göndermek, sevkiyat kayıtlarını güncellemek, rapor taşımak veya yazılım satın almak gibi gerçek iş işlemlerini gerçekleştirmez.
 
----
+**Learning objectives:** [Module 02](../README.md#2-learning-objectives) içindeki LO-03–LO-08 yetkinliklerini uygulamak; doğru dosya yolu, Workspace, Local Session, plan onayı ve bağımsız dosya incelemesi.
 
-## 4. Prerequisites
+## 2. Prerequisites & Workspace Structure
 
-| Component | Requirement |
-| --- | --- |
-| Claude Desktop | Chat ve Code erişimi olan kurulum; LAB için Code kullanılır |
-| Claude account & internet | Code erişimi ve kurum politikalarına uygun hesap |
-| Local Session | Başlatılabilir olmalıdır |
-| Plan / Manual | Arayüzde erişilebilir olmalıdır |
-| File Explorer | Workspace ve dosya işlemleri |
-| Text editor | Notepad veya uygun metin görüntüleyici |
-| Spreadsheet | Excel veya eşdeğer CSV okuyucu |
-| Python, Node.js, Git, CLI | Katılımcı için zorunlu değildir; yeni kurulum yapılmaz |
+[Module 02 — Prerequisites](../README.md#3-prerequisites--teaching-sequence) ve [Setup Guide](../../../docs/setup-guide.md) koşullarını kontrol edin. Code/Local ve Plan/Manual erişimi, File Explorer, Text Editor ve CSV okuyucu gereklidir.
 
 Kurulu bir Shell veya Runtime Agent tarafından kullanılabilir; belirli bir Runtime, komut veya Tool Call sırası şart koşulmaz. Mevcut araçlarla görev gerçekleştirilemiyorsa eğitmene bildirilir. Kurulum ve erişim için [Setup Guide](../../../docs/setup-guide.md) incelenir.
 
----
-
-## 5. Workspace Structure
-
-### 5.1. Training repository structure
+### Training Repository
 
 ```text
 modules/module-02/lab-01/
@@ -90,7 +59,7 @@ modules/module-02/lab-01/
 
 Bu LAB yapısı tamamlanmıştır. [Instructor Application Guide](../instructor/Claude_Code_M2_LAB01_Egitmen_Kilavuzu.md) ayrı instructor/ klasöründe yer alır. PowerPoint ayrı eğitim materyali olarak dağıtılır. Eğitmen kılavuzu ve referans cevaplar çalışma kopyasına eklenmez.
 
-### 5.2. Participant Execution Workspace
+### Participant Execution Workspace
 
 File Explorer ile repository dışında, örneğin Belgeler (Documents) altında şu yapıyı oluşturun:
 
@@ -107,17 +76,9 @@ Claude-Code-Training/module-02/lab-01/
 - Klasör konumunu katılımcı kendi bilgisayarına göre belirleyebilir; göreli dosya yolları korunmalıdır.
 - Workspace seçimi tek başına bir Sandbox veya teknik erişim sınırı değildir.
 
-| Path Type | Example |
-| --- | --- |
-| Absolute Path (örnek) | `C:\Users\Example\Documents\Claude-Code-Training\module-02\lab-01\input\meeting_notes.txt` |
-| Relative Path — source | `input/meeting_notes.txt` |
-| Relative Path — output | `output/meeting_summary.md` |
+Absolute/Relative Path ve Working Directory için [Module 02](../README.md#absolute-path-relative-path--working-directory) örneklerini inceleyin. Kaynak: `input/meeting_notes.txt`; çıktı: `output/meeting_summary.md` ve `output/action_items.csv`.
 
-Göreli yollar seçilen çalışma klasörü esas alınarak yorumlanmalıdır. Agent'ın kullandığı Shell alt klasörde çalışıyorsa Working Directory değişebilir.
-
----
-
-## 6. Input File
+## 3. Input File
 
 [meeting_notes.txt](input/meeting_notes.txt), UTF-8 biçiminde sentetik ham toplantı notlarıdır. İçerikteki kişiler, olaylar ve sayılar kurgusaldır.
 
@@ -134,9 +95,7 @@ Kaynakta 24 sevkiyat kaydından 5'inde teslimat tarihi eksik olduğu belirtilir.
 
 Kaynak dosyayı Notepad ile açıp içeriği inceleyin. Yeniden kaydetmeden kapatın. Dosya uzantısının .txt olduğundan emin olun.
 
----
-
-## 7. Business Requirements
+## 4. Business Requirements & Rules
 
 | ID | Requirement |
 | --- | --- |
@@ -150,10 +109,6 @@ Kaynak dosyayı Notepad ile açıp içeriği inceleyin. Yeniden kaydetmeden kapa
 | BR-08 | output/action_items.csv dosyasını belirlenen şemaya göre oluştur. |
 | BR-09 | Çıktıları kaynakla karşılaştır ve kaynak dosyayı koru. |
 
----
-
-## 8. Business Rules
-
 | ID | Rule |
 | --- | --- |
 | RULE-01 | Kaynak notların desteklemediği olgu, karar, görev, kişi veya tarih eklenmez. |
@@ -166,7 +121,7 @@ Kaynak dosyayı Notepad ile açıp içeriği inceleyin. Yeniden kaydetmeden kapa
 | RULE-08 | Görev açıklamaları Türkçe, kısa ve anlamı koruyacak biçimde yazılır. Aksiyonların gerçek dünyada uygulanması kapsam dışıdır. |
 | RULE-09 | Kaynak dosya değiştirilmez; yalnızca belirlenen iki iş çıktısı output/ altında oluşturulur. |
 
-### 8.1. Classification examples
+### Classification Examples — Human Only
 
 - Ortak rapor şablonunun kullanılmasına karar verilmesi bir **Decision**; Deniz'in şablonu hazırlayıp paylaşması bir **Action Item**'dır.
 - Her cuma açık taleplerin gözden geçirilmesi sürekli bir **Decision**'dır; ilk toplantı davetini gönderme ise ayrı, somut bir **Action Item**'dır.
@@ -176,11 +131,9 @@ Kaynak dosyayı Notepad ile açıp içeriği inceleyin. Yeniden kaydetmeden kapa
 
 Bu örnekler eğitmen kontrolü içindir. Agent'a bu bölüm veya referans cevaplar gönderilmez.
 
----
+## 5. Expected Deliverables & Output Contract
 
-## 9. Expected Deliverables & Output Contract
-
-### 9.1. Meeting Summary
+### Meeting Summary
 
 **Path:** `output/meeting_summary.md`
 
@@ -197,7 +150,7 @@ Markdown raporu aşağıdaki bölümleri içermelidir:
 
 Markdown başlıklarının birebir aynı olması zorunlu değildir; içeriğin anlamı ve ayrımlar korunmalıdır. Eksik bilgiler raporda açıkça "Belirtilmemiş" olarak gösterilir. Özet Türkçe olmalı ve kaynakta bulunmayan tamamlanma durumu veya karar içermemelidir.
 
-### 9.2. Action Items CSV
+### Action Items CSV
 
 **Path:** `output/action_items.csv`
 
@@ -224,9 +177,7 @@ action_id,action_item,owner,due_date
 
 Excel veya eşdeğer Spreadsheet ile dosya açıldığında dört sütun görünmelidir. Tarihlerin görüntü biçimi uygulama ayarlarına göre değişebilir; dosyanın asıl metnindeki değerler ISO biçiminde kalmalıdır.
 
----
-
-## 10. Execution Workflow
+## 6. Execution Workflow
 
 ```mermaid
 flowchart TD
@@ -245,46 +196,33 @@ flowchart TD
 
 ### Stage A — Prepare
 
-1. File Explorer ile lab-01, input ve output klasörlerini oluşturun.
-2. meeting_notes.txt dosyasını input altına kopyalayın.
-3. Dosyayı ve boş output klasörünü görüntüleyin.
+Workspace yapısını hazırlayın (Section 2); kaynak dosya adı, uzantısı ve boş output/ klasörünü doğrulayın.
 
 ### Stage B — Start Local Session
 
-4. Claude Desktop uygulamasını açın ve Code sekmesine geçin.
-5. Yeni bir Session başlatın, Environment olarak Local seçin.
-6. Project Folder olarak hazırladığınız lab-01 klasörünü seçin.
-7. Erişilebilir modeli seçin; eğitim için uygun bir Sonnet modeli kullanılabilir.
-8. Permission Mode olarak Plan seçin. Varsa Workspace Trust uyarısında doğru klasörü ve kapsamı inceleyin.
-
-Arayüz etiketleri ve konumları Desktop sürümüne göre farklılık gösterebilir. Cloud, SSH veya Git Worktree bu uygulamada kullanılmaz.
+Claude Desktop > Code > New Session > Local > lab-01 Project Folder > erişilebilir model (ör. Sonnet) > Plan Mode. Workspace Trust uyarısında klasör ve kapsamı inceleyin. Arayüz sürüme göre değişebilir; Cloud, SSH ve Git Worktree kullanılmaz.
 
 ### Stage C — Planning
 
-9. [prompts.md](prompts.md) içindeki Prompt 01 — Meeting Notes Analysis & Planning metnini gönderin. Bu dokümanın tamamını Agent'a göndermeyin.
-10. Context Gathering ve Tool Calls görünüyorsa hangi dosyanın incelendiğini gözlemleyin.
-11. Planın kaynak yolu, görev çıkarma kuralları, iki çıktı yolu, CSV şeması ve kaynak koruma açısından uygunluğunu değerlendirin.
-12. Plan hatalıysa değişiklik yapılmadan revizyon isteyin. Plan aşamasında iş çıktısı oluşmamalıdır; uygulamanın dahili planlama kayıtları ayrı değerlendirilir.
+1. [prompts.md](prompts.md) içindeki Prompt 01 — Meeting Notes Analysis & Planning metnini gönderin. Bu dokümanın tamamını Agent'a göndermeyin.
+2. Context Gathering ve Tool Calls görünüyorsa hangi dosyanın incelendiğini gözlemleyin.
+3. Planın kaynak yolu, görev çıkarma kuralları, iki çıktı yolu, CSV şeması ve kaynak koruma açısından uygunluğunu değerlendirin.
+4. Plan hatalıysa değişiklik yapılmadan revizyon isteyin. Plan aşamasında iş çıktısı oluşmamalıdır; uygulamanın dahili planlama kayıtları ayrı değerlendirilir.
 
 ### Stage D — Controlled Execution
 
-13. Plan uygunsa Desktop arayüzünde Manual uygulama yolunu seçin ve onay verin.
-14. Uygulama otomatik başlamadıysa aynı Session içinde [Prompt 02 — Plan Approval & Execution](prompts.md) metnini gönderin; otomatik başladıysa tekrar göndermeyin.
-15. İzin taleplerini işlem kapsamına göre değerlendirin. Bypass permissions, Auto veya Accept edits kullanmayın; beklenmeyen işlemi durdurun.
-16. Agent'ın yerel dosya işlemlerini gözlemleyin. Katılımcı Terminal veya Git komutu yazmaz.
+1. Plan uygunsa Desktop arayüzünde Manual uygulama yolunu seçin ve onay verin.
+2. Uygulama otomatik başlamadıysa aynı Session içinde [Prompt 02 — Plan Approval & Execution](prompts.md) metnini gönderin; otomatik başladıysa tekrar göndermeyin.
+3. İzin taleplerini işlem kapsamına göre değerlendirin. Bypass permissions, Auto veya Accept edits kullanmayın; beklenmeyen işlemi durdurun.
+4. Agent'ın yerel dosya işlemlerini gözlemleyin. Katılımcı Terminal veya Git komutu yazmaz.
 
-### Stage E — Inspect & Close
+### Stage E — Inspect, Validate & Close
 
-17. İşlem tamamlandığında File Explorer ile output klasörünü açın.
-18. meeting_summary.md dosyasını Notepad veya uygun Markdown görüntüleyicide açın.
-19. action_items.csv dosyasını Excel veya eşdeğer araçla UTF-8 ve virgül ayırıcı kullanarak görüntüleyin.
-20. Sonuçları kaynak notlar ve eğitmenin ayrı referanslarıyla karşılaştırın.
-21. Hata varsa aynı Session içinde kontrollü düzeltme planı isteyin; uygun planı Manual olarak onaylayın.
-22. Aktif işlemin tamamlandığını kontrol edin ve Session'dan çıkın. Oturumun kapatılması üretilen yerel dosyaları silmez.
+1. File Explorer ile output/ klasörünü açın; Markdown dosyasını Text Editor, CSV dosyasını UTF-8 ve virgül ayırıcısıyla Excel veya eşdeğer araçta inceleyin.
+2. Bağımsız kontrol için Section 7'deki Acceptance Criteria ve kaynak notları kullanın. Hata varsa yalnızca ilgili düzeltmeyi aynı Session'da planlatın ve uygun planı Manual olarak onaylayın.
+3. Aktif işlem kalmadığını kontrol edin ve Session'dan çıkın. Oturumu kapatmak yerel çıktı dosyalarını silmez.
 
----
-
-## 11. Acceptance Criteria
+## 7. Acceptance Criteria & Independent Output Validation
 
 Aşağıdaki kriterler bu eğitim uygulamasına özgüdür. Bunlar kapsamlı bir yazılım release test süreci değil, gözlemlenebilir pratik başarı ölçütleridir.
 
@@ -304,9 +242,11 @@ Aşağıdaki kriterler bu eğitim uygulamasına özgüdür. Bunlar kapsamlı bir
 
 AC-01–AC-11 henüz canlı LAB üzerinde çalıştırılmamıştır (Not Run). İncelenemeyen teknik kontroller Not Verified olarak belirtilir; görünür işlem incelemesi kapsam dışı erişimin hiç gerçekleşmediğinin kesin kanıtı değildir.
 
----
+İki fiziksel dosyayı, CSV header, dört sütun, altı veri satırı ve sıralı kimlikleri kontrol edin. Sorumlu/tarih eşleşmelerini ve boş alanları kaynakla, üç karar ve açık konu ayrımını Markdown raporuyla karşılaştırın. Kaynak dosyayı yeniden açın; gözlemlenen değişiklikleri ve görünen Tool/Permission kayıtlarını inceleyin. Agent'ın doğrulama beyanı insan doğrulaması değildir.
 
-## 12. Instructor Reference — Expected Results
+Kapsamlı SHA-256, Regression Testing ve Release Validation bu canlı LAB'ın zorunlu adımları değildir. Bağımsız Hash ölçümü yapılmadıysa byte düzeyinde kaynak bütünlüğü doğrulanmış sayılmaz. CSV ve Markdown biçimlendirmesi doğru olduğu halde kaynak anlamı yanlışsa uygulama başarılı değildir.
+
+## 8. Instructor Reference — Expected Results
 
 **Yalnızca eğitim sonrası kontrol için. Agent'a bu bölüm, expected dosyaları veya cevaplar verilmez.**
 
@@ -333,23 +273,9 @@ AC-01–AC-11 henüz canlı LAB üzerinde çalıştırılmamıştır (Not Run). 
 
 Aksiyon metinleri birebir aynı olmak zorunda değildir; anlam ve alan değerleri korunmalıdır. Step 06'da hazırlanan [meeting_summary.md](expected/meeting_summary.md) ve [action_items.csv](expected/action_items.csv) yalnızca eğitmen kontrolü için kullanılır.
 
----
+## 9. Security, Troubleshooting & Scope
 
-## 13. Output Validation
-
-1. output klasöründe iki beklenen dosyanın bulunduğunu kontrol edin.
-2. CSV header, dört sütun, altı veri satırı ve sıralı kimlikleri inceleyin.
-3. Kaynaktan sorumlu ve teslim tarihi eşleştirmelerini okuyun; boş değerleri kontrol edin.
-4. Markdown raporunda üç karar ve açık konuların ayrımını inceleyin.
-5. Kaynak dosyayı tekrar açın; gözlemlenen beklenmeyen değişiklikleri kontrol edin.
-6. Görünen Tool / Permission kayıtlarını değerlendirin; Agent'ın kendi doğrulama beyanını insan doğrulaması ile karıştırmayın.
-7. Eksik veya hatalı içerik varsa yalnızca ilgili düzeltmeyi planlatın ve kontrollü onaylayın.
-
-Kapsamlı SHA-256, Regression Testing ve Release Validation bu canlı LAB'ın zorunlu adımları değildir. Bağımsız Hash ölçümü yapılmadıysa byte düzeyinde kaynak bütünlüğü doğrulanmış sayılmaz. CSV ve Markdown biçimlendirmesi doğru olduğu halde kaynak anlamı yanlışsa uygulama başarılı değildir.
-
----
-
-## 14. Security Considerations
+### Security Considerations
 
 - Yalnızca sentetik eğitim notları kullanılır. Gerçek müşteri veya çalışan verileri paylaşılmaz.
 - Agent'a repository kökü, kişisel Belgeler klasörünün tamamı veya gereksiz entegrasyonlar verilmez.
@@ -363,9 +289,7 @@ Kapsamlı SHA-256, Regression Testing ve Release Validation bu canlı LAB'ın zo
 
 Bkz. [Security Guidelines](../../../docs/security-guidelines.md) ve [Architecture Decisions](../../../docs/decisions.md).
 
----
-
-## 15. Troubleshooting
+### Troubleshooting
 
 | Symptom | Action |
 | --- | --- |
@@ -382,32 +306,11 @@ Bkz. [Security Guidelines](../../../docs/security-guidelines.md) ve [Architectur
 
 Tekrar uygulama için yeni bir temiz LAB klasörü kullanın veya mevcut çıktıları eğitmenle güvenli biçimde ayrı konuma alın. Kaynak ve repository referanslarını değiştirmeyin.
 
----
-
-## 16. Completion Checklist
-
-- [ ] Repository dışında lab-01 klasörü, input ve boş output hazırlandı.
-- [ ] Kaynak dosya doğru isim ve uzantıyla kopyalandı.
-- [ ] Yeni Desktop Code Local Session ve doğru Project Folder seçildi.
-- [ ] Plan incelendi ve Manual uygulama onaylandı.
-- [ ] İki çıktı dosyası oluşturuldu ve açıldı.
-- [ ] Altı farklı görev, kararlar ve eksik alanlar kaynakla karşılaştırıldı.
-- [ ] Beklenmeyen değişiklik veya izin isteği gözlemlenirse değerlendirildi.
-- [ ] Aktif işlem tamamlandı ve Session'dan çıkıldı.
-
 Bu liste eğitimde pratik takip içindir; işaretlenmemiş veya gözlemlenmemiş kontroller otomatik olarak Passed kabul edilmez.
-
----
-
-## 17. Key Takeaways & Scope
-
-Doğru Project Folder seçimi, Relative Path kullanımı ve input/output ayrımı Agent'ın iş kapsamını anlaşılır hale getirir. Plan ve Manual akışı kullanıcı kontrolünü destekler. Agent'ın bir dosya oluşturmuş olması içeriğin doğru olduğunu garanti etmez.
 
 Bu LAB'da detaylı Permission Management (Module 03), Model Selection (Module 04), Prompt Engineering (Module 05) ve gelişmiş dosya işleme (Module 06) konuları yalnızca ihtiyaç seviyesinde gösterilir.
 
----
-
-## 18. Related Resources & Readiness
+## 10. Related Resources & Readiness
 
 - [Module 02 Overview](../README.md)
 - [Training Curriculum](../../../docs/curriculum.md)
@@ -427,3 +330,5 @@ Bu LAB'da detaylı Permission Management (Module 03), Model Selection (Module 04
 | Static integration review | Completed — Step 09 |
 | Live LAB execution | Not Run |
 | Training readiness | Not Validated |
+
+Material Development: Completed — Step 09 (static review only). Cihaz uyumluluğu ve canlı uygulama davranışı doğrulanmış değildir; belirli bir Runtime gerektirmemesi tasarım hedefidir, garanti değildir.
