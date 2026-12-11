@@ -155,7 +155,7 @@ flowchart TD
 | Release Readiness           | Eğitim kullanımına uygunluğun değerlendirilmesi |
 | Repository Publication      | Doğrulanmış materyallerin yayınlanması          |
 
-Bir demo, yalnızca dosyaların oluşturulması nedeniyle tamamlanmış kabul edilmemelidir.
+Bir demo, yalnızca dosyaların oluşturulması nedeniyle tamamlanmış kabul edilmemelidir. Materyaller canlı testten önce geliştirme amacıyla repository'ye commit edilebilir; böyle bir yayın yalnız materyal durumunu gösterir, Release Readiness veya Training Readiness kapanışı değildir.
 
 ---
 
@@ -172,7 +172,8 @@ claude-code-business-automation/
 │   ├── curriculum.md
 │   ├── setup-guide.md
 │   ├── demo-standards.md
-│   └── security-guidelines.md
+│   ├── security-guidelines.md
+│   └── decisions.md
 └── modules/
     ├── module-01/
     ├── module-02/
@@ -203,7 +204,7 @@ Her modül, kendi eğitim materyallerini içeren bağımsız bir klasör yapıs�
 module-01/
 ├── README.md
 ├── demo-01/
-└── demo-02/
+└── instructor/  (when prepared)
 ```
 
 Hands-on LAB içeren bir modül için:
@@ -211,26 +212,33 @@ Hands-on LAB içeren bir modül için:
 ```text
 module-08/
 ├── README.md
-├── demo-01/
-└── lab-07/
+├── lab-07/
+└── instructor/
 ```
 
 ### Module README.md Responsibilities
 
-Modül seviyesindeki `README.md` aşağıdaki bilgileri içermelidir:
+Modül seviyesindeki README, teorik öğrenme içeriğinin ve modül navigasyonunun birincil kaynağıdır. Her modülde bir Module README ve her ayrı uygulama için bir Demo/LAB README bulunur. Aynı içeriği tekrar eden ek doküman oluşturulmaz.
 
-- Module Overview
-- Module Objectives
-- Learning Outcomes
-- Prerequisites
-- Related Concepts
-- Live Demos
-- Hands-on LABs
-- Expected Deliverables
-- Security Considerations
-- Related Training Resources
+| Order | Section | Required content |
+| ---: | --- | --- |
+| 1 | Module Overview | Amaç, hedef kitle, süre, ortam, senaryo ve kapsam |
+| 2 | Learning Objectives | Müfredatla uyumlu, ölçülebilir Learning Outcomes; mevcut LO kimlikleri |
+| 3 | Prerequisites & Teaching Sequence | Önceki bilgi, ortak araç gereksinimleri, teori/LAB süreleri |
+| 4 | Core Concepts | Kavramlar, mekanizmalar, trade-off, örnekler ve ilgili güvenlik açıklamaları |
+| 5 | Hands-on Practice | Kısa iş senaryosu, uygulama amacı ve Demo/LAB README bağlantısı |
+| 6 | Scope & Next Module | Kapsam dışı konular, bir sonraki modül veya müfredat bağlantısı |
+| 7 | Key Takeaways | Tekrar etmeyen kısa öğrenme özeti |
+| 8 | Material & Training Readiness | Materyal durumu ve canlı eğitim doğrulamasının ayrı gösterimi |
+| 9 | Related Resources | İlgili repository dokümanları ve resmi kaynaklar |
 
-Modül README dosyası, ilgili modüldeki eğitim materyallerine erişim noktası olarak kullanılacaktır.
+Bu tablo yeni modüller için varsayılan dokuz bölümlü yapıdır. Örneğin yalnız Live Demo içeren Module 01 gibi özel durumlarda ilgili başlıklar birleştirilebilir; zorunlu bilgiler kaybolmaz. Henüz oluşturulmamış modüle kırık bağlantı eklemek yerine müfredata yönlendirilir.
+
+Module README, LAB'a özgü tam veri şemasını, Business Rules tablolarını, Ground Truth cevaplarını, ayrıntılı Execution Workflow'u, Acceptance Criteria ve Test Cases'i tekrar etmez. Kavramsal örnek ile uygulama sözleşmesi farklı amaçlara sahiptir. Kesin uygulama ayrıntıları Bölüm 11 uyarınca ilgili Demo/LAB README'de tutulur.
+
+PowerPoint sunumu ayrı dağıtılır; Instructor Application Guide eğitmen klasöründe ayrı korunur. Bu dokümanların içeriği Module README'ye kopyalanmaz.
+
+Örnek yapı: [Module 02](../modules/module-02/README.md), [Module 05](../modules/module-05/README.md) ve [Module 06](../modules/module-06/README.md).
 
 ---
 
@@ -255,11 +263,11 @@ demo-01/
 
 | Component  | Responsibility                                                |
 | ---------- | ------------------------------------------------------------- |
-| README.md  | İş senaryosu ve uygulama talimatları                          |
+| README.md  | Uygulama sözleşmesi, iş senaryosu, uygulama ve bağımsız doğrulama |
 | prompts.md | Demo kapsamında kullanılacak Prompt'lar                       |
 | input/     | Kaynak dosyalar ve Synthetic Datasets                         |
-| output/    | AI Agent tarafından oluşturulan çıktılar                      |
-| expected/  | Doğrulanmış referans çıktıları                                |
+| output/    | Temiz Execution Workspace'teki gerçek çıktılar; repository'de yalnız .gitkeep |
+| expected/  | İnsan kontrolündeki referans çıktıları; canlı Agent sonucu değildir |
 | .gitkeep   | Boş output klasörünün Git tarafından takip edilmesini sağlama |
 
 ### Optional Components
@@ -290,7 +298,7 @@ demo-01/
 
 Her demo içerisinde tüm opsiyonel klasörlerin bulunması zorunlu değildir.
 
-Gereksiz klasör ve dosya oluşturulmamalıdır.
+Gereksiz klasör ve dosya oluşturulmamalıdır. İş talebinin katılımcı tarafından analiz edilmesi gerekiyorsa business_brief.md ve structured_prompt_template.md gibi ayrı insan materyalleri gerekçeli olarak kullanılabilir. Karşılaştırmalı veya karmaşık LAB'larda evaluation/ altında insan değerlendirme şablonu kullanılabilir. Referans cevaplar ve insan değerlendirmeleri Agent'ın Execution Workspace'ine alınmaz.
 
 ---
 
@@ -443,44 +451,67 @@ JSON içeriği:
 
 PowerShell komutları, Claude Code slash commands ve Natural Language Prompts ayrı tutulmalıdır. CLI komutlarının Desktop'ta mevcut olduğu varsayılmamalıdır.
 
+### 10.4. Documentation ownership & single source of truth
+
+| Material | Primary responsibility |
+| --- | --- |
+| docs/curriculum.md | Onaylı konu kapsamı, modül sırası, eğitim süreleri |
+| docs/decisions.md | Architecture Decisions ve Release Gates |
+| docs/demo-standards.md | Ortak geliştirme, dokümantasyon ve doğrulama standartları |
+| docs/setup-guide.md | Ortak ortam hazırlığı |
+| docs/security-guidelines.md | Ortak güvenlik politikaları |
+| Module README | Teorik içerik, Learning Outcomes ve navigasyon |
+| Demo/LAB README | Kesin uygulama ve değerlendirme sözleşmesi |
+| prompts.md | Çalıştırılacak Prompt metinleri ve insan kullanım notları |
+| instructor/ | Eğitmen uygulama ve öğretim rehberi |
+| input/, expected/, evaluation/ | Yetkili kaynak, insan referansı ve değerlendirme şablonları |
+
+Genel kurallara relative link ile yönlendirilir; uygulamaya özgü güvenlik, izin ve kabul koşulları ilgili LAB'da açıkça belirtilir. Kullanıcının yanlış dosya açmasına neden olan tekrarlar kaldırılır. Aynı bilginin Prompt'a aktarılması işin güvenli ve bağımsız yürütülmesi için gerekliyse bu bir istisnadır; Prompt ile sözleşme tutarlılığı doğrulanır.
+
+### 10.5. Documentation review gates
+
+Refactoring veya yeni modül yayınlama öncesi: onaylı kapsam ve süreleri, Markdown heading/anchor ve relative link'leri, dosya varlığını, BR/RULE/SEC/AC/Test Case kimlik ve sözleşmelerini, Prompt uyumunu, materyal durumunu ve değişiklik kapsamını kontrol et. Gerektiğinde önceki commit ile Git diff ve blob hash karşılaştırması yap. Eğitmen kılavuzları ve veri/çıktı dosyaları kapsam dışıysa byte düzeyinde korunur. GitBook render, harici link erişimi ve canlı testler yapılmadıysa Not Run / Not Verified olarak ayrı kaydedilir.
+
 ---
 
 ## 11. Demo README Standard
 
-Her demo için bir `README.md` dosyası hazırlanacaktır.
+Her Live Demo, Hands-on LAB veya Integrated LAB için bir uygulama README dosyası hazırlanır. Bu doküman kesin iş ve kabul sözleşmesinin birincil kaynağıdır; Module README'deki teoriyi tekrar etmez.
 
-Standart doküman yapısı aşağıdaki bölümlerden oluşacaktır.
+| Order | Section | Required content |
+| ---: | --- | --- |
+| 1 | Overview & Business Scenario | Uygulama amacı, iş problemi, süre ve Module Learning Outcomes bağlantısı |
+| 2 | Prerequisites & Workspace | Uygulamaya özgü preflight, kaynak ve çıktı kapsamı, Ground Truth isolation |
+| 3 | Input Files & Data Contract | Yetkili kaynaklar, şema, veri kalitesi ve exception davranışı |
+| 4 | Business Requirements & Rules | İzlenebilir BR/RULE kimlikleri, karar önceliği ve deterministik kurallar |
+| 5 | Security & Execution Constraints | SEC kimlikleri gerektiğinde, izinler, korunan kaynaklar ve Stop Conditions |
+| 6 | Execution Workflow | Sıralı adımlar, uygun Prompt bağlantıları, onay kapıları ve uygulama sınırları |
+| 7 | Expected Deliverables & Output Contract | Kesin yollar, şemalar, formatlar, değer sözlükleri ve tutarlılık kuralları |
+| 8 | Acceptance Criteria & Independent Validation | AC kimlikleri, yöntem, Ground Truth, evidence statuses ve gerekiyorsa test/ölçüm/traceability |
+| 9 | Troubleshooting & Feedback Loop | Güvenli hata yönetimi, sınırlı düzeltme, ilk kanıtın korunması |
+| 10 | Related Resources & Readiness | Referanslar, materyal durumu, canlı test ve eğitim hazırlığı |
 
-| Order | Section                 |
-| ----: | ----------------------- |
-|    01 | Demo Title              |
-|    02 | Demo Overview           |
-|    03 | Learning Objectives     |
-|    04 | Business Scenario       |
-|    05 | Prerequisites           |
-|    06 | Workspace Structure     |
-|    07 | Input Files             |
-|    08 | Business Requirements   |
-|    09 | Business Rules          |
-|    10 | Execution Instructions  |
-|    11 | Expected Deliverables   |
-|    12 | Acceptance Criteria     |
-|    13 | Output Validation       |
-|    14 | Security Considerations |
-|    15 | Troubleshooting         |
-|    16 | Completion Checklist    |
-|    17 | Key Takeaways           |
+On bölüm varsayılan iskelettir; katı başlık sayısı veya sıra zorunluluğu değildir. Güvenlik ve izin koşulları her zaman uygulamadan önce okunabilir olmalıdır. Karmaşık karşılaştırma, Excel, MCP veya Integrated LAB senaryolarında ek alt bölümler açılabilir. Öğrenme hedefi, iş senaryosu, yetkili kapsam, güvenlik koşulları, uygulama adımları, beklenen çıktı, kabul kriterleri ve bağımsız doğrulama zorunlu bilgilerdir. Uygulanamayan koşullar gerekçeli Not Applicable olarak gösterilir; kapsamlı bir sözleşme yalnız sayfa uzunluğu nedeniyle kısaltılmaz.
 
-Demo kapsamına göre bazı bölümler birleştirilebilir veya gerekli olmadığı durumlarda çıkarılabilir.
+### 11.1. Canonical application contract
 
-Ancak aşağıdaki bölümler zorunludur:
+- İş talimatları ve kesin kurallar LAB README'de tanımlanır; ayrı Business Brief varsa onun yetkili iş gereksinimleriyle tutarlı olmalıdır.
+- Prompt metinleri prompts.md içinde tutulur. Agent'ın görev sırasında ihtiyaç duyduğu iş kuralları ve güvenlik sınırlarının Prompt içinde bulunması gerekli ve bilinçli tekrardır; tam Prompt blokları README'ye kopyalanmaz.
+- Referans çıktı dosyaları expected/ altında tutulur; insanın bağımsız doğrulamasına gereken Ground Truth, kritik kayıt eşleşmeleri, sayılar ve kanıt yöntemleri LAB README'de erişilebilir kalır. Bu bilgi Agent'a verilmez.
+- Eğitmen kılavuzu sunum, canlı gösterim, pedagojik yönlendirme ve eğitmen hazırlığını kapsar. Mevcut kılavuzlar dokümantasyon sadeleştirmesi sırasında değiştirilmez.
+- Gerçek çıktı, referans çıktı, Agent Self-Validation ve bağımsız insan doğrulaması farklı kanıtlardır; birbirinin yerine kullanılamaz.
 
-- Learning Objectives
-- Business Scenario
-- Execution Instructions
-- Expected Results
-- Acceptance Criteria
-- Output Validation
+### 11.2. Backward compatibility
+
+Mevcut Prompt, eğitmen kılavuzu ve başka dokümanların bölüm numarası, dosya yolu veya Markdown anchor referansları kontrol edilir. Gerekli eski başlık kimlikleri alt başlık olarak korunur veya kapsam dahilindeki insan yönlendirme bağlantıları güncellenir. Örneğin [LAB 04](../modules/module-05/lab-04/README.md) ve [LAB 05](../modules/module-06/lab-05/README.md) birden fazla ilgili bölümü ortak üst başlık altında gruplandırır.
+
+İş kuralları, güvenlik kuralları, kriter kimlikleri ve şemalar sırf dokümantasyon düzenlemesi için değiştirilmez. Semantik değişiklik gerekiyorsa ayrı bir kapsam kararı ve etki analizi yapılır.
+
+### 11.3. Document size guidance
+
+İçerik uzunluğu iş karmaşıklığıyla orantılı olmalıdır. Yeni modüllerde yaklaşık 250–450 satırlık Module README ve 300–750 satırlık Demo/LAB README yalnız planlama referansıdır; katı limit veya kabul kriteri değildir. Basit uygulamalar daha kısa, karmaşık uygulamalar gerekçeli olarak daha uzun olabilir. Tekrarı azaltmak için sözleşme ve güvenlik kanıtı silinmez. Tek başına satır sayısı dokümantasyon kalitesini ölçmez.
+
+Ayrıca Bölüm 10'daki dokümantasyon kuralları, Bölüm 24–26'daki kabul ve bağımsız doğrulama koşulları ile Bölüm 36'daki Definition of Done uygulanır.
 
 ---
 
@@ -1508,6 +1539,15 @@ Demo geliştirme sürecinde aşağıdaki durumlar kullanılacaktır.
 
 Bir demonun GitHub içerisinde bulunması, eğitim kullanımına hazır olduğunu tek başına göstermez.
 
+### Material Development vs. Training Readiness
+
+| Dimension | Evidence |
+| --- | --- |
+| Material Development | Hangi kaynak, Prompt, referans, sunum ve eğitmen materyallerinin hazır veya repository'de mevcut olduğu |
+| Training Readiness | Canlı ortam, güvenli uygulama, bağımsız doğrulama ve zorunlu Release Gates kanıtları |
+
+Materyal varlığı veya statik GitHub entegrasyonu Ready for Training anlamına gelmez. Canlı çalışma yapılmadığında Not Run, yeterli kanıt olmadığında Not Verified, eğitim hazırlığı kapanmadığında Not Validated kullanılır. Published bir dağıtım durumudur; eğitim kabulünün yerine geçmez. Module README kısa durumu gösterir, ayrıntılı kayıt ilgili LAB README'de tutulur.
+
 ---
 
 ## 36. Definition of Done
@@ -1522,6 +1562,8 @@ Bir demo aşağıdaki zorunlu kriterler karşılandığında tamamlanmış kabul
 - [ ] Execution Instructions hazırlandı.
 - [ ] Prompt dosyaları hazırlandı.
 - [ ] Acceptance Criteria tanımlandı.
+- [ ] Module ve Demo/LAB README sorumlulukları ayrıldı; gereksiz tekrar yok.
+- [ ] İlgili Prompt, iş sözleşmesi, bölüm referansları ve materyal durumları tutarlı.
 
 ### Data
 
@@ -1559,7 +1601,8 @@ Bir demo aşağıdaki zorunlu kriterler karşılandığında tamamlanmış kabul
 
 - [ ] Dosya isimlendirme standartları uygulandı.
 - [ ] Markdown dokümantasyonu kontrol edildi.
-- [ ] Relative Links kontrol edildi.
+- [ ] Relative Links ve Markdown anchor'ları kontrol edildi.
+- [ ] Korunması gereken dosyalar ve kritik sözleşmeler değişiklik kapsamında doğrulandı.
 - [ ] Geçici çıktı dosyaları kapsam dışında tutuldu.
 - [ ] Paylaşılacak dosyalar güvenlik açısından değerlendirildi.
 
