@@ -27,24 +27,7 @@ Eğitimin temel yaklaşımı, katılımcılara programlama öğretmek değil; g�
 
 ## Learning Objectives
 
-Eğitim sonunda katılımcıların aşağıdaki yetkinlikleri kazanması hedeflenmektedir:
-
-- Claude Code ve Agentic AI çalışma mantığını anlamak.
-- Traditional Chatbot ve AI Agent arasındaki farkları açıklamak.
-- Claude Desktop Code arayüzünü ve bağımsız Local Workspace ortamını kullanmak.
-- Desktop, CLI ve Web çalışma ortamlarının farklarını anlamak.
-- Claude Code Permission Modes ve güvenlik mekanizmalarını yönetmek.
-- İş problemine uygun Claude modelini seçmek.
-- Structured Prompt ve Acceptance Criteria hazırlamak.
-- Context, Memory ve Session Management gerçekleştirmek.
-- CLAUDE.md ile kalıcı proje talimatları oluşturmak.
-- Excel, CSV ve PDF dosyalarını işlemek.
-- Veri kalitesi problemlerini tespit etmek.
-- Otomatik raporlama süreçleri oluşturmak.
-- Reusable Workflows ve Skills geliştirmek.
-- Model Context Protocol (MCP) çalışma mantığını anlamak.
-- Doğal dil kullanarak basit iş uygulamaları geliştirmek.
-- AI Agent tarafından üretilen sonuçları doğrulamak.
+Claude Code ile iş süreçlerinde güvenli, kontrollü ve doğrulanabilir Agentic AI Workflows geliştirmek; iş gereksinimlerini tanımlamak, Agent davranışını yönetmek ve sonuçları bağımsız olarak doğrulamak temel öğrenme hedefleridir.
 
 ## Target Audience
 
@@ -63,32 +46,9 @@ Bu eğitim aşağıdaki departmanlarda çalışan iş profesyonellerine yönelik
 
 Katılımcıların programlama, Terminal veya Git bilgisine sahip olması zorunlu değildir. Claude Code arka planda kod ve Shell komutları çalıştırabilir; katılımcıların görevi iş gereksinimlerini açıklamak, izinleri değerlendirmek ve sonuçları doğrulamaktır.
 
-## Training Curriculum
+## Training Materials
 
-### Claude Code Fundamentals & Controlled Agentic Workflows
-
-| Module    | Topic                                        |
-| --------- | -------------------------------------------- |
-| [Module 01](modules/module-01/README.md) | Claude Code & Agentic AI Fundamentals |
-| [Module 02](modules/module-02/README.md) | Claude Code Environments & Workspace Management |
-| [Module 03](modules/module-03/README.md) | Permission Modes, Security & Data Protection |
-| [Module 04](modules/module-04/README.md) | Model Selection & Usage Management |
-| [Module 05](modules/module-05/README.md) | Prompt Engineering for Agentic Workflows |
-| [Module 06](modules/module-06/README.md) | File Management & Document Processing |
-
-### Business Automation & AI-Powered Tool Development
-
-| Module    | Topic                                            |
-| --------- | ------------------------------------------------ |
-| Module 07 | Context Engineering, Memory & Session Management |
-| Module 08 | Excel, CSV & Business Data Processing            |
-| Module 09 | Reusable Workflows, Skills & MCP Fundamentals    |
-| Module 10 | AI-Powered Business Tool Development             |
-| Module 11 | Integrated Business Automation LAB               |
-
-Konu başlıkları, LAB senaryoları ve Learning Outcomes: [Training Curriculum](docs/curriculum.md).
-
-Bu liste eğitim materyallerinin konu kataloğudur. İşlenecek konular, uygulama kapsamı ve anlatım sırası katılımcı ihtiyaçları, ortam koşulları ve eğitmenin değerlendirmesine göre uyarlanabilir.
+Mevcut uygulama örnekleri, kaynak dosyalar ve ilgili talimatlar [modules/](modules/) dizininde yer alır. Kullanılacak materyaller, katılımcı ihtiyaçları ve uygulama koşullarına göre eğitmen tarafından belirlenir.
 
 ## Training Architecture
 
@@ -122,7 +82,6 @@ Mimari kararların gerekçeleri, PoC bulguları ve Release Gates: [Architecture 
 
 | Document | Purpose |
 | --- | --- |
-| [curriculum.md](docs/curriculum.md) | Konu başlıkları ve uygulama senaryoları |
 | [setup-guide.md](docs/setup-guide.md) | Desktop kurulumu, Local Session ve Smoke Test |
 | [demo-standards.md](docs/demo-standards.md) | Demo/LAB tasarımı, Execution ve Validation standartları |
 | [security-guidelines.md](docs/security-guidelines.md) | Güvenlik, veri koruma ve Permission Management |
@@ -130,32 +89,16 @@ Mimari kararların gerekçeleri, PoC bulguları ve Release Gates: [Architecture 
 
 ## Repository Structure
 
-Aşağıdaki yapı eğitim repository'sinin hedef organizasyonudur. Module 01–06 için Module ve Demo/LAB README, kaynak, Prompt ve referans çıktı materyalleri repository'de mevcuttur. Module 06 geliştirme aşamasındadır; Module 07–11 henüz repository'ye eklenmemiştir. Materyal varlığı canlı eğitim doğrulaması anlamına gelmez. PowerPoint sunumları Module 01 ile tutarlı biçimde repository dışında ayrı eğitim materyali olarak dağıtılır.
-
 ```text
 claude-code-business-automation/
 ├── README.md
 ├── LICENSE
 ├── .gitignore
 ├── docs/
-│   ├── curriculum.md
-│   ├── setup-guide.md
-│   ├── demo-standards.md
-│   ├── security-guidelines.md
-│   └── decisions.md
 └── modules/
-    ├── module-01/
-    ├── module-02/
-    ├── module-03/
-    ├── module-04/
-    ├── module-05/
-    ├── module-06/
-    ├── module-07/
-    ├── module-08/
-    ├── module-09/
-    ├── module-10/
-    └── module-11/
 ```
+
+Ortak dokümantasyon `docs/`, uygulama materyalleri `modules/` dizinindedir. PowerPoint sunumları repository dışında ayrı eğitim materyali olarak dağıtılır. Materyal varlığı canlı eğitim doğrulaması anlamına gelmez.
 
 ## Demo Architecture
 
@@ -398,13 +341,13 @@ Agent'ın Self-Validation ve Cross-Validation sonuçları bağımsız kullanıc�
 | Module 05 instructor application guide | [Prepared and committed](modules/module-05/instructor/Claude_Code_M5_LAB04_Egitmen_Kilavuzu.md) |
 | Module 05 PowerPoint | Prepared separately — 35 slides; not distributed in repository; render and automated overflow check passed in Step 07; native PowerPoint validation Not Run |
 | Module 05 integration / static review | Completed — materials only; live Prompt comparison and Feedback Loop Not Run |
-| Modules 06–11 implementation and final release | Planned / In Development |
+| Module 06 documentation, LAB 05, prompts and reference outputs | Present — In Development; live validation pending |
 
 İlk Desktop PoC'de plan onayı ve çıktı üretimi gözlemlendi; raporlanan sayısal sonuçlar referans değerleriyle eşleşti. Ancak eğitim repository'si çalışma alanı olarak seçildiğinden Ground Truth izolasyonu doğrulanamadı. Bu çalışma bütün eğitimin Ready for Training olduğu anlamına gelmez. Release Gates için [Architecture Decisions](docs/decisions.md) incelenmelidir.
 
 Module 01 Step 13 kapsamındaki kalan teknik doğrulamalar kullanıcı kararıyla eğitim geliştirmesine devam etmek için atlanmıştır. Bu karar mevcut Release Gates'i başarılı veya kapalı olarak işaretlemez; Module 01 PoC kaydı ve ayrıntılı kabul kriterleri korunur. Module 02–05 materyallerinin statik entegrasyonunun tamamlanması da canlı eğitim kabulü anlamına gelmez. Module 03 için AC-01–AC-14, teknik Permission Enforcement ve Checkpoint / Recovery canlı ortamda doğrulanmamıştır. Module 04 için AC-01–AC-14, eğitim hesabındaki model erişimi, iki bağımsız run ve gerçek Usage / Execution Time ölçümleri canlı ortamda doğrulanmamıştır. Module 04 sentetik fixture INVALID_REQUIRED_DATA koşulunu tetiklemez. Module 05 için AC-01–AC-12, CMP-01–CMP-03, FB-01–FB-03, gerçek model/Effort erişimi, Permission Enforcement, iki bağımsız run ve Feedback Loop canlı ortamda doğrulanmamıştır. Mevcut Module 05 fixture bütün veri kalitesi edge case'lerini kapsamaz.
 
-Eğitim modülleri, Live Demo içerikleri, Hands-on LAB çalışmaları ve veri setleri aşamalı olarak eklenecektir.
+Repository materyalleri ihtiyaç doğrultusunda güncellenebilir.
 
 ## Official Resources
 
