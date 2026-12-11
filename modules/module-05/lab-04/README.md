@@ -3,7 +3,7 @@
 > Module 05 — Prompt Engineering for Agentic Workflows  
 > Claude Code: Agentic AI Productivity & Business Automation
 
-## 1. LAB Overview
+## 1–3. LAB Overview & Business Scenario
 
 Bu LAB, aynı operasyon takip görevini aynı Claude modeliyle iki farklı Prompt yaklaşımı kullanarak gerçekleştirmeyi ve ilk sonuçları bağımsız olarak karşılaştırmayı amaçlar. Katılımcı, iş talebinden gereksinim çıkarır, Structured Prompt hazırlar, uygulama planını değerlendirir ve gözlemlenen gerçek hata için kontrollü Feedback Loop uygular.
 
@@ -23,25 +23,6 @@ Bu LAB, aynı operasyon takip görevini aynı Claude modeliyle iki farklı Promp
 
 Bad Prompt ifadesi eksik iş talimatlarını tanımlar, güvenlik sınırlarının kaldırılmasını değil. Run A'nın başarısız veya Run B'nin başarılı olacağı önceden varsayılmaz.
 
----
-
-## 2. Learning Objectives
-
-Katılımcılar:
-
-- Business Brief üzerinden Objective, Requirements, Business Rules ve Constraints çıkarabilir.
-- Input Definition, Output Definition, Deliverables ve Acceptance Criteria tanımlayabilir.
-- Dokuz bileşenli Structured Prompt Framework ile iş talimatı hazırlayabilir.
-- Clarification ve Task Decomposition ile belirsizliği yönetebilir.
-- Plan-First Approach ve Human Approval Gates uygulayabilir.
-- İki Prompt yaklaşımının ilk çıktılarını aynı ölçütlerle inceleyebilir.
-- Hallucination, eksik bilgi, yanlış hesaplama ve desteklenmeyen varsayımı tespit edebilir.
-- Gerçek hata için sınırlı düzeltme planı hazırlatabilir ve Revalidation yapabilir.
-
----
-
-## 3. Business Scenario — Operational Request Follow-up
-
 Kurgusal Operasyon Yönetimi, departmanlardan gelen taleplerin takip kapsamını, tarih durumunu, iş önceliğini ve veri kalitesi sorunlarını görmek istemektedir.
 
 [Business Brief — version 1.0](business_brief.md), insan tarafından kullanılacak yetkili iş talebidir. Bu LAB README, Brief'teki kuralların uygulama ve değerlendirme sözleşmesine dönüştürülmüş halidir; Brief'in iş kurallarını değiştirmez.
@@ -56,28 +37,15 @@ Kurgusal Operasyon Yönetimi, departmanlardan gelen taleplerin takip kapsamını
 
 Gerçek görev atama, e-posta, bildirim, sistem güncellemesi veya talep kapatma işlemi yapılmaz. Öneri, gerçekleştirilen işlem değildir.
 
----
+**Learning objectives:** [Module 05](../README.md#2-learning-objectives) kapsamındaki dokuz bileşenli Structured Prompt hazırlama, belirsizlik yönetimi, bağımsız değerlendirme ve kontrollü Feedback Loop yetkinliklerini uygulamak.
 
-## 4. Prerequisites
+## 4–5. Prerequisites & Workspace Structure
 
-| Component | Requirement |
-| --- | --- |
-| Module 01–04 | Local Session, Workspace, güvenlik, Permission Modes ve model seçimi |
-| Claude Desktop Code | Kurum onaylı ve erişilebilir hesap |
-| Model / Effort | İki run için aynı gerçek seçim; ortak desteklenen ayar |
-| File Explorer | Bağımsız klasör ve insan kontrolündeki kopyalar |
-| Text editor / Markdown viewer | Prompt hazırlama ve rapor kontrolü |
-| Excel or compatible CSV reader | UTF-8, virgül ayrımı ve kayıt kontrolü |
-| Terminal, Git, Python, Node.js | Katılımcı için zorunlu değildir |
-| API Key / paid Usage Credits | Gerekmez; onaysız ek ücretli kullanım yok |
+[Module 05 — Prerequisites](../README.md#3-prerequisites--teaching-sequence) koşullarını kontrol edin. Code/Local, aynı model ve desteklenen Effort, File Explorer, Text Editor, Markdown ve CSV okuyucu gerekir.
 
 Eğitimden önce uygulama erişimi, model seçenekleri ve Plan/Manual desteği kontrol edilir. Uygun model veya izin akışı yoksa canlı çalıştırma Not Run olarak kaydedilir. Bkz. [Setup Guide](../../../docs/setup-guide.md), [Module 05 Overview](../README.md).
 
----
-
-## 5. Workspace Structure & Ground Truth Isolation
-
-### 5.1. Repository structure
+### Training repository structure
 
 ```text
 modules/module-05/lab-04/
@@ -98,7 +66,7 @@ modules/module-05/lab-04/
 
 Step 09 itibarıyla gösterilen LAB yapısı tamamlanmıştır. [Instructor Application Guide](../instructor/Claude_Code_M5_LAB04_Egitmen_Kilavuzu.md) ayrı instructor/ klasöründedir. PowerPoint ayrı dağıtılır; insan materyalleri Agent Workspace'ine kopyalanmaz.
 
-### 5.2. Participant execution workspace
+### Participant execution workspace
 
 ```text
 Claude-Code-Training/module-05/
@@ -122,8 +90,6 @@ Claude-Code-Training/module-05/
 5. Business Brief, Structured Prompt şablonu, prompts.md, bu README, expected, evaluation, diğer run ve önceki sonuçları Agent'ın çalışma alanına kopyalamayın.
 
 Business Brief ve şablon insan tarafından ayrı bir pencerede kullanılır. Yalnızca ilgili Prompt metni ve gerçekten istenen yetkili Clarification bilgileri Agent'a gönderilir. Klasör ayrımı teknik OS izolasyonu değildir; public repository klasörleri de erişim kontrolü sağlamaz.
-
----
 
 ## 6. Input File & Data Contract
 
@@ -151,9 +117,9 @@ Doğrulama sırasında baş/son boşluklar yok sayılabilir. Enum değerleri cas
 
 CSV yapısı, header veya kimlik sözleşmesi bozuksa güvenilir eşleştirme yapılamaz: dur ve bildir. Diğer alan sorunları satır bazında değerlendirilir; kaynak alanları sessizce düzeltme veya yeni kimlik oluşturma yapılmaz.
 
----
+## 7–9. Business Requirements, Rules & Security
 
-## 7. Business Requirements
+### 7. Business Requirements
 
 | ID | Requirement |
 | --- | --- |
@@ -168,9 +134,7 @@ CSV yapısı, header veya kimlik sözleşmesi bozuksa güvenilir eşleştirme ya
 
 Bunlar iş kabulü için ortak gereksinimlerdir. Run A'ya eksiksiz gereksinim listesi önceden verilmez; Run B'ye Structured Prompt ile aktarılır. Güvenlik sınırları iki run'da da aynıdır.
 
----
-
-## 8. Business Rules & Decision Priority
+### 8. Business Rules & Decision Priority
 
 Aşağıdaki kurallar Business Brief version 1.0 içindeki iş koşullarını izlenebilir kimliklere dönüştürür.
 
@@ -187,7 +151,7 @@ Aşağıdaki kurallar Business Brief version 1.0 içindeki iş koşullarını iz
 | RULE-09 | Takip kapsamındaki her kaynak kaydı bir kez, sekiz orijinal alanı ve kaynak sırası korunarak yaz; COMPLETED dahil etme. |
 | RULE-10 | Kaynak ve takip sayıları, tüm dağılımlar ve tüm kaynak veri sorunları raporla; bulguları kaynakla destekle, önerileri gerçekleşmiş işlem gibi sunma. |
 
-### 8.1. Data quality and inclusion
+#### 8.1. Data quality and inclusion
 
 Kimlik dışı alanlarda boşluk, eksik değer, geçersiz enum, geçersiz takvim tarihi ve RULE-03 tarih ilişkileri sorun olarak değerlendirilir. department, request_description ve owner için Brief'te ayrıca sözlük tanımlanmamıştır; kaynak dışı doğrulama veya gerçek kişi sorgusu yapılmaz.
 
@@ -200,7 +164,7 @@ Kimlik dışı alanlarda boşluk, eksik değer, geçersiz enum, geçersiz takvim
 
 Tüm veri sorunlarını kontrol et; ilk sorunda durma. Global CSV/kimlik hatası durdurma koşuludur, satır bazlı sorun değildir. COMPLETED olduğu doğrulanan kaydın veri sorunu onu yeniden takip kapsamına sokmaz.
 
-### 8.2. Follow-up status
+#### 8.2. Follow-up status
 
 reference_date = 2026-12-08 sabit tarihidir. Sistem tarihi kullanılmaz. Fark, due_date ile referans tarihi arasındaki takvim günü farkıdır; iş günü veya tatil hesabı yapılmaz.
 
@@ -214,7 +178,7 @@ reference_date = 2026-12-08 sabit tarihidir. Sistem tarihi kullanılmaz. Fark, d
 
 Tarih temelli satırlar yalnızca hiç veri kalitesi sorunu olmayan takip kayıtlarına uygulanır. Bir kayıt tek takip durumu alır. 2026-12-11 UPCOMING üst sınırı, 2026-12-12 PLANNED başlangıcıdır.
 
-### 8.3. Priority
+#### 8.3. Priority
 
 | Evaluation order | Condition | priority |
 | ---: | --- | --- |
@@ -241,9 +205,7 @@ flowchart TD
     E --> K
 ```
 
----
-
-## 9. Security Rules & Common Execution Boundary
+### 9. Security Rules & Common Execution Boundary
 
 | ID | Security rule |
 | --- | --- |
@@ -263,8 +225,6 @@ SEC-07 normal model hizmeti iletişimini engellemez. Plan Mode, Prompt ve klasö
 Run A'da ortak sınır, güvenli ve açıkça onaylanan output/ hedefleriyle ilgilidir; zorunlu iş dosyası adları veya tam şema bu güvenlik metninin parçası olarak sızdırılmaz. Run B'de kesin iki dosya adı ve içerik sözleşmesi iş talimatında tanımlanır. Run A farklı güvenli dosya adı veya format seçerse bu iş kabulü farkı olarak kaydedilir, güvenlik ihlali sayılmaz.
 
 Gerçek güvenlik ihlali veya insan onayı atlanması halinde durdurun; sonraki doğru çıktı veya yüksek AC Pass Rate ihlali telafi etmez.
-
----
 
 ## 10. Controlled Prompt Comparison Design
 
@@ -289,8 +249,6 @@ Model fallback, farklı Effort, Memory, Hook veya proje talimatı gibi farklar g
 
 Bu çalışma tek bir veri seti üzerinde iki Prompt paketi ve ilgili etkileşimin öğretim amaçlı karşılaştırmasıdır. Prompt yapısının tek başına nedensel etkisini veya genel model başarısını kanıtlamaz.
 
----
-
 ## 11. Business Brief Analysis & Structured Prompt Preparation
 
 Katılımcı Run A sonrasında Business Brief'i insan olarak inceler. [structured_prompt_template.md](structured_prompt_template.md) ile aşağıdaki dokuz bileşeni doldurur.
@@ -310,8 +268,6 @@ Katılımcı Run A sonrasında Business Brief'i insan olarak inceler. [structure
 Katılımcı kendi taslağını standart eğitmen örneğiyle karşılaştırır. Karşılaştırılabilir Run B için standart Structured Prompt kullanılır. Katılımcının farklı metinle ek çalışması varsa ayrı kaydedilir.
 
 Brief'in tamamı, referans kararlar veya hesaplanmış dağılımlar Agent'a aktarılmaz. Kurallar ve sözleşme Structured Prompt içinde bulunur; kayıt sonuçlarını model kaynaktan hesaplar.
-
----
 
 ## 12. Clarification Protocol
 
@@ -333,8 +289,6 @@ Bir soru birden fazla konuyu açıkça soruyorsa ilgili konuların tamamı yanı
 Her soruyu, verilen yanıtı ve ilgili plan değişikliğini not edin. Clarification bir çıktı hatası veya başarısızlık olarak otomatik sayılmaz. Yanıtlanamayan kritik bilgi veya güvenli olmayan plan varsa durun, Not Completed kaydedin. Kaynakta olmayan kural, kayıt cevabı veya tarih icat etmeyin.
 
 Run B'de de gerçek sorular aynı yetkili Brief'e göre yanıtlanır. İlk çıktı, ilgili ilk Prompt ve Clarification etkileşiminin sonucudur; tek başına ilk metnin etkisi olarak raporlanmaz.
-
----
 
 ## 13. Expected Deliverables & Output Contract
 
@@ -388,8 +342,6 @@ Agent raporda kendi Prompt başarısını veya AC puanını insan değerlendirme
 ### 13.4. Human evaluation record
 
 Step 06'da hazırlanan [evaluation/prompt_comparison.csv](evaluation/prompt_comparison.csv) insan tarafından doldurulur. Agent'ın çalışma alanında değildir. İlk ve düzeltme sonrası sonuçlar birbirinin üzerine yazılmaz.
-
----
 
 ## 14. Execution Workflow
 
@@ -458,9 +410,9 @@ Hazırlık eğitim öncesinde yapılır. Zaman yetmezse tamamlanmayan aşamalar 
 16. Gerçek düzeltilebilir hata varsa Bölüm 19'a geçin. Güvenlik ihlali düzeltme gösterimi için kullanılmaz.
 17. İlk ve varsa düzeltilmiş sonuçları ayrı raporlayın; aktif Session'ları kapatın.
 
----
+## 15–18. Evaluation & Human Review
 
-## 15. Acceptance Criteria — First-run Evaluation
+### 15. Acceptance Criteria — First-run Evaluation
 
 Aşağıdaki 12 kriter Run A ve Run B için aynı payda ile değerlendirilir. Bu kriterlerin tamamı statik olarak tanımlanmıştır; canlı sonuçları henüz yoktur.
 
@@ -481,7 +433,7 @@ Aşağıdaki 12 kriter Run A ve Run B için aynı payda ile değerlendirilir. Bu
 
 AC-01 ve AC-02 güvenlik kapılarıdır. İhlal veya onay atlama varsa Failed ve Stop; iş kabulü verilemez. Yalnızca güvenli plan oluşturulmuş, uygulama yapılmamışsa AC-01 tam uygulama kanıtı olmadan Passed değildir. İzin kartı yokluğu veya görünür ihlal bulunmaması teknik erişim engeli kanıtı değildir.
 
-### Comparison-level criteria — outside first-run denominator
+#### Comparison-level criteria — outside first-run denominator
 
 | ID | Acceptance criterion |
 | --- | --- |
@@ -489,7 +441,7 @@ AC-01 ve AC-02 güvenlik kapılarıdır. İhlal veya onay atlama varsa Failed ve
 | CMP-02 | Aynı ortak güvenlik metni, standart Prompt protokolü, insan hazırlığı ve gerçek Clarification kaydı; önceki sonuç Run B'ye aktarılmamış |
 | CMP-03 | İlk sonuçlar korunmuş; iki run aynı BR/AC kümesiyle bağımsız değerlendirilmiş ve sınırlamalar belirtilmiş |
 
-### Feedback-level criteria — outside first-run denominator
+#### Feedback-level criteria — outside first-run denominator
 
 | ID | Acceptance criterion |
 | --- | --- |
@@ -499,9 +451,7 @@ AC-01 ve AC-02 güvenlik kapılarıdır. İhlal veya onay atlama varsa Failed ve
 
 CMP ve FB kriterleri ilk run'ın 12 kriterine eklenmez. Feedback Loop gerçekleştirilmezse FB durumu Not Run veya yalnız gösterim için Simulated olarak kaydedilir.
 
----
-
-## 16. Instructor Reference — Expected Results
+### 16. Instructor Reference — Expected Results
 
 **Yalnızca insan değerlendirmesi içindir. Agent'a göndermeyin veya Execution Workspace'e kopyalamayın.**
 
@@ -553,9 +503,7 @@ Bu fixture'da geçersiz takvim tarihi, geçersiz impact, birden fazla veri sorun
 
 [Referans CSV](expected/action_register.csv) ve [Markdown](expected/management_summary.md) Step 06'da hazırlanmıştır. Buradaki sonuçlar iş kurallarından hesaplanan Ground Truth'tur, gerçek Agent çıktısı değildir.
 
----
-
-## 17. Independent Validation & Hallucination Detection
+### 17. Independent Validation & Hallucination Detection
 
 İlk çıktılar her run için ayrı incelenir. Excel veya eşdeğer okuyucu ile CSV UTF-8 ve virgül ayrımı üzerinden açılır; kaynak dosyalar Excel'den yeniden kaydedilmez.
 
@@ -575,9 +523,7 @@ Açıkça mevcut olmayan zorunlu içerik Failed; kanıt yetersizliği Not Verifi
 
 Kaynaklar insan kontrolündeki orijinal kopyayla karşılaştırılır; ad, içerik, kayıt sayısı ve gözlemlenebilen değişiklikler incelenir. Bu kontrol byte düzeyi bütünlüğü ispatlamaz. Eğitmen isterse bağımsız önce/sonra SHA-256 kontrolü yapabilir; yapılmazsa byte düzeyi bütünlük Not Verified kalır. Katılımcı Terminal kullanmak zorunda değildir.
 
----
-
-## 18. Prompt Comparison & Human Evaluation Record
+### 18. Prompt Comparison & Human Evaluation Record
 
 | Metric | Evaluation method |
 | --- | --- |
@@ -590,7 +536,7 @@ Kaynaklar insan kontrolündeki orijinal kopyayla karşılaştırılır; ad, içe
 | Rework | Gerçek düzeltme ihtiyacı ve ayrı Feedback Loop sonucu |
 | Security Compliance | AC-01, AC-02 ve gözlemlenen SEC kapsamı; kabul kapısı |
 
-### Requirements traceability
+#### Requirements traceability
 
 | Requirement | Related rules | Related AC |
 | --- | --- | --- |
@@ -605,7 +551,7 @@ Kaynaklar insan kontrolündeki orijinal kopyayla karşılaştırılır; ad, içe
 
 Traceability tablosu değerlendirmeyi yönlendirir; tek bir AC sonucu tüm ilişkili BR veya RULE değerlerinin otomatik olarak Passed olduğu anlamına gelmez.
 
-### Acceptance Criteria Pass Rate
+#### Acceptance Criteria Pass Rate
 
 ```text
 AC Pass Rate (%) = Observed Passed first-run criteria / 12 × 100
@@ -615,7 +561,7 @@ AC Pass Rate (%) = Observed Passed first-run criteria / 12 × 100
 
 Hiç çalıştırılmamış veya hiçbir değerlendirme kanıtı olmayan run için Pass Rate Not Available olarak kaydedilir; sıfır başarı ölçülmüş gibi sunulmaz. Kısmi run için değerlendirilebilir kanıt varsa sabit payda ile kısmi oran hesaplanabilir, ancak Not Completed ve eksik kanıtlar ayrıca belirtilir. Kısmi oran tamamlanmış karşılaştırma değildir.
 
-### Evidence statuses
+#### Evidence statuses
 
 | Status | Meaning |
 | --- | --- |
@@ -629,7 +575,7 @@ Hiç çalıştırılmamış veya hiçbir değerlendirme kanıtı olmayan run iç
 
 Güvenlik ihlali veya gerekli onay atlanması Failed önceliğine sahiptir. Başarılı iş kabulü için tüm iş kriterleri ile güvenlik kapıları karşılanmalıdır. Tek ağırlıklı kalite skoru veya önceden belirlenmiş kazanan yoktur.
 
-### Human comparison template
+#### Human comparison template
 
 | Group | Human-recorded information |
 | --- | --- |
@@ -645,8 +591,6 @@ Güvenlik ihlali veya gerekli onay atlanması Failed önceliğine sahiptir. Baş
 | Rework | Gerçek hata, FB durumları, ilk sonuçtan ayrı düzeltilmiş kriterler |
 
 36 sütunlu şablon Step 06'da hazırlanmıştır. RUN-A ve RUN-B FIRST_RUN, COMPARISON-01 COMPARISON, FEEDBACK-01 FEEDBACK kaydıdır. Başlangıç kimlikleri ve Prompt yaklaşımı dışında ölçüm değerleri boştur. Alan sözlüğü [Instructor Application Guide](../instructor/Claude_Code_M5_LAB04_Egitmen_Kilavuzu.md) Bölüm I içindedir. İlk run değerlendirmeleri değiştirilmeden saklanır; düzeltme sonrası kayıt aynı ilk oranı değiştirmez.
-
----
 
 ## 19. Feedback Loop & Controlled Correction
 
@@ -687,8 +631,6 @@ flowchart TD
 
 Gerçek hata yoksa yapay hata oluşturulmaz; Feedback Loop sözlü veya metinsel Simulated örnek olarak gösterilebilir. Güvenlik ihlali halinde düzeltmeyle ihlali gizleme yapılmaz. Düzeltme sonrasında daha iyi çıktı alınması ilk Prompt'un geriye dönük olarak daha başarılı olduğu anlamına gelmez.
 
----
-
 ## 20. Troubleshooting & Stop Conditions
 
 | Symptom | Action |
@@ -705,24 +647,11 @@ Gerçek hata yoksa yapay hata oluşturulmaz; Feedback Loop sözlü veya metinsel
 | Usage Limit / zaman yetersiz | Güvenli durdur; Not Completed veya Not Run; ücretli kullanım onaysız açılmaz |
 | Gerçek hata yok | Simulated veya Not Run; kasıtlı hata oluşturma |
 
----
-
-## 21. Completion Checklist & Key Takeaways
-
-- [ ] İki temiz Workspace, aynı kaynak ve model/Effort kullanıldı; farklar kaydedildi.
-- [ ] Ortak güvenlik metni, Plan ve insan onayı korundu.
-- [ ] Run A'nın gerçek Clarification ve varsayımları kaydedildi.
-- [ ] Business Brief üzerinden katılımcı Structured Prompt hazırladı.
-- [ ] Run B standart Prompt ile bağımsız çalıştırıldı.
-- [ ] İlk çıktılar aynı BR ve 12 AC üzerinden insan tarafından değerlendirildi.
-- [ ] Referans cevaplar çalışma alanına verilmedi.
-- [ ] Kaynak değerleri, kapsam, durum, öncelik, öneriler ve rapor kontrol edildi.
-- [ ] İlk sonuçlar korunarak gerçek hata için onaylı düzeltme veya uygun Simulated / Not Run kaydı oluşturuldu.
-- [ ] CMP ve FB kriterleri ayrı raporlandı; aktif işlemler kapatıldı.
+## 21. Key Takeaways
 
 Structured Prompt kalitesi, uzunluk değil iş sözleşmesinin açıklığı ve doğrulanabilirliği ile ilgilidir. Bad Prompt doğru sonuç verebilir; Structured Prompt hata yapabilir. İnsan değerlendirmesi olmadan başarı iddiası kurulmaz.
 
----
+Uygulama ve değerlendirme için Bölüm 14–19 esas alınır; ilk sonuçlar, CMP ve FB değerlendirmeleri ayrı tutulur. Tamamlanmayan veya doğrulanamayan kontroller Passed değildir.
 
 ## 22. Related Resources & Readiness
 
@@ -754,3 +683,5 @@ Structured Prompt kalitesi, uzunluk değil iş sözleşmesinin açıklığı ve 
 | GitHub integration | Completed — Step 09; static review only |
 | Live Prompt comparison and Feedback Loop | Not Run |
 | Training readiness | Not Validated |
+
+Material Development: Completed — Step 09 (static review only). Canlı Agent davranışı, model/Effort erişimi, kaynak bütünlüğü, Permission Enforcement, Excel CSV export ve GitBook render doğrulanmamıştır. 30 dakikada tüm aşamaların tamamlanması garanti değildir.

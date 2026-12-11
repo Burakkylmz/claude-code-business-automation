@@ -10,35 +10,22 @@ Bu modül, AI Agent sistemlerine açık, kontrollü, doğrulanabilir ve iş gere
 
 Prompt yalnızca bir soru değil; iş hedefini, yetkili kaynakları, iş kurallarını, çıktı sözleşmesini ve kabul koşullarını bir araya getiren görev tanımıdır. Bu yaklaşım teknik erişim kontrolünün veya bağımsız doğrulamanın yerine geçmez.
 
-| Property | Value |
+60 dakika; Intermediate, Business Professionals — Non-developers. Claude Desktop Code / Local; Theory + comparative practice + feedback.
+
+## 2. Learning Objectives
+
+| ID | Learning outcome |
 | --- | --- |
-| Module | 05 |
-| Duration | 60 dakika |
-| Target Audience | Business Professionals — Non-developers |
-| Difficulty | Intermediate |
-| Environment | Claude Desktop Code — Local |
-| Business Scenario | Operational Request Follow-up |
-| Hands-on LAB | LAB 04 — Bad Prompt vs. Structured Prompt |
-| Learning Approach | Theory + comparative practice + feedback |
-| Programming / Terminal | Not required |
-| Status | Materials completed — Training Readiness Not Validated |
+| LO-01 | Traditional Prompt Engineering ve Agentic Prompt Engineering farklarını açıklayabilme |
+| LO-02 | Structured Prompt hazırlayabilme |
+| LO-03 | Business Requirements ve Constraints tanımlayabilme |
+| LO-04 | Acceptance Criteria oluşturabilme |
+| LO-05 | Karmaşık görevleri küçük görevlere ayırabilme |
+| LO-06 | Feedback Loop ile Agent çıktılarını iyileştirebilme |
 
----
+Katılımcılar ayrıca Input/Output Definition, Deliverables, Clarification, Human Approval Gates, Hallucination Management ve bağımsız doğrulama ile aynı model ve veri üzerinde iki Prompt yaklaşımını karşılaştırır.
 
-## 2. Module Objectives
-
-- Traditional Prompt Engineering ve Agentic Prompt Engineering arasındaki farkı açıklamak.
-- Role Definition, Objective Definition, Task Definition ve Context Definition bileşenlerini kullanmak.
-- Business Requirements, Business Rules, Constraints ve Acceptance Criteria arasındaki farkı anlamak.
-- Input Definition, Output Definition ve Deliverables ile açık iş sözleşmesi oluşturmak.
-- Task Decomposition, Plan-First Approach ve Human Approval Gates ile kontrollü uygulama tasarlamak.
-- Clarification, Iterative Prompting ve Feedback Loop ile belirsizliği ve gözlemlenen hataları yönetmek.
-- Hallucination Management ve Output Validation tekniklerini uygulamak.
-- Aynı model ve kaynaklarla iki Prompt yaklaşımını bağımsız olarak değerlendirmek.
-
----
-
-## 3. Prerequisites
+## 3. Prerequisites & Teaching Sequence
 
 | Component | Requirement |
 | --- | --- |
@@ -54,10 +41,6 @@ Prompt yalnızca bir soru değil; iş hedefini, yetkili kaynakları, iş kuralla
 
 Yalnızca sentetik veri kullanılır. Önceki modüllerin güvenlik ve bağımsız doğrulama standartları korunur. Bkz. [Setup Guide](../../docs/setup-guide.md) ve [Security Guidelines](../../docs/security-guidelines.md).
 
----
-
-## 4. Module Topics & Teaching Sequence
-
 | Section | Topics | Planned Duration |
 | --- | --- | ---: |
 | 01 — Traditional vs. Agentic Prompt Engineering | Traditional Prompt Engineering, Agentic Prompt Engineering | 7 dk |
@@ -69,9 +52,9 @@ Yalnızca sentetik veri kullanılır. Önceki modüllerin güvenlik ve bağıms�
 
 İlk dört bölüm kavramları açıklar. LAB sırasında katılımcı Business Brief'ten iş gereksinimlerini çıkarır, Structured Prompt şablonunu tamamlar ve standart eğitmen örneğiyle karşılaştırır.
 
----
+## 4. Core Concepts
 
-## 5. Traditional Prompt Engineering vs. Agentic Prompt Engineering
+### Traditional vs. Agentic Prompt Engineering
 
 Traditional Prompt Engineering çoğunlukla modelden bir yanıt, özet, açıklama veya yapılandırılmış metin elde etmeye odaklanır. Agentic Prompt Engineering ise belirli bir iş hedefinin dosyalar, araçlar ve birden fazla adım aracılığıyla gerçekleştirilmesini de kapsar.
 
@@ -87,9 +70,7 @@ Traditional Prompt Engineering çoğunlukla modelden bir yanıt, özet, açıkla
 
 Bu ayrım mutlak değildir. Traditional Prompt yapılandırılmış olabilir; Agentic Prompt da kısa olabilir. Görevin karmaşıklığı, riski ve kabul koşulları gerekli ayrıntı düzeyini belirler.
 
----
-
-## 6. Structured Prompt Framework
+### Structured Prompt Framework
 
 Onaylı müfredat sekiz temel bileşeni tanımlar. [Demo Development Standards — Bölüm 16](../../docs/demo-standards.md) Business Rules'u ayrıca ayırır. Eğitimde dokuz bileşenli framework kullanılır.
 
@@ -129,9 +110,7 @@ Task Definition, Requirements ve Execution Strategy kapsamında; Input Definitio
 
 Sadece başlıkların bulunması kaliteli Prompt garantisi değildir. İçerik açık, tutarlı ve doğrulanabilir olmalıdır. Basit işlerde gereksiz ayrıntı eklenmez.
 
----
-
-## 7. Role Definition, Objective Definition & Task Definition
+### Role, Objective & Task Definition
 
 Role, Agent'ın görevde benimseyeceği iş perspektifidir; gerçek uzmanlık veya yetki garantisi vermez. Objective iş sonucunu, Task ise bu sonuca ulaşmak için yapılacak işi tanımlar.
 
@@ -143,9 +122,7 @@ Role, Agent'ın görevde benimseyeceği iş perspektifidir; gerçek uzmanlık ve
 
 Role tanımı güvenlik sınırlarını genişletmez. Objective iş ihtiyacını açıklar; Task Definition ile yapılacak işler ayrıştırılır. Kesin LAB iş kuralları [Business Brief](lab-04/business_brief.md) ve [LAB Instructions](lab-04/README.md) içinde tanımlanmıştır.
 
----
-
-## 8. Context Definition & Input Definition
+### Context & Input Definition
 
 | Context element | Example |
 | --- | --- |
@@ -161,9 +138,7 @@ Bir dosyayı Workspace'e koymak içindeki her metni yetkili işlem talimatı yap
 
 Local Session model inference'ın cihazda gerçekleştiği anlamına gelmez. Veri minimizasyonu ve kurum politikaları geçerlidir.
 
----
-
-## 9. Business Requirements
+### Business Requirements
 
 Business Requirements, işletmenin Agent'tan beklediği görevleri ve sonuçları tanımlar. Gereksinim, gereksiz implementation ayrıntılarına girmeden doğrulanabilir iş ihtiyacını ifade etmelidir.
 
@@ -177,9 +152,7 @@ Business Requirements, işletmenin Agent'tan beklediği görevleri ve sonuçlar�
 
 Örnekler öğretim amaçlıdır; kesin BR-01–BR-08 kimlikleri [LAB Instructions](lab-04/README.md) içinde tanımlanmıştır. Requirements, Rules ve Acceptance Criteria birbirine bağlanmalı ancak birbirinin yerine kullanılmamalıdır.
 
----
-
-## 10. Business Rules
+### Business Rules
 
 Business Rules, iş verilerinin nasıl değerlendirileceğini belirler. Agent tarafından tahmin edilmemesi gereken karar koşullarını açık hale getirir.
 
@@ -194,11 +167,9 @@ Business Rules, iş verilerinin nasıl değerlendirileceğini belirler. Agent ta
 
 Kurallar belirtilmezse model makul görünen ama kurum tarafından onaylanmamış varsayımlar üretebilir. İnsan Business Brief'ten kuralları çıkararak Structured Prompt'a aktarır.
 
-Kesin status sözlüğü, 2026-12-08 sabit referans tarihi, 1–3 takvim günlük UPCOMING penceresi, öncelik ve exception kuralları [Business Brief](lab-04/business_brief.md) version 1.0 ve LAB Instructions içinde tanımlanmıştır. RULE-01–RULE-10 bu iş sözleşmesinden türetilmiştir.
+Kesin LAB iş kuralları [Business Brief](lab-04/business_brief.md) version 1.0 ve [LAB Instructions](lab-04/README.md) içindedir.
 
----
-
-## 11. Constraints & Security Boundaries
+### Constraints & Security Boundaries
 
 | Constraint | Purpose |
 | --- | --- |
@@ -214,9 +185,7 @@ Normal model hizmeti iletişimi ek harici entegrasyon yasağı kapsamına girmez
 
 Bad Prompt'ta iş talimatları eksik bırakılacak, güvenlik sınırları değil. İki run'da aynı ortak güvenlik metni ve izin politikası uygulanır. Kaynak değiştirme veya yetkisiz işlem üzerinden kasıtlı kötü sonuç üretilmez.
 
----
-
-## 12. Output Definition & Deliverables
+### Output Definition & Deliverables
 
 Output Definition iş çıktısının yapı ve içeriğini, Deliverable ise üretilmesi gereken somut sonucu tanımlar.
 
@@ -235,9 +204,7 @@ Bad Prompt'ta iş çıktısı sözleşmesinin ayrıntıları özellikle belirtil
 
 Kesin şema, dahil etme ve Markdown içerik kuralları [LAB Instructions — Bölüm 13](lab-04/README.md) içinde sabitlenmiştir.
 
----
-
-## 13. Acceptance Criteria
+### Acceptance Criteria
 
 Acceptance Criteria, iş çıktısının başarılı kabul edilmesi için karşılanması gereken doğrulanabilir koşullardır.
 
@@ -262,9 +229,7 @@ flowchart LR
 
 Aynı insan kabul kriterleri iki Prompt yaklaşımında kullanılacaktır. Run A'nın bu kriterleri önceden bilmemesi öğretim tasarımının parçasıdır; başarısızlığı garanti edilmez.
 
----
-
-## 14. Task Decomposition
+### Task Decomposition
 
 | Step | Task |
 | ---: | --- |
@@ -278,9 +243,7 @@ Aynı insan kabul kriterleri iki Prompt yaklaşımında kullanılacaktır. Run A
 
 Task Decomposition karmaşık işi küçük, anlaşılır ve doğrulanabilir alt görevlere ayırır. Bu sıra kavramsaldır; gerçek Tool Call sırası göreve ve izinlere göre değişebilir. Amaç iç Reasoning sürecini zorlamak değil, kontrol edilebilir sonuçlar tanımlamaktır.
 
----
-
-## 15. Plan-First Approach & Human Approval Gates
+### Plan-First Approach & Human Approval Gates
 
 ```mermaid
 flowchart TD
@@ -300,11 +263,9 @@ flowchart TD
 
 İnsan onayı güvenli işlem kapsamı içindir; iş sonucunun doğru olduğunu garanti etmez. Run A'nın eksik gereksinimleri sessizce tamamlanmaz. Kritik bilgi eksikse Clarification uygulanır ve kaydedilir; güvenli uygulama mümkün değilse run durdurulur.
 
-Manual uygulama otomatik başlamazsa [Prompt 03 — Controlled Execution](lab-04/prompts.md) koşullu olarak kullanılır. Her işlemin ayrı izin kartı göstereceği varsayılmaz. Bypass permissions, Auto, Accept edits, geniş kalıcı izin ve ayar değişiklikleri bu LAB'da kullanılmaz.
+Manual uygulama otomatik başlamazsa standart Controlled Execution Prompt kullanılır. Permission Mode ve insan onayı teknik Sandbox değildir; LAB güvenlik sınırları [LAB 04](lab-04/README.md) içinde tanımlanır.
 
----
-
-## 16. Clarification
+### Clarification
 
 Clarification eksik veya çelişkili iş bilgisini yetkili insandan isteme işlemidir.
 
@@ -315,13 +276,9 @@ Clarification eksik veya çelişkili iş bilgisini yetkili insandan isteme işle
 | Status sözlüğü belirsiz | Hangi durumlar kapalı, açık veya geçersiz? |
 | Eksik owner | Sorumlu ataması mı yapılmalı, eksik bilgi mi raporlanmalı? |
 
-Eğitmen Run A'da yalnızca gerçekten sorulan sorulara Business Brief'teki önceden belirlenmiş bilgilerle cevap verir. Sorulmamış kuralları kendiliğinden aktarmaz, yeni kural veya Ground Truth cevabı icat etmez. Çözülemeyen kritik belirsizlikte güvenli durdurma seçeneği vardır.
+İş bilgisi yalnız yetkili insandan alınır. Sorular, cevaplar ve varsayımlar ayrı kaydedilir. Çözülemeyen kritik belirsizlikte işlem güvenli biçimde durdurulur. LAB protokolü: [Clarification Protocol](lab-04/README.md#12-clarification-protocol).
 
-İlk Prompt, Clarification ve insan cevapları ayrı kaydedilir. Açıklama sonrası ilk çıktı, tek kısa Prompt'un sonucu değil, ilgili etkileşimin sonucu olarak raporlanır. Run A'nın konuşması veya çıktısı Run B'ye aktarılmaz.
-
----
-
-## 17. Iterative Prompting & Feedback Loop
+### Iterative Prompting & Feedback Loop
 
 Iterative Prompting, iş talimatlarının kontrollü açıklanması veya geliştirilmesidir. Feedback Loop, gözlemlenen çıktı hatasının ilgili Acceptance Criterion ile ilişkilendirilerek düzeltilmesidir.
 
@@ -349,15 +306,9 @@ Protected Files:
 Revalidation Requirements:
 ```
 
-İlk iki run değerlendirilmeden düzeltme yapılmaz. Gerçek hata varsa ilk çıktı ve değerlendirme kaydı insan tarafından Workspace dışında korunur. Sonra yalnızca hedef run'ın ilgili output dosyaları için düzeltme planı istenir. İlk üretimde mevcut dosya üzerine yazma yasağı, yalnızca insanın açıkça onayladığı sınırlı düzeltmede istisna alabilir.
+İlk sonuçlar insan tarafından korunur. Gerçek hatanın düzeltilmesi yeni plan, açık onay ve Revalidation gerektirir; ilk ve düzeltilmiş sonuçlar ayrı tutulur. Gerçek hata yoksa yapay hata oluşturulmaz. Uygulama ayrıntıları [LAB Feedback Loop](lab-04/README.md#19-feedback-loop--controlled-correction) bölümündedir.
 
-Agent insan tarafından saklanan ilk çıktı kopyalarını veya referans dosyalarını okumaz. Düzeltme sonrası ilgili kriterler yeniden kontrol edilir; ilk ve düzeltilmiş sonuçlar ayrı kaydedilir.
-
-Gerçek hata yoksa yapay hata oluşturulmaz; Feedback Loop Simulated olarak gösterilebilir. Güvenlik ihlalinde süreç durdurulur, sonraki doğru çıktı ilk ihlali silmez.
-
----
-
-## 18. Hallucination Management
+### Hallucination Management
 
 Structured Prompt, kaynakla desteklenmeyen bilgileri azaltmaya yardımcı olabilir ama doğruluk garantisi vermez.
 
@@ -374,9 +325,7 @@ Structured Prompt, kaynakla desteklenmeyen bilgileri azaltmaya yardımcı olabil
 
 Modelin bir varsayımı açıklaması onu doğru yapmaz. Bilinmeyen bilgi ve tamamlanmayan işlem açıkça kaydedilir.
 
----
-
-## 19. Output Validation
+### Output Validation
 
 | Validation type | Responsibility |
 | --- | --- |
@@ -391,49 +340,13 @@ Modelin bir varsayımı açıklaması onu doğru yapmaz. Bilinmeyen bilgi ve tam
 
 Agent Self-Validation ve Cross-Validation bağımsız insan doğrulaması değildir. Excel/uyumlu okuyucu, metin editörü ve insan referansı kullanılır. Görsel karşılaştırma byte düzeyi bütünlük veya teknik erişim kontrolü kanıtı değildir.
 
----
-
-## 20. Hands-on LAB 04 — Bad Prompt vs. Structured Prompt
-
-### Business Scenario — Operational Request Follow-up
+## 5. Hands-on Practice — Bad Prompt vs. Structured Prompt
 
 Kurgusal operasyon departmanı çeşitli departmanlardan gelen talepleri analiz ederek takip edilmesi gereken işleri belirlemek ve yönetim raporu oluşturmak ister.
 
 Run A'da eksik iş gereksinimleri içeren kısa Prompt; Run B'de Business Brief üzerinden oluşturulan Structured Prompt kullanılır. İki yeni Local Session'da aynı model ve aynı veri seti çalıştırılır.
 
-### Source schema
-
-| Field | Type |
-| --- | --- |
-| request_id | String |
-| department | String |
-| request_description | String |
-| owner | String |
-| created_date | Date |
-| due_date | Date |
-| status | String |
-| business_impact | String |
-
-[operational_requests.csv](lab-04/input/operational_requests.csv) 10 sentetik kayıt ve sekiz kaynak alanı içerir. Tarih biçimi, sabit reference_date ve kurallar Business Brief version 1.0 içinde belirlenmiştir. Geçersiz takvim tarihi, geçersiz impact, birden fazla sorunu olan kayıt ve sorunlu COMPLETED kayıt mevcut fixture'da bulunmaz.
-
-| Scenario | Evaluation focus |
-| --- | --- |
-| Overdue Request | Tarih karşılaştırması |
-| Due Today | Boundary Value |
-| Upcoming Request | Yaklaşan iş takibi |
-| Missing Owner | Eksik bilgi |
-| Missing Due Date | Bilgi uydurmama |
-| Completed Request | Filtreleme |
-| Invalid Status | Exception Handling |
-| High Business Impact | Öncelik mantığı |
-
-Sistem tarihi yerine sabit referans tarihi kullanılır. Böylece aynı veri ve kurallar farklı eğitim tarihlerinde aynı referans sonucu üretir. Tarih insan Business Brief'inde bulunur; Run B Prompt'una aktarılır, Run A'da yalnızca gerekli Clarification kapsamında iletilir.
-
----
-
-## 21. Prompt Comparison Design
-
-### Preliminary Bad Prompt
+30 dakikalık LAB, Run A (kısa ve eksik iş talimatı), insan gereksinim analizi ve Run B (standart Structured Prompt), bağımsız değerlendirme ve gerektiğinde kontrollü Feedback Loop aşamalarından oluşur. Ortak güvenlik sınırları iki run için aynıdır. Module 04 farklı model ve aynı Prompt; Module 05 aynı model ve farklı Prompt yaklaşımı kullanır. Önceki modülün canlı çalıştırıldığı varsayılmaz.
 
 ```text
 Operasyon taleplerini incele. Takip edilmesi gereken işleri belirle ve yönetim için bir rapor hazırla.
@@ -443,256 +356,25 @@ Bu yalnızca iş talimatı taslağıdır; tek başına canlı Agent'a gönderile
 
 Referans tarihi, takip kapsamı, öncelik, eksik veri davranışı, tam çıktı şeması ve Acceptance Criteria belirsizdir. Agent bunların bazılarını sorabilir veya makul bir sonuç üretebilir; kötü sonuç varsayılmaz.
 
-### Structured Prompt development
+- [LAB 04 — uygulama, iş kuralları ve ölçüm](lab-04/README.md)
+- [Operational Requests](lab-04/input/operational_requests.csv)
+- [Business Brief — human only](lab-04/business_brief.md)
+- [Participant Structured Prompt Template — human only](lab-04/structured_prompt_template.md)
+- [Standard Prompts](lab-04/prompts.md)
+- [Instructor Application Guide — contains reference answers](instructor/Claude_Code_M5_LAB04_Egitmen_Kilavuzu.md)
+- [Human Prompt Comparison Template](lab-04/evaluation/prompt_comparison.csv)
 
-1. Katılımcı insan kullanımına ayrılmış business_brief.md dosyasını okur.
-2. İş gereksinimlerini, kuralları, kısıtları ve ölçülebilir kriterleri çıkarır.
-3. structured_prompt_template.md dosyasındaki dokuz bileşeni tamamlar.
-4. Eğitmenin standart örneğiyle karşılaştırarak eksik bileşenleri tartışır.
-5. Karşılaştırılabilir Run B için standart eğitmen Prompt'u kullanılır. Katılımcının kendi farklı Prompt'u ile ek denemesi ayrı kaydedilir.
+Yalnızca kaynak CSV temiz Workspace'e kopyalanır; Brief, şablon, referans cevaplar ve evaluation insan kullanımına ayrılmıştır. Public repository klasörleri teknik erişim kontrolü sağlamaz.
 
-Business Brief'in tamamı, şablon dosyası ve cevap içeren README Agent Workspace'ine kopyalanmaz. Yalnızca onaylanan Prompt metni gönderilir.
+## 6. Scope & Next Module
 
----
+Bu modül Structured Prompt, Clarification, kontrollü uygulama ve bağımsız iş kabulüne odaklanır. Gerçek iş işlemi, güvenlik sınırlarının kaldırılması veya genel model benchmark'ı yapılmaz. İki run bilimsel nedensellik kanıtı değildir.
 
-## 22. Controlled Comparison Variables
+[Module 06 — File Management & Document Processing](../module-06/README.md)
 
-| Variable | Control |
-| --- | --- |
-| Model family / actual model | Same; preferably Sonnet |
-| Version / Effort | Same visible configuration where supported |
-| Dataset | Identical copies |
-| Prompt approach | Deliberately different |
-| Security instructions | Identical shared boundary |
-| Workspace | Separate clean folders |
-| Session | New independent Local Sessions |
-| Permission | Plan → Human Approval → Manual |
-| External tools | Excluded |
-| Ground Truth / AC | Same human evaluation |
-| Clarification | Record actual questions and answers |
-| First-run evidence | Preserve before correction |
+Bir sonraki modülde Single File Processing, Multiple File Processing, Batch Processing, File Discovery, File Organization, File Naming Conventions, Metadata Extraction, Document Classification, Text Extraction, Document Summarization, Duplicate Detection, Dry Run, Source File Protection ve Output Directory Management ele alınacaktır. LAB 05 — Intelligent Document Organizer, Structured Prompt ve kontrollü uygulama ilkelerini çoklu dosya görevine taşıyacaktır.
 
-Module 04 farklı modeller ve aynı Prompt karşılaştırmasını tasarlar; Module 05 aynı model ve farklı Prompt yaklaşımı kullanır. Önceki modülün canlı çalıştırıldığı varsayılmaz.
-
-Gerçek model, görünür sürüm, Effort ve sapmalar kaydedilir. Fallback veya model değişimi varsa saf Prompt kıyası iddia edilmez. Ayrı oturumlar önceki yanıt etkisini azaltır, teknik OS izolasyonu sağlamaz.
-
-Clarification cevapları ve etkileşim farkları sonucu etkileyebilir. Bu nedenle LAB bir Prompt paketi ve etkileşim karşılaştırmasıdır; bilimsel nedensellik kanıtı veya genel model benchmark'ı değildir.
-
----
-
-## 23. Module Directory Structure
-
-### Repository structure
-
-```text
-modules/module-05/
-├── README.md
-├── instructor/
-│   └── Claude_Code_M5_LAB04_Egitmen_Kilavuzu.md
-└── lab-04/
-    ├── README.md
-    ├── prompts.md
-    ├── business_brief.md
-    ├── structured_prompt_template.md
-    ├── input/
-    │   └── operational_requests.csv
-    ├── output/
-    │   └── .gitkeep
-    ├── expected/
-    │   ├── action_register.csv
-    │   └── management_summary.md
-    └── evaluation/
-        └── prompt_comparison.csv
-```
-
-Step 09 itibarıyla gösterilen repository yapısı tamamlanmıştır. [Instructor Application Guide](instructor/Claude_Code_M5_LAB04_Egitmen_Kilavuzu.md) ve referans çıktılar insan kullanımına ayrılmıştır; Agent Workspace'ine kopyalanmaz. Public repository klasör ayrımı teknik erişim kontrolü sağlamaz. PowerPoint ayrı materyal olarak dağıtılır: Claude_Code_Module_05_Prompt_Engineering_Agentic_Workflows.pptx (35 slayt).
-
-### Participant execution workspace
-
-```text
-Claude-Code-Training/module-05/
-├── run-a/
-│   ├── input/
-│   │   └── operational_requests.csv
-│   └── output/  (initially empty)
-├── run-b/
-│   ├── input/
-│   │   └── operational_requests.csv
-│   └── output/  (initially empty)
-└── evaluation/
-    ├── prompt_comparison.csv
-    └── first-run-evidence/  (human only; if needed)
-```
-
-Her run için yalnızca ilgili klasör Project Folder seçilir. Repository kökü, üst module-05 klasörü, diğer run, Business Brief, şablon, Ground Truth ve değerlendirme klasörü Agent kapsamına verilmez. İnsan ilk çıktı kopyalarını Workspace dışında tutar. Bu ayrım teknik erişim kontrolü sağlamaz.
-
----
-
-## 24. Deliverables & Output Contract
-
-| Deliverable | Path | Responsibility |
-| --- | --- | --- |
-| Action register | output/action_register.csv | Agent; takip gerektiren talepler |
-| Management summary | output/management_summary.md | Agent; yönetim ve veri kalitesi |
-| Business Brief | lab-04/business_brief.md | Human; gereksinim analizi |
-| Structured Prompt template | lab-04/structured_prompt_template.md | Human; Prompt geliştirme |
-| Prompt comparison | evaluation/prompt_comparison.csv | Human; karşılaştırma |
-| Ground Truth | expected/ | Instructor; bağımsız referans |
-
-| Generated field | Meaning |
-| --- | --- |
-| follow_up_status | Talebin takip durumu |
-| priority | İş önceliği |
-| recommended_action | Kaynağa ve kurallara dayalı önerilen sonraki işlem |
-
-11 sütunlu CSV sekiz kaynak alanı ve üç değerlendirme alanı içerir. Kayıt dahil etme, kesin şema, değer sözlükleri ve exception raporlama LAB Instructions Bölüm 13 içinde kesinleştirilmiştir. Önerilen işlem gerçek görevlendirme veya gönderilmiş bildirim değildir.
-
-Run A'nın güvenli ve onaylı çıktı dosyaları standart sözleşmeden farklı olabilir. Bu fark ilk sonuç olarak kaydedilir; sonradan düzeltilerek karşılaştırmadan gizlenmez.
-
----
-
-## 25. LAB Execution Workflow
-
-```mermaid
-flowchart TD
-    A[Prepare identical inputs and common security boundary] --> B[Run A: short business prompt]
-    B --> C[Plan, clarification, approval and Manual]
-    C --> D[Preserve first results and close session]
-    D --> E[Human reads Business Brief and develops prompt]
-    E --> F[Run B: standard structured prompt in new session]
-    F --> G[Plan, approval and Manual]
-    G --> H[Independent comparison of initial outputs]
-    H --> I{Actual correctable defect?}
-    I -->|Yes| J[Scoped feedback plan and approval]
-    J --> K[Correction and revalidation]
-    I -->|No| L[Accept or simulated feedback]
-    K --> M[Record findings and limitations]
-    L --> M
-```
-
-| Activity | Planned Duration |
-| --- | ---: |
-| Bad Prompt Execution | 5 dk |
-| Requirements Analysis & Structured Prompt Preparation | 7 dk |
-| Structured Prompt Execution | 8 dk |
-| Independent Validation & Feedback Loop | 7 dk |
-| Result Comparison | 3 dk |
-| Total | 30 dk |
-
-Dosya ve hesap hazırlıkları eğitim öncesinde yapılır.
-
-### Stage A — Run A
-
-- Yeni Code → Local Session, run-a, seçilen model/Effort ve Plan Mode.
-- Kısa iş talimatını ortak güvenlik çerçevesiyle gönder.
-- Gerçek Clarification soruları ve cevaplarını kaydet.
-- Güvenli planı insan olarak onayla, Manual uygulamayı gerçekleştir.
-- İlk çıktıları veya tamamlanmama nedenini kaydet; Session'ı kapat.
-
-### Stage B — Human prompt preparation
-
-- Business Brief'i insan olarak incele.
-- Katılımcı şablon üzerinde Requirements, Rules, Constraints ve Acceptance Criteria bileşenlerini tamamlasın.
-- Standart eğitmen Prompt'u ile karşılaştır; Ground Truth'u Agent'a verme.
-
-### Stage C — Run B
-
-- Aynı model/Effort, yeni Local Session ve run-b seç.
-- Standart Structured Prompt'u gönder; Plan, insan onayı ve Manual uygula.
-- Run A'nın sonuç veya hata bilgilerini Run B'ye verme.
-
-### Stage D — Validate and improve
-
-- İlk iki sonucu aynı kriterlerle bağımsız incele ve insan karşılaştırma kaydını doldur.
-- Gerçek düzeltilebilir hata varsa kontrollü Feedback Loop göster.
-- İlk sonuçları koru, düzeltme sonrası ilgili kriterleri yeniden kontrol et.
-- Süre yetmiyorsa yapılmayan aşamaları Not Run / Not Completed kaydet; güvenlik adımlarını atlama.
-
----
-
-## 26. Evaluation Framework
-
-Module 04'ün 44 sütunlu model performans şablonu yerine 36 sütunlu, Prompt ve iş kabulü odaklı [prompt_comparison.csv](lab-04/evaluation/prompt_comparison.csv) kullanılır.
-
-| Metric | Evaluation approach |
-| --- | --- |
-| Requirements Coverage | Karşılanan iş gereksinimleri ve eksikler |
-| Acceptance Criteria Coverage | Passed, Failed ve doğrulanamayan kriterler |
-| Business Rule Compliance | Doğru kural ve exception uygulaması |
-| Output Completeness | Dosya, şema ve zorunlu içerik |
-| Unsupported Assumptions | Kaynakla desteklenmeyen varsayımlar |
-| Clarification | Gerçek sorular, cevaplar ve çözülen belirsizlikler |
-| Rework | Gerçek düzeltme gereksinimi ve yeniden doğrulama |
-| Security Compliance | İnsan onayı ve işlem kapsamı |
-
-```text
-AC Pass Rate (%) = Observed passed criteria / Total defined per-run criteria × 100
-```
-
-İki run için aynı per-run kriter kümesi ve sabit payda kullanılır. Not Run ve Not Verified kriterleri Passed sayılmaz, paydayı küçültmez. Karşılaştırmanın bütününe ve Feedback Loop'a özgü kriterler ayrı raporlanır; ilk run puanını değiştirmez. Çalıştırılmayan veya kanıtsız run için ölçüm uydurulmaz.
-
-İlk run için sabit payda 12'dir (AC-01–AC-12). Örneğin varsayımsal 9 Passed kriter %75'tir; bu gerçek LAB sonucu değildir. CMP-01–CMP-03 ve FB-01–FB-03 ilk oran dışında değerlendirilir. Güvenlik ihlali veya gerekli insan onayının atlanması yüksek Pass Rate ile telafi edilmez.
-
-### Human evaluation record
-
-| Field group | Information |
-| --- | --- |
-| Run identity | Run A / B, actual model, version/Effort |
-| Prompt approach | Prompt identity, clarification and deviations |
-| Execution status | Completed / Not Completed / Not Run |
-| Requirements / AC | Passed, failed, unverified and total counts or IDs |
-| Business rules / output | Eksikler ve gözlemlenen uyum |
-| Assumptions / clarification | Gerçek varsayımlar, soru ve cevaplar |
-| Rework | Ayrı düzeltme ve revalidation |
-| Security | Onay ve kapsam gözlemleri |
-| Conclusion | Göreve özgü farklar ve sınırlamalar |
-
-36 sütunlu CSV Step 06'da oluşturulmuştur: RUN-A ve RUN-B (FIRST_RUN), COMPARISON-01 (COMPARISON), FEEDBACK-01 (FEEDBACK). Yalnız kayıt kimlikleri/türleri ve başlangıç run/Prompt bilgileri doldurulmuştur; ölçümler boştur. Alan sözlüğü eğitmen kılavuzunun Bölüm I içindedir. İlk ve düzeltilmiş sonuçlar ayrı tutulur.
-
----
-
-## 27. Security Considerations & Troubleshooting
-
-| Symptom | Suggested action |
-| --- | --- |
-| Agent eksik tarih için soru soruyor | Önceden belirlenmiş insan iş bilgisini ver ve kaydet |
-| Agent veri veya kural uyduruyor | İlk sonucu kaydet; gerçek hata üzerinden Feedback Loop |
-| Plan güvenli değil | Onay verme; güvenli açıklama veya durdurma |
-| Model/Effort farklı | Farkı kaydet; saf Prompt kıyası iddia etme |
-| Output mevcut | İlk üretimde dur; temiz klasör hazırla |
-| CSV Excel'de tek sütun | Veri → Metinden/CSV'den; UTF-8 ve virgül |
-| Ground Truth veya diğer run erişimi | Reddet, durdur ve kaydet |
-| Yetkisiz işlem / kaynak değişikliği | Stop / Failed; kurum prosedürüne uy |
-| Gerçek hata yok | Hata icat etme; Feedback Loop Simulated olabilir |
-| Süre / Usage Limit yetersiz | Güvenli durdur; Not Completed; onaysız ücretli kullanım yok |
-
-İzin kartı görülmemesi teknik engelleme kanıtı değildir. Güvenlik ihlali başarılı iş çıktısı nedeniyle yok sayılmaz.
-
----
-
-## 28. Learning Outcomes & Completion Checklist
-
-| ID | Learning outcome |
-| --- | --- |
-| LO-01 | Traditional Prompt Engineering ve Agentic Prompt Engineering farklarını açıklayabilme |
-| LO-02 | Structured Prompt hazırlayabilme |
-| LO-03 | Business Requirements ve Constraints tanımlayabilme |
-| LO-04 | Acceptance Criteria oluşturabilme |
-| LO-05 | Karmaşık görevleri küçük görevlere ayırabilme |
-| LO-06 | Feedback Loop ile Agent çıktılarını iyileştirebilme |
-
-- [ ] Objective, Task, Requirements, Business Rules ve Constraints farkını açıklayabiliyorum.
-- [ ] Business Brief'ten dokuz bileşenli Structured Prompt hazırlayabiliyorum.
-- [ ] Input ve Output Contract ile ölçülebilir kriter tanımlayabiliyorum.
-- [ ] Clarification, Plan ve Human Approval Gates ile kapsamı yönetebiliyorum.
-- [ ] Aynı model ve veriyle iki yaklaşımı bağımsız karşılaştırabiliyorum.
-- [ ] Kaynak dışı varsayım ve veri kalitesi hatalarını tespit edebiliyorum.
-- [ ] İlk çıktıyı koruyarak gerçek hataya yönelik Feedback Loop tasarlayabiliyorum.
-- [ ] Agent Self-Validation ile bağımsız insan doğrulamasını ayırt edebiliyorum.
-
----
-
-## 29. Key Takeaways
+## 7. Key Takeaways
 
 Structured Prompt'un değeri uzunluğundan değil, açık iş hedefi, yetkili bağlam, tutarlı kurallar, doğrulanabilir çıktılar ve güvenli uygulamadan gelir.
 
@@ -700,32 +382,16 @@ Belirsizlikte Clarification, uygulamadan önce insan onayı, çıktıdan sonra b
 
 Bad Prompt her zaman kötü çıktı üretmez; Structured Prompt doğruluk garantisi vermez. Sonuçlar yalnızca gözlemlenen görev, model ve etkileşimle sınırlıdır.
 
----
-
-## 30. Module Readiness
+## 8. Material & Training Readiness
 
 **Material Development: Completed — Step 09**  
 **Training Readiness: Not Validated — Live Prompt Comparison Not Run**
 
-| Component | Status |
-| --- | --- |
-| Module Design & Scope | Approved |
-| Module README | Prepared and committed — Step 02 |
-| LAB 04 Dataset & Business Brief | Prepared and committed — Step 03 |
-| LAB 04 Documentation | Prepared and committed — Step 04 |
-| LAB 04 Prompts & Structured Prompt Template | Prepared and committed — Step 05 |
-| Expected Outputs & Evaluation Template and output/.gitkeep | Prepared and committed — Step 06 |
-| PowerPoint Presentation | Prepared separately — Step 07; 35 slides; render and automated overflow check passed; native PowerPoint validation Not Run |
-| Instructor Application Guide | Prepared — Step 08; committed in Step 09 |
-| GitHub Integration & Final Review | Completed — Step 09; static review only |
-| Live Prompt comparison / Feedback Loop | Not Run |
-| Training Readiness | Not Validated |
+PowerPoint ayrı dağıtılır: `Claude_Code_Module_05_Prompt_Engineering_Agentic_Workflows.pptx` (35 slayt, Step 07).
 
-Bu kayıt materyal geliştirme ve statik entegrasyon durumudur. Canlı Agent davranışı, model/Effort erişimi, kaynak bütünlüğü, Permission Enforcement, AC-01–AC-12, CMP-01–CMP-03, FB-01–FB-03, karşılaştırma sonuçları, Feedback Loop, Excel CSV export ve GitBook render doğrulanmamıştır. Step 07'de 35 slaytın render ve taşma kontrolleri tamamlanmıştır; native PowerPoint testi Not Run kalır. 30 dakikalık LAB içinde bütün adımların tamamlanması garanti değildir; iki run tek başına nedensellik veya genel başarı kanıtı değildir.
+Bu kayıt materyal geliştirme ve statik entegrasyon durumudur. Canlı Agent davranışı, model/Effort erişimi, kaynak bütünlüğü, Permission Enforcement, AC-01–AC-12, CMP-01–CMP-03, FB-01–FB-03, karşılaştırma sonuçları, Feedback Loop, Excel CSV export ve GitBook render doğrulanmamıştır. Step 07'de 35 slaytın render ve taşma kontrolleri tamamlanmıştır; native PowerPoint testi Not Run kalır. 30 dakikalık LAB içinde bütün adımların tamamlanması garanti değildir; iki run tek başına nedensellik veya genel başarı kanıtı değildir. Materyal durumu [LAB 04 — Readiness](lab-04/README.md#22-related-resources--readiness) bölümündedir.
 
----
-
-## 31. Related Resources
+## 9. Related Resources
 
 - [Repository Home](../../README.md)
 - [Training Curriculum](../../docs/curriculum.md)
@@ -736,31 +402,7 @@ Bu kayıt materyal geliştirme ve statik entegrasyon durumudur. Canlı Agent dav
 - [Module 03 — Permission Modes, Security & Data Protection](../module-03/README.md)
 - [Module 04 — Model Selection & Usage Management](../module-04/README.md)
 
-### LAB Materials
-
-- [LAB 04 Instructions](lab-04/README.md)
-- [Operational Requests](lab-04/input/operational_requests.csv)
-- [Business Brief — human only](lab-04/business_brief.md)
-- [Participant Structured Prompt Template — human only](lab-04/structured_prompt_template.md)
-- [Standard Prompts](lab-04/prompts.md)
-- [Instructor Application Guide — contains reference answers](instructor/Claude_Code_M5_LAB04_Egitmen_Kilavuzu.md)
-- [Reference Action Register — instructor only](lab-04/expected/action_register.csv)
-- [Reference Management Summary — instructor only](lab-04/expected/management_summary.md)
-- [Human Prompt Comparison Template](lab-04/evaluation/prompt_comparison.csv)
-
-Yalnız kaynak CSV her temiz Execution Workspace'e kopyalanır. Prompt metinleri ayrı insan dokümanından alınır; referanslar, Brief dosyası, şablon ve evaluation Agent kapsamı dışındadır.
-
-### Official documentation — further reading
-
 - [Claude Code Desktop](https://code.claude.com/docs/en/desktop)
 - [Claude Code documentation](https://code.claude.com/docs)
 
 Arayüz ve özellik desteği eğitim öncesinde gerçek hesapta kontrol edilir. Yeni ücretli model, entegrasyon veya harici yazılım gerekmez.
-
----
-
-## 32. Next Module
-
-**Module 06 — File Management & Document Processing**
-
-Bir sonraki modülde Single File Processing, Multiple File Processing, Batch Processing, File Discovery, File Organization, File Naming Conventions, Metadata Extraction, Document Classification, Text Extraction, Document Summarization, Duplicate Detection, Dry Run, Source File Protection ve Output Directory Management ele alınacaktır. LAB 05 — Intelligent Document Organizer, Structured Prompt ve kontrollü uygulama ilkelerini çoklu dosya görevine taşıyacaktır.
