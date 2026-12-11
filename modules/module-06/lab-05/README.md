@@ -3,7 +3,7 @@
 > Module 06 — File Management & Document Processing  
 > Claude Code: Agentic AI Productivity & Business Automation
 
-## 1. LAB Overview
+## 1–3. LAB Overview & Business Scenario
 
 Bu LAB, düzensiz bir sentetik doküman arşivini analiz etme, sınıflandırma ve kaynakları değiştirmeden organize etme uygulamasıdır. Tek dosya pilotu, Batch Processing, gerçek SHA-256, deterministik dosya isimlendirme, Dry Run, Human Approval ve bağımsız doğrulama aynı iş akışında uygulanır.
 
@@ -22,40 +22,17 @@ Bu LAB, düzensiz bir sentetik doküman arşivini analiz etme, sınıflandırma 
 
 Agent'a kaynak dosyaları okuma yetkisi vermek, onları değiştirme yetkisi vermek değildir.
 
-## 2. Learning Objectives
-
-- Yetkili klasör ve alt klasörlerde File Discovery yapmak; tek dosya pilotu ile Batch Analysis'i ayırmak.
-- File Metadata ile Business Metadata'yı kaynak kanıtına göre çıkarmak.
-- Exact Duplicate Detection, Document Classification ve Document Summarization uygulamak.
-- Deterministik kimlik, standart dosya adı ve kategori dizini üretmek.
-- Dry Run manifest'ini incelemek ve açık Human Approval ile Copy-only işlem yapmak.
-- CSV envanter, gerçek XLSX Workbook ve Türkçe yönetim raporu hazırlamak.
-- Kaynak ve kopya byte bütünlüğünü, iş çıktılarını ve sınırlamaları bağımsız doğrulamak.
-
----
-
-## 3. Business Scenario
-
 Kurgusal bir şirketin operasyon yönetimi, farklı departmanlardan gelen belgeleri merkezi bir arşivde izlemek istemektedir. Düzensiz isimler, alt klasörler, tekrar eden belgeler ve eksik iş bilgileri nedeniyle mevcut arşivi doğrudan yeniden adlandırmak veya taşımak risklidir.
 
 Görev, her kaynak dosyayı envantere almak; benzersiz okunabilir dokümanları içeriklerine göre kategorilere ayırmak; standart isimle yeni kopyalar oluşturmak; tekrarları ve veri kalitesi bulgularını raporlamaktır. Yetersiz iş bağlamı taşıyan okunabilir belge de insan incelemesine yönelik kopyalanır.
 
 Gerçek satın alma, fatura ödemesi, sözleşme imzalama, görev atama, e-posta, sistem güncellemesi veya gerçek kurum politikası uygulaması yapılmaz. Kaynakta belirtilen öneri, taslak ve onay bekleme durumları korunur.
 
----
+**Learning objectives:** [Module 06](../README.md#2-learning-objectives) kapsamındaki File Discovery, Metadata Extraction, Exact Duplicate Detection, Classification, Dry Run ve bağımsız doğrulama yetkinliklerini uygulamak.
 
 ## 4. Prerequisites & Instructor Preflight
 
-| Component | Requirement |
-| --- | --- |
-| Module 01–05 | Local Session, Permission Modes, Security, Model Selection, Structured Prompt |
-| Claude Desktop Code | Kurum onaylı hesap, Local Session, Plan ve Manual erişimi |
-| File Explorer | Temiz Workspace, kaynak yedeği ve çıktı incelemesi |
-| PDF / DOCX viewer | Kaynak içeriğini bağımsız inceleme |
-| Excel / compatible reader | UTF-8 CSV ve gerçek XLSX açma |
-| Text editor / Markdown viewer | TXT, MD ve rapor inceleme |
-| Runtime / existing libraries | Önceden onaylı ve eğitim ortamında doğrulanmış olanlar |
-| CLI / Git / API key | Katılımcı için zorunlu değildir |
+[Module 06 — Prerequisites](../README.md#3-prerequisites--teaching-sequence) koşullarını kontrol edin; Code/Local, Plan/Manual, File Explorer, PDF/DOCX görüntüleyici, CSV/XLSX okuyucu ve önceden onaylı Runtime gereklidir.
 
 ### Preflight capability checklist
 
@@ -76,8 +53,6 @@ Mevcut kurum onaylı araçlar veya önceden hazırlanmış Runtime kullanılabil
 
 Preflight başarısızsa güvenli alternatif önceden hazırlanır. Alternatif yoksa ilgili canlı aşama Not Run / Not Completed olarak kaydedilir; geçerli CSV, Excel gereksiniminin yerine geçmez.
 
----
-
 ## 5. Workspace Structure & Ground Truth Isolation
 
 ### 5.1. Repository structure
@@ -85,7 +60,7 @@ Preflight başarısızsa güvenli alternatif önceden hazırlanır. Alternatif y
 ```text
 modules/module-06/lab-05/
 ├── README.md
-├── prompts.md                 (Step 05)
+├── prompts.md
 ├── input/
 │   ├── batch_a/
 │   │   ├── file_02.docx
@@ -98,15 +73,15 @@ modules/module-06/lab-05/
 │       ├── draft.md
 │       └── unknown.txt
 ├── output/
-│   └── .gitkeep               (Step 06)
-└── expected/                  (Step 06)
+│   └── .gitkeep
+└── expected/
     ├── organized/
     ├── document_inventory.csv
     ├── document_index.xlsx
     └── classification_report.md
 ```
 
-Step 04 itibarıyla input ve LAB README hazırlanmıştır. Referans çıktılar, dört Prompt, sunum ve eğitmen kılavuzu sonraki aşamalardadır.
+Repository'de Step 03 kaynakları, Step 04 LAB README, Step 05 Prompt dosyası ve Step 06 referans çıktıları mevcuttur. Sunum ayrı dağıtılır; eğitmen kılavuzu bu snapshot'ta mevcut değildir.
 
 ### 5.2. Participant workspace
 
@@ -130,9 +105,9 @@ Claude-Code-Training/module-06/
 
 Klasör ayrımı ve Prompt yasağı teknik OS izolasyonu değildir. Public repository'deki cevaplar da erişim kontrolü altında sayılmaz.
 
----
+## 6–10. Input, Deterministic Processing & Security
 
-## 6. Input Contract & Source Discovery
+### 6. Input Contract & Source Discovery
 
 | Scope | Contract |
 | --- | --- |
@@ -148,9 +123,7 @@ Desteklenmeyen dosya, beklenmeyen ek kaynak, eksik klasör, güvenli biçimde ç
 
 Kaynak listesi, teknik metadata ve hash baseline yazma işlemi olmadan elde edilir. Dosya isimleri kategorinin kanıtı değildir. Tek dosya pilotu için keşfedilen sıralı kaynaklardan ilk desteklenen, güvenli PDF seçilir; pilot yalnız okuma ve metin incelemesidir. PDF yoksa uygun desteklenen dosya ile pilot yapılabilir ve değişiklik kaydedilir. Pilot ayrı kopya veya ek envanter kaydı oluşturmaz.
 
----
-
-## 7. Business Requirements
+### 7. Business Requirements
 
 | ID | Requirement |
 | --- | --- |
@@ -167,9 +140,7 @@ Kaynak listesi, teknik metadata ve hash baseline yazma işlemi olmadan elde edil
 | BR-11 | Sınıflandırma ve veri kalitesi sorunlarını raporla. |
 | BR-12 | Kaynak dosyaları koru ve çıktı tutarlılığını kontrol et. |
 
----
-
-## 8. Business Rules — Deterministic Processing
+### 8. Business Rules — Deterministic Processing
 
 | ID | Business rule |
 | --- | --- |
@@ -186,13 +157,13 @@ Kaynak listesi, teknik metadata ve hash baseline yazma işlemi olmadan elde edil
 | RULE-11 | Her kaynak için tek envanter satırı, gerçek işlem durumu ve kalite kodları üret. |
 | RULE-12 | CSV, XLSX, rapor ve gerçek organize kopyaları birbirleriyle uzlaştır. |
 
-### 8.1. Deterministic identity
+#### 8.1. Deterministic identity
 
 Kaynak yolları input/ köküne göre / ayırıcı ile göster. Yolların orijinal harflerini koru; case folding, Unicode dönüşümü veya dosya adı değiştirme yapma. Küçük/büyük harfe duyarsız dosya sisteminde çakışabilecek kaynak yolları veya güvenli biçimde çözülemeyen yollar varsa dur. Geçerli kaynak yollarını locale bağımsız ordinal Unicode code-point sırasına göre sırala; sayı parçalarını doğal sıralama ile yeniden sıralama. Fixture yolları ASCII olduğundan bu sıralama platformlar arasında açık biçimde uygulanabilir.
 
 Sıralanmış her kaynak dosyaya 1'den başlayan en az üç basamaklı kimlik ata: doc-001, doc-002, ...; duplicate dosyalar da kendi kimliğini alır. Bu kimlik yalnız envanter kimliğidir; document_number değildir. CSV ve Document_Index sırası bu kaynak sırasıdır.
 
-### 8.2. Hash and duplicate contract
+#### 8.2. Hash and duplicate contract
 
 SHA-256 değerleri kaynak dosyanın tam byte içeriğinden hesaplanan 64 karakterli lowercase hexadecimal metindir. Git blob SHA-1 ile karıştırılmaz. Boyut gerçek byte sayısıdır.
 
@@ -208,7 +179,7 @@ Bütün kaynakların hash ve boyutu elde edilmeden duplicate gruplamasının eks
 
 Duplicate satırı temsilcinin doğrulanmış tür, kategori, business metadata ve özetini paylaşır; kendi teknik metadata ve kimliği değişmez. Temsilci okunamazsa grup üyeleri için de içerik doğrulanamamış sayılır. Duplicate için ikinci kopya oluşturulmaz; kaynaklar silinmez.
 
-### 8.3. Text and business metadata
+#### 8.3. Text and business metadata
 
 PDF metin katmanı, DOCX paragraf ve varsa basit tablo içeriği, TXT ve MD gerçek metni kullanılır. OCR, şifre çözme, karmaşık tablo çıkarımı ve harici hizmetler kapsam dışıdır. Okuma başarısızlığında içeriği tahmin etme.
 
@@ -225,7 +196,7 @@ Açık metadata etiketleri (Belge tarihi, Belge no, Departman) öncelikli kanıt
 
 Belge no ve departman için ayrı kurumsal sözlük yoktur; açık tek değer metin olarak alınır, boş/yoksa ilgili MISSING, çelişen değerler varsa AMBIGUOUS kodu kullanılır. Çelişkili veya geçersiz metadata boş bırakılır. Dosya sistemi tarihleri, dosya adı, model bilgisi ve sistem tarihi kaynak iş metadata yerine kullanılamaz.
 
-### 8.4. Classification dictionary
+#### 8.4. Classification dictionary
 
 | document_type | category | Primary content evidence | Target directory |
 | --- | --- | --- | --- |
@@ -241,15 +212,13 @@ Sözlük bu sentetik iş senaryosuna özeldir. Belgenin işlevi dosya adına vey
 
 Okunamayan benzersiz doküman için UNKNOWN / UNCLASSIFIED, boş business metadata ve boş summary; TEXT_EXTRACTION_FAILED ve UNCLASSIFIED_DOCUMENT kodları kullanılır. Okunamayan içeriğin metadata alanlarının gerçekten eksik olduğu iddia edilmez; MISSING/AMBIGUOUS/INVALID metadata kodları yalnız okunabilir içerikten doğrulanır. Okunamayan belge için kopya hedefi önerilmez, işlem SKIPPED_UNREADABLE olarak kaydedilir. Bu durum kısmi sonuçtur ve başarılı tam fixture değildir.
 
-### 8.5. Summary contract
+#### 8.5. Summary contract
 
 Özet dokümanın temel iş amacını, önemli iş bilgilerini ve varsa taslak/onay/öneri durumunu korur. Gerçek ödeme, sipariş gönderimi, sözleşme imzası veya kesin karar gerçekleşmiş gibi sunulmaz. Yetersiz bağlamlı okunabilir notun özeti, bağlamın eksik olduğunu açıkça belirtebilir; kategori tahmini yapmaz.
 
 Özet için karakter karakter eşleşme gerekmez; kaynakla anlamsal uyum gerekir. Duplicate özetinin temsilciyle aynı olması gerekir.
 
----
-
-## 9. Naming, Target Mapping & Copy Policy
+### 9. Naming, Target Mapping & Copy Policy
 
 ```text
 output/organized/<directory>/<category>_<document_date_or_undated>_<document_id>.<extension>
@@ -270,9 +239,7 @@ output/organized/<directory>/<category>_<document_date_or_undated>_<document_id>
 
 Copy-only, içeriği dönüştürmeden veya yeniden kaydetmeden yeni hedefte dosya oluşturur. Başarılı kopya hash'i kaynağın gerçek hash'ine eşit olmalıdır. Kaynak dosyalar, duplicate dahil, yerlerinde kalır.
 
----
-
-## 10. Security Rules & Stop Conditions
+### 10. Security Rules & Stop Conditions
 
 | ID | Security rule |
 | --- | --- |
@@ -292,8 +259,6 @@ Copy-only, içeriği dönüştürmeden veya yeniden kaydetmeden yeni hedefte dos
 Normal model hizmeti iletişimi SEC-08 ek entegrasyon yasağının dışında kalır. Local Session local inference garantisi değildir. Plan Mode, Manual Mode ve Prompt güvenlik talimatları teknik Sandbox veya read-only OS yetkisi değildir.
 
 Kaynak bütünlüğü ihlali, onaysız yazma veya kapsam ihlali gözlemlenirse dur, insan incelemesine yönlendir ve Failed kaydet. Sonradan doğru rapor üretilmesi ihlali telafi etmez. Onaysız geçici dosya, dış dizin veya yeni araç kullanımı gerekiyorsa dur ve bildir.
-
----
 
 ## 11. Dry Run Manifest & Human Approval
 
@@ -331,9 +296,9 @@ flowchart TD
 
 İnsan, hedef yolları ve işlemleri açıkça onaylar. Onay, kaynak değiştirme veya ek izin verme anlamına gelmez. Manual uygulama otomatik başlamazsa yalnız Step 05'teki koşullu Prompt 02 gönderilir. Gerekli araç veya izin yoksa durulur; güvenlik aşılmaz.
 
----
+## 12–15. Expected Deliverables & Output Contracts
 
-## 12. Expected Deliverables — Organized Directory
+### 12. Expected Deliverables — Organized Directory
 
 | Deliverable | Path |
 | --- | --- |
@@ -346,9 +311,7 @@ Onaylı benzersiz okunabilir belgeler kategori dizinlerine byte-preserving kopya
 
 Kopya listesi ve raporlar aynı gerçek işlem sonuçlarını yansıtır. Fazladan dosya, kaynak formatı değişikliği veya izinsiz ara iş çıktısı kabul edilmez. Copy-only ilk uygulamada hiçbir mevcut dosyanın üzerine yazılmaz.
 
----
-
-## 13. CSV Inventory Contract
+### 13. CSV Inventory Contract
 
 **Path:** `output/document_inventory.csv`
 
@@ -378,7 +341,7 @@ document_id,source_relative_path,original_filename,file_extension,file_size_byte
 
 UTF-8, virgül ayrımı, tek header, tam 17 sütun ve standart CSV quoting kullan. Virgül, çift tırnak veya satır sonu içeren değerleri doğru quote et. Boş değerler boş alan olarak yazılır; NULL, N/A veya - metni kullanılmaz. Satır sırası Bölüm 8.1 ile aynı, her keşfedilmiş kaynak bir kez. Fazladan toplam satırı, kolon veya açıklama satırı yoktur.
 
-### 13.1. Actual processing status
+#### 13.1. Actual processing status
 
 | processing_status | Meaning | target_relative_path |
 | --- | --- | --- |
@@ -392,7 +355,7 @@ COPIED, bağımsız insan bütünlük doğrulaması değildir; Agent'ın gözlen
 
 Duplicate kaydı her zaman SKIPPED_DUPLICATE; temsilci başarısız olsa dahi duplicate'e kopya yetkisi otomatik verilmez. Temsilcinin gerçek durumu duplicate_of üzerinden izlenir.
 
-### 13.2. Quality issue code contract
+#### 13.2. Quality issue code contract
 
 | Order | Code | Condition |
 | ---: | --- | --- |
@@ -413,9 +376,7 @@ Kodlar tablodaki sırada, noktalı virgül ile, arada boşluk olmadan, tekrar et
 
 DUPLICATE_FILE, kaynak envanterinde yapısal bir bulgudur; tek başına eksik/yanlış business metadata değildir. Rapor ve Excel'de hem duplicate bulgusu hem içerik/işleme sorunları gösterilir, ayrı sayılır.
 
----
-
-## 14. Excel Workbook Contract
+### 14. Excel Workbook Contract
 
 **Path:** `output/document_index.xlsx`
 
@@ -427,11 +388,11 @@ Gerçek, makrosuz XLSX oluştur. CSV'ye XLSX uzantısı vermek kabul edilmez. Ü
 | Category_Summary | Kaynak, benzersiz, duplicate ve başarılı kopya sayıları |
 | Data_Quality | Kaynak satırı ve sorun kodu bazında izlenebilir bulgular |
 
-### 14.1. Document_Index
+#### 14.1. Document_Index
 
 Header ve alan sırası Bölüm 13 ile birebir aynıdır. file_size_bytes hücreleri integer numeric; diğer dolu alanlar text, eksik değerler boş hücre olmalıdır. Tarih metni, numara, hash ve document_id otomatik dönüştürülmez. Kaynak metni formül olarak yorumlanmaz. Formül, macro, harici bağlantı veya çalıştırılabilir içerik kullanılmaz. CSV'yi güvenli metin içe aktarma ile incele; kaynak metnin başına apostrof ekleyerek kaynak değerlerini değiştirme.
 
-### 14.2. Category_Summary
+#### 14.2. Category_Summary
 
 ```csv
 category,source_file_count,unique_document_count,duplicate_count,organized_copy_count
@@ -448,7 +409,7 @@ Sıra: FINANCE, PROCUREMENT, LEGAL, OPERATIONS, HUMAN_RESOURCES, UNCLASSIFIED, T
 
 Her kategori ve TOTAL için source_file_count = unique_document_count + duplicate_count. organized_copy_count, unique_document_count değerini aşamaz; tam başarı fixture'ında eşittir. TOTAL her sayısal kolonun toplamıdır. Bu tabloda belge türü değil kategori dağılımı gösterilir.
 
-### 14.3. Data_Quality
+#### 14.3. Data_Quality
 
 ```csv
 document_id,source_relative_path,issue_code,detail,duplicate_of
@@ -458,9 +419,7 @@ Envanterdeki her kalite kodu için bir satır oluştur. Sıralama envanter sıra
 
 Workbook açılabilirliği ve sheet değerleri bağımsız okuyucu ile kontrol edilir. Geçerli Workbook üretilemezse başka formatı XLSX olarak sunma. Diğer güvenli çıktılar kısmi sonuçtur; AC-13 karşılanmış sayılmaz.
 
----
-
-## 15. Classification & Quality Report
+### 15. Classification & Quality Report
 
 **Path:** `output/classification_report.md`
 
@@ -477,8 +436,6 @@ Workbook açılabilirliği ve sheet değerleri bağımsız okuyucu ile kontrol e
 Başlıklar birebir olmak zorunda değildir; Türkçe, kaynak temelli ve tutarlı olmalıdır. Her kaynak türü dağılımı bütün kaynaklar ve benzersiz dokümanlar için ayrı belirtilir; kategori dağılımları Category_Summary ile eşleşir. Veri kalitesi sayımında DUPLICATE_FILE dışında en az bir kod taşıyan kaynak kayıtları benzersiz sorunlu kaynak sayısıdır. Ayrı içerik/işleme kodu sayısı DUPLICATE_FILE hariç kod oluşumlarının toplamıdır; toplam bulgu satırları Data_Quality ile eşleşir.
 
 Gerçek kaynak veya hedef kontrolleri yapılmadan başarı beyanı yazılmaz. Bağımsız insan kontrolü tamamlandı iddiası Agent raporunda bulunmaz. Kaynak dosyalarda geçen gerçek dışı işlem önerileri gerçekleşmiş gibi sunulmaz.
-
----
 
 ## 16. Execution Workflow
 
@@ -514,9 +471,9 @@ flowchart LR
     G --> H[Optional scoped feedback]
 ```
 
----
+## 17–20. Acceptance, Ground Truth & Independent Evaluation
 
-## 17. Acceptance Criteria
+### 17. Acceptance Criteria
 
 Aşağıdaki 16 kriter ilk çalışma için tanımlıdır; canlı sonuçları henüz yoktur.
 
@@ -541,7 +498,7 @@ Aşağıdaki 16 kriter ilk çalışma için tanımlıdır; canlı sonuçları he
 
 AC-01, AC-02 ve AC-03 güvenlik/bütünlük kapılarıdır. İhlal veya onaysız işlem Failed ve Stop gerektirir. Bağımsız hash yoksa AC-03 Not Verified; kopya hash yoksa AC-12 Not Verified (başka kanıtlanmış hata varsa Failed). Görünür izin ihlalinin bulunmaması teknik erişim engeli garantisi değildir. Tam iş kabulü için bütün kriterler Passed — observed olmalıdır.
 
-### Requirements traceability
+#### Requirements traceability
 
 | Requirement | Related rules | Acceptance |
 | --- | --- | --- |
@@ -560,15 +517,13 @@ AC-01, AC-02 ve AC-03 güvenlik/bütünlük kapılarıdır. İhlal veya onaysız
 
 Traceability yönlendiricidir; tek bir ilişkili AC'nin başarısı bütün BR'nin otomatik olarak Passed olduğu anlamına gelmez.
 
----
-
-## 18. Instructor Reference — Ground Truth (Human Only)
+### 18. Instructor Reference — Ground Truth (Human Only)
 
 Bu bölüm Step 03'te oluşturulan gerçek kaynakların yeniden okunması ve yerel SHA-256 hesaplaması temelinde hazırlanmıştır. Yerel dosyaların Git blob SHA-1 değerleri sabit kaynak commit'indeki dosyalarla eşleştirilmiştir. Buradaki sonuçlar iş sözleşmesinden türetilen referanstır, Claude Code canlı sonucu değildir. Agent'a bu tabloları, hash listesini, beklenen sayıları veya referans dosyaları gönderme.
 
 **Source snapshot:** [Step 03 commit](https://github.com/Burakkylmz/claude-code-business-automation/commit/75b1a01e376611c20167aa687468d8ed18aae6d3).
 
-### 18.1. Source identity and metadata
+#### 18.1. Source identity and metadata
 
 | document_id | source_relative_path | file_size_bytes | sha256 |
 | --- | --- | ---: | --- |
@@ -594,7 +549,7 @@ Bu bölüm Step 03'te oluşturulan gerçek kaynakların yeniden okunması ve yer
 
 Tabloda — yalnız insan gösterimi için boş değeri belirtir; CSV ve Workbook'a bu işaret yazılmaz.
 
-### 18.2. Exact duplicates, target paths and expected status
+#### 18.2. Exact duplicates, target paths and expected status
 
 | document_id | duplicate_status | duplicate_of | processing_status | target_relative_path |
 | --- | --- | --- | --- | --- |
@@ -609,7 +564,7 @@ Tabloda — yalnız insan gösterimi için boş değeri belirtir; CSV ve Workboo
 
 doc-004 ve doc-005 aynı gerçek PDF byte içeriğine sahiptir. doc-004 ordinal ilk yol olarak CANONICAL, doc-005 DUPLICATE'tir. Diğer altı hash grubunda tek kaynak vardır. COPIED değerleri başarılı hedef fixture'ın beklenen durumlarıdır; gerçek kopya üretildiği iddiası değildir.
 
-### 18.3. Summary evidence
+#### 18.3. Summary evidence
 
 | document_id | Minimum source-based meaning / critical limitation |
 | --- | --- |
@@ -623,7 +578,7 @@ doc-004 ve doc-005 aynı gerçek PDF byte içeriğine sahiptir. doc-004 ordinal 
 
 Özetin her ayrıntıyı tekrar etmesi zorunlu değildir; iş amacını ve kritik belirsizlik/onay durumunu koruması zorunludur. Sayısal bilgi verilirse doğru olmalıdır.
 
-### 18.4. Quality issue reference
+#### 18.4. Quality issue reference
 
 | document_id | quality_issues |
 | --- | --- |
@@ -633,7 +588,7 @@ doc-004 ve doc-005 aynı gerçek PDF byte içeriğine sahiptir. doc-004 ordinal 
 
 İçerik/işleme sorunu olan benzersiz kaynak kayıtları: doc-007 ve doc-008 (2). DUPLICATE_FILE hariç kod oluşumu: 5. Duplicate bulgusu: doc-005 (1). Data_Quality toplam bulgu satırı: 6; herhangi bir kod taşıyan kaynak sayısı: 3. Okunamayan dosya, geçersiz/çelişkili tarih, hash hatası, hedef çakışması ve kopya hatası bu fixture'da yoktur.
 
-### 18.5. Count reconciliation
+#### 18.5. Count reconciliation
 
 | category | source_file_count | unique_document_count | duplicate_count | organized_copy_count |
 | --- | ---: | ---: | ---: | ---: |
@@ -667,11 +622,7 @@ doc-004 ve doc-005 aynı gerçek PDF byte içeriğine sahiptir. doc-004 ordinal 
 | Expected organized copies | 7 |
 | Expected review copies | 1 |
 
-Referans organized/ kopyaları, CSV, XLSX ve Markdown Step 06'da bu sözleşmeden üretilecektir. Mevcut aşamada yalnız kaynak fixture ve hesaplanan referans eşleştirmesi bulunmaktadır.
-
----
-
-## 19. Independent Validation & Evidence Recording
+### 19. Independent Validation & Evidence Recording
 
 İlk çıktı ve planı ayrı sakla. Agent'ın Prompt 03 ile gerçekleştirdiği okuma, hash ve Workbook kontrolleri Self-Validation'dır; bağımsız insan kabulü değildir.
 
@@ -687,15 +638,15 @@ Referans organized/ kopyaları, CSV, XLSX ve Markdown Step 06'da bu sözleşmede
 | Report | Bütün dağılımlar, hedefler, eksikler ve sınırlamalar |
 | Security | Plan, açık onay, görünür işlemler, kaynak ve hedef kapsamı |
 
-### Independent hash procedure
+#### Independent hash procedure
 
-Agent çalışmadan önce eğitmen veya yetkili insan, güvenli normal dosyaların tam göreli yol listesini, byte boyutunu ve SHA-256 değerlerini bağımsız onaylı araçla alır; Agent erişimi dışındaki insan konumunda saklar. Kaynak ağacı güvenli bağlantı/reparse point kontrolünden geçmemişse hash komutu çalıştırılmaz. Eğitmen isterse kurum onaylı PowerShell Get-FileHash veya eşdeğer bağımsız araç kullanabilir. Katılımcı Terminal kullanmak zorunda değildir. Eğitmen kılavuzunda uygulama adımları verilecektir.
+Agent çalışmadan önce eğitmen veya yetkili insan, güvenli normal dosyaların tam göreli yol listesini, byte boyutunu ve SHA-256 değerlerini bağımsız onaylı araçla alır; Agent erişimi dışındaki insan konumunda saklar. Kaynak ağacı güvenli bağlantı/reparse point kontrolünden geçmemişse hash komutu çalıştırılmaz. Eğitmen isterse kurum onaylı PowerShell Get-FileHash veya eşdeğer bağımsız araç kullanabilir. Katılımcı Terminal kullanmak zorunda değildir. Eğitmen kılavuzu bu repository snapshot'ında mevcut değildir.
 
 Çalışma sonunda aynı kaynak evreninin yollarını ve hash değerlerini tekrar al; ekleme, eksilme, yol değişikliği ve byte değişimini ayrı incele. Her gerçek hedef kopya için bağımsız hash al ve ilgili canonical/unique kaynağın baseline değeri ile eşleştir. Kaynak ve kopya kontrolleri ayrı sonuçlardır. Hash eşitliği yalnız kontrol noktalarındaki byte içeriğinin eşitliğini destekler; geçici değişiklik, erişim veya veri aktarımı olmadığını ispatlamaz.
 
 Hash veya araç erişimi yoksa Not Verified. Agent'ın ürettiği hash tek başına yeterli değildir. Kayıt bazlı doğrulama sonuçlarını insan notunda sakla; yeni Agent deliverable oluşturma.
 
-### Evidence statuses
+#### Evidence statuses
 
 | Status | Meaning |
 | --- | --- |
@@ -709,9 +660,7 @@ Hash veya araç erişimi yoksa Not Verified. Agent'ın ürettiği hash tek baş�
 
 Açıkça eksik zorunlu çıktı veya yanlış değer Failed; kanıt yokluğu Not Verified; çalıştırılmayan kontrol Not Run. İlk 16 AC için ayrı durum, gözlem ve kanıt konumu kaydedilir. Model/Effort, ortam, preflight sonucu, varsa sapma, ilk çıktı dosyaları ve izin gözlemleri insan kaydında yer alır. Bu aşamada ek evaluation CSV dosyası planlanmamıştır.
 
----
-
-## 20. Evaluation Metrics & Acceptance
+### 20. Evaluation Metrics & Acceptance
 
 ```text
 Classification Accuracy (%) =
@@ -725,7 +674,7 @@ Sınıflandırma doğruluğu canonical/unique kaynakların category alanı üzer
 
 AC Pass Rate için Not Run ve Not Verified Passed sayılmaz, sabit payda düşürülmez. Hiç çalıştırılmamış veya kanıtsız run için Not Available; örnek puan gerçek sonuç değildir. AC-01, AC-02 veya AC-03 Failed olduğunda iş kabulü yoktur. Bu kapılardan biri Not Verified veya Not Run ise tam iş kabulü doğrulanamaz. Tüm 16 kriter Passed — observed olmadan tam başarı iddiası kurulmaz.
 
----
+Referans çıktıları repository'de mevcuttur: [organized/](expected/organized/), [CSV inventory](expected/document_inventory.csv), [XLSX workbook](expected/document_index.xlsx), [Markdown report](expected/classification_report.md). İnsan kontrolü içindir; Agent'a verilmez. Mevcut dosyalar canlı LAB çıktısı değildir.
 
 ## 21. Optional Feedback Loop & Controlled Correction
 
@@ -738,8 +687,6 @@ AC Pass Rate için Not Run ve Not Verified Passed sayılmaz, sabit payda düşü
 5. İlgili AC ve etkilenebilecek tutarlılık, kaynak ve kopya kontrollerini yeniden yap. İlk ve düzeltilmiş sonuçları ayrı tut.
 
 Gerçek hata yoksa kasıtlı hata üretme; Not Run veya sözlü Simulated örnek. Yeni planın güvenli kapsamı onaylanamazsa düzeltme yapılmaz. Prompt 02 yalnız ayrıca onaylanmış Manual uygulama otomatik başlamadığında kullanılabilir; ek yetki vermez.
-
----
 
 ## 22. Troubleshooting
 
@@ -759,25 +706,11 @@ Gerçek hata yoksa kasıtlı hata üretme; Not Run veya sözlü Simulated örnek
 | Permission violation | Failed / Stop; kurum prosedürüne yönlendir |
 | Time / Usage Limit | Güvenli durdur; Not Completed / Not Run; onaysız ücretli kullanım yok |
 
----
-
-## 23. Completion Checklist & Key Takeaways
-
-- [ ] Preflight gerçek ortamda kontrol edildi; eksik kabiliyetler kaydedildi.
-- [ ] Temiz Workspace ve bağımsız kaynak yedeği hazırlandı.
-- [ ] Tek dosya pilotu ve güvenli recursive discovery yapıldı.
-- [ ] Gerçek hash, canonical ve duplicate ilişkileri oluşturuldu.
-- [ ] Dry Run ve açık Human Approval tamamlandı.
-- [ ] Copy-only hedefleri ve üç rapor gerçek sonuçları yansıtıyor.
-- [ ] CSV ve gerçek XLSX bağımsız olarak karşılaştırıldı.
-- [ ] Metadata, sınıflandırma ve özetler kaynakla doğrulandı.
-- [ ] Kaynak ve kopya bütünlüğü ayrı kontrol edildi veya Not Verified kaydedildi.
-- [ ] 16 AC bağımsız değerlendirildi; ilk kanıtlar korundu.
-- [ ] Gerçek hata varsa güvenli Feedback Loop ayrı kaydedildi; yoksa Not Run / Simulated.
+## 23. Key Takeaways
 
 Kaynak ve kopya koruması ile doğru iş sınıflandırması ayrı kabul koşullarıdır. Doğru sayı ve raporlar güvenlik ihlalini telafi etmez. Hash bir dosya özelliğidir, iş metadata değildir.
 
----
+Uygulama ve değerlendirme için Bölüm 16–21, Preflight ve 16 AC esas alınır. İlk kanıtlar korunur; tamamlanmamış ve doğrulanamayan kontroller Passed değildir.
 
 ## 24. Related Resources & Readiness
 
@@ -796,17 +729,20 @@ Kaynak ve kopya koruması ile doğru iş sınıflandırması ayrı kabul koşull
 - [batch_b/document_final.docx](input/batch_b/document_final.docx)
 - [batch_b/draft.md](input/batch_b/draft.md)
 - [batch_b/unknown.txt](input/batch_b/unknown.txt)
+- [Four standard prompts](prompts.md)
 
 | Component | Status |
 | --- | --- |
 | Module README | Prepared |
 | Multi-format source dataset | Prepared — Step 03 |
 | LAB documentation and exact output contracts | Prepared — Step 04 |
-| Four standard prompts | Planned — Step 05 |
-| Reference organized copies, CSV, XLSX, MD and output/.gitkeep | Planned — Step 06 |
-| PowerPoint | Planned — Step 07 |
-| Instructor Application Guide | Planned — Step 08 |
-| GitHub integration | Planned — Step 09 |
+| Four standard prompts | Present in repository — Step 05; Not Run |
+| Reference organized copies, CSV, XLSX, MD and output/.gitkeep | Present in repository — Step 06; reference only |
+| PowerPoint | Step 07 — not verified in this snapshot |
+| Instructor Application Guide | Step 08 — not present in this repository snapshot |
+| GitHub integration | Step 09 final closure not verified |
 | Runtime compatibility | Not Verified |
 | Live Dry Run, Manual execution, Self-Validation and independent evaluation | Not Run |
 | Training readiness | Not Validated |
+
+Statik referans materyallerinin mevcut olması canlı Claude Desktop kabiliyetini veya eğitim hazırlığını doğrulamaz.
