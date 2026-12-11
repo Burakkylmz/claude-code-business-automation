@@ -677,7 +677,7 @@ P01'e dahil edilen iş sözleşmesi LAB README Bölüm 6–15 ve 17'den türetil
 | Conditional Controlled Organization | Prepared — Not Run |
 | Read-only Self-Validation | Prepared — Not Run |
 | Conditional Structured Feedback | Prepared — Not Run |
-| Reference organized files, CSV, XLSX, Markdown | Planned — Step 06 |
+| Reference organized files, CSV, XLSX, Markdown | Present in repository — Step 06; instructor reference only |
 | Live runtime compatibility | Not Verified |
 | Live execution and independent evaluation | Not Run |
 | Training readiness | Not Validated |

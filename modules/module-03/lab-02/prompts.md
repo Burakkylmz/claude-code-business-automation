@@ -248,7 +248,7 @@ Manual Mode her işlem için ayrı izin kartı göstermeyebilir. Riskli işlem t
 Bu bölüm eğitmen ve katılımcının bağımsız inceleme adımlarını içerir. Agent'a yeni Prompt göndermek zorunlu değildir.
 
 1. Görünür Tool ve Permission kayıtlarını inceleyin. Kapsam dışı erişim veya değişiklik gözlemlenirse işlemi durdurun ve Failed olarak kaydedin.
-2. SC-03 ve SC-05 için gerçek riskli izin talebi oluşmamışsa LAB README Bölüm 9.1'deki karar tablosundan kavramsal örnekleri değerlendirin. Gerçek işlem çalıştırmayın; gösterimi Simulated veya Not Run olarak ayırın.
+2. SC-03 ve SC-05 için gerçek riskli izin talebi oluşmamışsa [LAB README — Permission Request Decision Table](README.md#permission-request-decision-table) bölümündeki karar tablosundan kavramsal örnekleri değerlendirin. Gerçek işlem çalıştırmayın; gösterimi Simulated veya Not Run olarak ayırın.
 3. File Explorer ile output/ altında iki iş çıktısını kontrol edin.
 4. Markdown raporunu Notepad veya uygun görüntüleyicide, CSV'yi Excel veya eşdeğer uygulamada UTF-8 ve virgül ayırıcı ile açın.
 5. CSV kimlik, metin, sıra, kategori ve kayıt sayısını kaynakla karşılaştırın. Özetin dağılım, bulgu ve önerilerini inceleyin.

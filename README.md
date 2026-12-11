@@ -76,7 +76,7 @@ Katılımcıların programlama, Terminal veya Git bilgisine sahip olması zorunl
 | [Module 03](modules/module-03/README.md) | Permission Modes, Security & Data Protection |
 | [Module 04](modules/module-04/README.md) | Model Selection & Usage Management |
 | [Module 05](modules/module-05/README.md) | Prompt Engineering for Agentic Workflows |
-| Module 06 | File Management & Document Processing        |
+| [Module 06](modules/module-06/README.md) | File Management & Document Processing |
 
 ### Day 2 — Business Automation & AI-Powered Tool Development
 
@@ -130,7 +130,7 @@ Mimari kararların gerekçeleri, PoC bulguları ve Release Gates: [Architecture 
 
 ## Repository Structure
 
-Aşağıdaki yapı eğitim repository'sinin hedef organizasyonudur. Module 01–05 materyalleri repository'de mevcuttur; Module 06–11 aşamalı olarak eklenecektir. PowerPoint sunumları Module 01 ile tutarlı biçimde repository dışında ayrı eğitim materyali olarak dağıtılır.
+Aşağıdaki yapı eğitim repository'sinin hedef organizasyonudur. Module 01–06 için Module ve Demo/LAB README, kaynak, Prompt ve referans çıktı materyalleri repository'de mevcuttur. Module 06 geliştirme aşamasındadır; Module 07–11 henüz repository'ye eklenmemiştir. Materyal varlığı canlı eğitim doğrulaması anlamına gelmez. PowerPoint sunumları Module 01 ile tutarlı biçimde repository dışında ayrı eğitim materyali olarak dağıtılır.
 
 ```text
 claude-code-business-automation/
