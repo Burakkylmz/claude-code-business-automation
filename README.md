@@ -16,9 +16,7 @@ Eğitimin temel yaklaşımı, katılımcılara programlama öğretmek değil; g�
 | Özellik            | Açıklama                                                   |
 | ------------------ | ---------------------------------------------------------- |
 | Eğitim             | Claude Code: Agentic AI Productivity & Business Automation |
-| Eğitim Süresi      | 2 Gün / 12 Saat                                            |
-| Aktif Eğitim      | 10 Saat (günde 300 dakika) |
-| Molalar | 2 Saat (günde 60 dakika) |
+| Eğitim Süresi      | 2 Gün / 10 Saat (günde 300 dakika)                        |
 | Modül Sayısı | 11 |
 | Seviye             | Beginner                                                   |
 | Hedef Kitle        | Non-Developers & Business Professionals                    |

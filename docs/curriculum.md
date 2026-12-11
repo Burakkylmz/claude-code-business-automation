@@ -14,9 +14,7 @@ Eğitim boyunca AI Agent davranışlarının anlaşılması, güvenli çalışma
 | Özellik             | Açıklama                                |
 | ------------------- | --------------------------------------- |
 | Eğitim Süresi       | 2 Gün                                   |
-| Toplam Süre         | 12 Saat                                 |
-| Aktif Eğitim Süresi | 10 Saat                                 |
-| Molalar             | 2 Saat                                  |
+| Toplam Süre         | 10 Saat                                 |
 | Modül Sayısı        | 11                                      |
 | Seviye              | Beginner                                |
 | Hedef Kitle         | Non-Developers & Business Professionals |
@@ -73,9 +71,7 @@ Katılımcıların Claude Code çalışma mantığını anlaması, Claude Deskto
 | Module 04 | Model Selection & Usage Management           |    45 dk |
 | Module 05 | Prompt Engineering for Agentic Workflows     |    60 dk |
 | Module 06 | File Management & Document Processing        |    50 dk |
-|           | Aktif Eğitim                                 |   300 dk |
-|           | Molalar                                      |    60 dk |
-|           | Toplam                                       |   360 dk |
+|           | Toplam                                       |   300 dk |
 
 ---
 
@@ -497,9 +493,7 @@ Katılımcıların Claude Code kullanarak sürdürülebilir iş akışları olu�
 | Module 09 | Reusable Workflows, Skills & MCP Fundamentals    |    55 dk |
 | Module 10 | AI-Powered Business Tool Development             |    75 dk |
 | Module 11 | Integrated Business Automation LAB               |    60 dk |
-|           | Aktif Eğitim                                     |   300 dk |
-|           | Molalar                                          |    60 dk |
-|           | Toplam                                           |   360 dk |
+|           | Toplam                                           |   300 dk |
 
 ---
 
