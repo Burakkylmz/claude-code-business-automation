@@ -10,7 +10,7 @@ Bu modül, iş profesyonellerinin Claude Code çalışma ortamını bağımsız 
 
 Katılımcıların amacı yazılım geliştirmek değil; doğru çalışma ortamını seçmek, dosya ve klasörleri anlamak, Agent'a kontrollü bir görev vermek ve fiziksel çıktı dosyalarını incelemektir.
 
-45 dakika; Theory + Hands-on LAB, Non-Developer Business Professionals. Birincil ortam Claude Desktop Code / Local.
+Theory + Hands-on LAB, Non-Developer Business Professionals. Birincil ortam Claude Desktop Code / Local.
 
 ## 2. Learning Objectives
 
@@ -48,16 +48,15 @@ Kurulum ve erişim için [Setup Guide](../../docs/setup-guide.md) incelenir. Kat
 
 LAB, düz metin ve CSV üretimi üzerine tasarlanmıştır. Belirli bir Runtime gerektirmemesi tasarım hedefidir; bütün cihazlarda çalıştığı henüz test edilmemiştir.
 
-| Section | Topics | Planned Duration |
-| --- | --- | ---: |
-| 01 — Claude Code Environments | CLI, Desktop, Web, Chat, Cowork, Code, GUI, Local vs. Cloud | 8 dk |
-| 02 — File System Fundamentals | File, Directory, Extension, Paths, Working Directory, File Explorer | 7 dk |
-| 03 — Workspace Management | Local Workspace, Project Folder, Isolation, Input/Output | 5 dk |
-| 04 — Claude Desktop Operations | Access, Session, Model, Permission, File Change Inspection, Preview, Troubleshooting | 5 dk |
-| 05 — Hands-on LAB | First Local Workspace | 20 dk |
-| **Total** | | **45 dk** |
+| Section | Topics |
+| --- | --- |
+| 01 — Claude Code Environments | CLI, Desktop, Web, Chat, Cowork, Code, GUI, Local vs. Cloud |
+| 02 — File System Fundamentals | File, Directory, Extension, Paths, Working Directory, File Explorer |
+| 03 — Workspace Management | Local Workspace, Project Folder, Isolation, Input/Output |
+| 04 — Claude Desktop Operations | Access, Session, Model, Permission, File Change Inspection, Preview, Troubleshooting |
+| 05 — Hands-on LAB | First Local Workspace |
 
-Bu dağılım eğitmen için önerilen anlatım akışıdır. Müfredattaki konu kapsamı ve toplam süre korunur.
+Bu sıra önerilen konu akışıdır; uygulama kapsamı koşullara göre uyarlanabilir.
 
 ## 4. Core Concepts
 

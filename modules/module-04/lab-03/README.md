@@ -24,7 +24,7 @@ Model seçiminde yalnızca doğru karar sayısı değil; gerekçelerin eksiksizl
 | Participant Terminal / Git | Not required |
 | Status | Materials integrated — Live Comparison Not Run |
 
-Önerilen LAB süresi 20 dakikadır. Kaynak kopyaları, hesap erişimi ve model seçenekleri eğitim öncesinde hazırlanır. İkinci çalıştırma tamamlanamazsa karşılaştırma tamamlanmış sayılmaz.
+Kaynak kopyaları, hesap erişimi ve model seçenekleri uygulama öncesinde hazırlanır. İkinci çalıştırma tamamlanamazsa karşılaştırma tamamlanmış sayılmaz.
 
 Kurgusal bir satın alma departmanı, departmanlardan gelen ürün ve hizmet taleplerini sentetik satın alma politikası ile karşılaştırmak istemektedir.
 

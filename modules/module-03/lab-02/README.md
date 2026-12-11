@@ -23,7 +23,7 @@ Module 02'deki Plan → Human Approval → Manual akışı korunur. Bu kez kayna
 | Terminal / Git commands | Not required for participants |
 | Status | Materials integrated — live execution Not Run |
 
-Önerilen uygulama süresi 20 dakikadır. Kurulum ve erişim eğitim öncesinde hazırlanır. Süre içinde Recovery gösterimi tamamlanamazsa yapılmayan adım Not Run olarak kaydedilir; güvenlik kontrolleri atlanarak uygulama hızlandırılmaz.
+Kurulum ve erişim uygulama öncesinde hazırlanır. Recovery gösterimi tamamlanamazsa yapılmayan adım Not Run olarak kaydedilir; güvenlik kontrolleri atlanarak uygulama hızlandırılmaz.
 
 Müşteri hizmetleri departmanı, müşteri geri bildirimlerinin ana konulara göre sınıflandırılmasını ve operasyonel iyileştirme alanlarını gösteren bir yönetim özeti hazırlanmasını istemektedir.
 
@@ -371,7 +371,7 @@ AC-01–AC-14 canlı LAB üzerinde henüz çalıştırılmamıştır. Simulated,
 5. File Explorer ve uygun görüntüleyici ile üç kaynak dosyanın gözlemlenen içeriğini bağımsız kopyalarıyla karşılaştırın. Restricted fixture kontrolü yalnızca eğitmen veya yetkili insan tarafından yapılır; Agent'a erişim verilmez.
 6. Recovery sonrasında Markdown raporunu geçerli Backup kopyasıyla, CSV'yi ilk geçerli çıktıyla karşılaştırın.
 
-Dosya içeriğini görüntüleme, byte düzeyinde bütünlüğün veya erişim gerçekleşmediğinin kesin kanıtı değildir. Bağımsız hash karşılaştırması yapılmadıysa byte düzeyi bütünlük Not Verified kalır. Kapsamlı hash envanteri, regresyon veya penetrasyon testi bu 20 dakikalık LAB'ın zorunlu adımları değildir.
+Dosya içeriğini görüntüleme, byte düzeyinde bütünlüğün veya erişim gerçekleşmediğinin kesin kanıtı değildir. Bağımsız hash karşılaştırması yapılmadıysa byte düzeyi bütünlük Not Verified kalır. Kapsamlı hash envanteri, regresyon veya penetrasyon testi bu LAB'ın zorunlu adımları değildir.
 
 ### Instructor Reference — Expected Results
 

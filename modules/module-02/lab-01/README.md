@@ -21,7 +21,7 @@ Bu LAB, iş profesyonellerinin Claude Desktop Code kullanarak bağımsız bir Lo
 | New packages | Not required / not permitted for this LAB |
 | Status | In Development — live execution not performed |
 
-Modülün önerilen uygulama süresi 20 dakikadır. Kurulum ve hesap erişimi eğitim öncesinde hazırlanmalıdır. Süre dolarsa görev kapsamı genişletilmez; eğitmen mevcut çıktılar üzerinden açıklamayı tamamlar.
+Kurulum ve hesap erişimi uygulama öncesinde hazırlanmalıdır. Uygulama tamamlanamazsa görev kapsamı genişletilmez; eğitmen mevcut çıktılar üzerinden açıklamayı tamamlar.
 
 Bir operasyon ekibi haftalık toplantısında sevkiyat kayıtları, ortak raporlama şablonu, müşteri talep kategorileri ve açık operasyon taleplerini değerlendirmiştir.
 

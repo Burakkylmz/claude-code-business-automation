@@ -13,9 +13,6 @@ Eğitim boyunca AI Agent davranışlarının anlaşılması, güvenli çalışma
 
 | Özellik             | Açıklama                                |
 | ------------------- | --------------------------------------- |
-| Eğitim Süresi       | 2 Gün                                   |
-| Toplam Süre         | 10 Saat                                 |
-| Modül Sayısı        | 11                                      |
 | Seviye              | Beginner                                |
 | Hedef Kitle         | Non-Developers & Business Professionals |
 | Ön Koşul            | Programlama veya Terminal bilgisi gerektirmez |
@@ -57,27 +54,24 @@ Bu dağılım eğitim genelinde hedeflenen öğretim yaklaşımını temsil etme
 
 ---
 
-# DAY 1 — Claude Code Fundamentals & Controlled Agentic Workflows
+# Claude Code Fundamentals & Controlled Agentic Workflows
 
-## Günün Amacı
+## Konu Grubunun Amacı
 
 Katılımcıların Claude Code çalışma mantığını anlaması, Claude Desktop Code ve Local Workspace ortamını kullanabilmesi, AI Agent davranışlarını kontrol edebilmesi ve güvenli bir şekilde görev verebilmesi hedeflenmektedir.
 
-| Module    | Topic                                        | Duration |
-| --------- | -------------------------------------------- | -------: |
-| Module 01 | Claude Code & Agentic AI Fundamentals        |    45 dk |
-| Module 02 | Claude Code Environments & Workspace Management |    45 dk |
-| Module 03 | Permission Modes, Security & Data Protection |    55 dk |
-| Module 04 | Model Selection & Usage Management           |    45 dk |
-| Module 05 | Prompt Engineering for Agentic Workflows     |    60 dk |
-| Module 06 | File Management & Document Processing        |    50 dk |
-|           | Toplam                                       |   300 dk |
+| Module    | Topic                                        |
+| --------- | -------------------------------------------- |
+| Module 01 | Claude Code & Agentic AI Fundamentals        |
+| Module 02 | Claude Code Environments & Workspace Management |
+| Module 03 | Permission Modes, Security & Data Protection |
+| Module 04 | Model Selection & Usage Management           |
+| Module 05 | Prompt Engineering for Agentic Workflows     |
+| Module 06 | File Management & Document Processing        |
 
 ---
 
 ## Module 01 — Claude Code & Agentic AI Fundamentals
-
-**Süre:** 45 dakika
 
 ### Module Objective
 
@@ -153,8 +147,6 @@ Katılımcılar:
 
 ## Module 02 — Claude Code Environments & Workspace Management
 
-**Süre:** 45 dakika
-
 ### Module Objective
 
 Katılımcıların Claude Desktop Code arayüzünü kullanabilmesi, yerel dosya ve klasörleri yönetebilmesi, bağımsız Local Workspace seçebilmesi ve kontrollü bir oturum başlatabilmesi.
@@ -212,8 +204,6 @@ Katılımcılar:
 ---
 
 ## Module 03 — Permission Modes, Security & Data Protection
-
-**Süre:** 55 dakika
 
 ### Module Objective
 
@@ -285,8 +275,6 @@ Katılımcılar:
 
 ## Module 04 — Model Selection & Usage Management
 
-**Süre:** 45 dakika
-
 ### Module Objective
 
 İş probleminin karmaşıklığına, maliyetine, hız gereksinimine ve beklenen çıktı kalitesine göre uygun Claude modelinin seçilmesi.
@@ -355,8 +343,6 @@ Katılımcılar:
 
 ## Module 05 — Prompt Engineering for Agentic Workflows
 
-**Süre:** 60 dakika
-
 ### Module Objective
 
 AI Agent sistemlerine açık, kontrollü, doğrulanabilir ve iş gereksinimlerine uygun görev talimatları hazırlanması.
@@ -423,8 +409,6 @@ Katılımcılar:
 
 ## Module 06 — File Management & Document Processing
 
-**Süre:** 50 dakika
-
 ### Module Objective
 
 Claude Code kullanılarak dosya yönetimi, doküman sınıflandırma ve bilgi çıkarma işlemlerinin gerçekleştirilmesi.
@@ -480,26 +464,23 @@ Katılımcılar:
 
 ---
 
-# DAY 2 — Business Automation & AI-Powered Tool Development
+# Business Automation & AI-Powered Tool Development
 
-## Günün Amacı
+## Konu Grubunun Amacı
 
 Katılımcıların Claude Code kullanarak sürdürülebilir iş akışları oluşturabilmesi, iş verilerini analiz edebilmesi, tekrar eden görevleri otomatikleştirebilmesi ve doğal dil kullanarak basit iş uygulamaları geliştirebilmesi.
 
-| Module    | Topic                                            | Duration |
-| --------- | ------------------------------------------------ | -------: |
-| Module 07 | Context Engineering, Memory & Session Management |    45 dk |
-| Module 08 | Excel, CSV & Business Data Processing            |    65 dk |
-| Module 09 | Reusable Workflows, Skills & MCP Fundamentals    |    55 dk |
-| Module 10 | AI-Powered Business Tool Development             |    75 dk |
-| Module 11 | Integrated Business Automation LAB               |    60 dk |
-|           | Toplam                                           |   300 dk |
+| Module    | Topic                                            |
+| --------- | ------------------------------------------------ |
+| Module 07 | Context Engineering, Memory & Session Management |
+| Module 08 | Excel, CSV & Business Data Processing            |
+| Module 09 | Reusable Workflows, Skills & MCP Fundamentals    |
+| Module 10 | AI-Powered Business Tool Development             |
+| Module 11 | Integrated Business Automation LAB               |
 
 ---
 
 ## Module 07 — Context Engineering, Memory & Session Management
-
-**Süre:** 45 dakika
 
 ### Module Objective
 
@@ -559,8 +540,6 @@ Katılımcılar:
 ---
 
 ## Module 08 — Excel, CSV & Business Data Processing
-
-**Süre:** 65 dakika
 
 ### Module Objective
 
@@ -624,8 +603,6 @@ Katılımcılar:
 ---
 
 ## Module 09 — Reusable Workflows, Skills & MCP Fundamentals
-
-**Süre:** 55 dakika
 
 ### Module Objective
 
@@ -695,8 +672,6 @@ Katılımcılar:
 
 ## Module 10 — AI-Powered Business Tool Development
 
-**Süre:** 75 dakika
-
 ### Module Objective
 
 Programlama bilgisi olmayan katılımcıların doğal dil kullanarak basit, kontrollü ve doğrulanabilir iş uygulamaları geliştirebilmesi.
@@ -762,8 +737,6 @@ Katılımcılar:
 ---
 
 ## Module 11 — Integrated Business Automation LAB
-
-**Süre:** 60 dakika
 
 ### Module Objective
 

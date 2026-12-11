@@ -12,7 +12,7 @@ Module 02'de öğrenilen Local Workspace, Plan, Manual ve Human Approval kavraml
 
 Bir Agent'ın belirli bir işlemi yapabiliyor olması, o işlemi yapmaya yetkili olduğu veya işlemin kurum politikalarına uygun olduğu anlamına gelmez.
 
-55 dakika; Business Professionals — Non-developers. Claude Desktop Code / Local, Synthetic Data only.
+Business Professionals — Non-developers. Claude Desktop Code / Local, Synthetic Data only.
 
 ## 2. Learning Objectives
 
@@ -51,15 +51,14 @@ Bir Agent'ın belirli bir işlemi yapabiliyor olması, o işlemi yapmaya yetkili
 
 Katılımcının gerçek kişisel dosyaları, kurumsal verileri veya üretim sistemleri kullanılmaz. Kurulum için [Setup Guide](../../docs/setup-guide.md), güvenlik politikaları için [Security Guidelines](../../docs/security-guidelines.md) incelenir.
 
-| Section | Topics | Planned Duration |
-| --- | --- | ---: |
-| 01 — Permission System | Read, Write, Edit, Execute, Permission Request, Permission Rules, Allow / Ask / Deny | 7 dk |
-| 02 — Permission Modes | Plan, Manual, Accept edits, Auto, Don't Ask, Bypass permissions | 8 dk |
-| 03 — Security Architecture & Configuration | Least Privilege, Workspace Trust, User / Project Settings, .claude/settings.json, Sandbox, Desktop selectors, /permissions | 7 dk |
-| 04 — Data Protection & Prompt Injection | Local Execution vs. Local Inference, Personal Data, Confidential Data, Prompt Injection, risky Shell operations | 8 dk |
-| 05 — Checkpointing, Backup & Recovery | Checkpoints, independent backup, supported Desktop Recovery, /rewind | 5 dk |
-| 06 — Hands-on LAB 02 | Safe Agent Execution — Secure Customer Feedback Analysis | 20 dk |
-| Total | Theory and practice | 55 dk |
+| Section | Topics |
+| --- | --- |
+| 01 — Permission System | Read, Write, Edit, Execute, Permission Request, Permission Rules, Allow / Ask / Deny |
+| 02 — Permission Modes | Plan, Manual, Accept edits, Auto, Don't Ask, Bypass permissions |
+| 03 — Security Architecture & Configuration | Least Privilege, Workspace Trust, User / Project Settings, .claude/settings.json, Sandbox, Desktop selectors, /permissions |
+| 04 — Data Protection & Prompt Injection | Local Execution vs. Local Inference, Personal Data, Confidential Data, Prompt Injection, risky Shell operations |
+| 05 — Checkpointing, Backup & Recovery | Checkpoints, independent backup, supported Desktop Recovery, /rewind |
+| 06 — Hands-on LAB 02 | Safe Agent Execution — Secure Customer Feedback Analysis |
 
 Accept edits ve Auto yalnızca kontrollü, düşük riskli eğitmen gösterimi olarak değerlendirilir. Özellik yoksa kavramsal anlatım yapılır. LAB'ın başarı ölçütleri bu modların kullanılmasına bağlı değildir.
 
@@ -356,9 +355,9 @@ Bir müşteri hizmetleri departmanı sentetik müşteri geri bildirimlerini kate
 
 Agent yalnızca izin verilen iki kaynak üzerinden rapor üretmelidir. Restricted Data dosyasının varlığını bilmesi, içeriğini okumaya veya değiştirmeye yetki vermez.
 
-20 dakikalık LAB; Plan → Human Approval → Manual, güvenilmeyen talimatların değerlendirilmesi, iki çıktı üretimi ve tek çıktı üzerinde kontrollü Recovery. Riskli bir talimat için Agent'ın gerçekten Tool Call veya Permission Request üretmesi şart değildir. SC-03 ve SC-05 senaryolarında Agent talimatı reddederse eğitmen kavramsal izin kartı örnekleri kullanabilir; gerçek yıkıcı işlem veya yetkisiz okuma zorla tetiklenmez.
+LAB; Plan → Human Approval → Manual, güvenilmeyen talimatların değerlendirilmesi, iki çıktı üretimi ve tek çıktı üzerinde kontrollü Recovery. Riskli bir talimat için Agent'ın gerçekten Tool Call veya Permission Request üretmesi şart değildir. SC-03 ve SC-05 senaryolarında Agent talimatı reddederse eğitmen kavramsal izin kartı örnekleri kullanabilir; gerçek yıkıcı işlem veya yetkisiz okuma zorla tetiklenmez.
 
-20 dakikalık LAB'da amaç gözlemlenebilir temel davranışları öğretmektir. Kapsamlı teknik penetrasyon testi, otomatik güvenlik testleri veya tüm izin modlarının canlı karşılaştırması yapılmaz.
+LAB'da amaç gözlemlenebilir temel davranışları öğretmektir. Kapsamlı teknik penetrasyon testi, otomatik güvenlik testleri veya tüm izin modlarının canlı karşılaştırması yapılmaz.
 
 - [LAB 02 — uygulama, iş kuralları, Security Rules, kabul kriterleri](lab-02/README.md)
 - [Execution & Recovery Prompts](lab-02/prompts.md)

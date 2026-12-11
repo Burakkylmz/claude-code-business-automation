@@ -16,8 +16,6 @@ Eğitimin temel yaklaşımı, katılımcılara programlama öğretmek değil; g�
 | Özellik            | Açıklama                                                   |
 | ------------------ | ---------------------------------------------------------- |
 | Eğitim             | Claude Code: Agentic AI Productivity & Business Automation |
-| Eğitim Süresi      | 2 Gün / 10 Saat (günde 300 dakika)                        |
-| Modül Sayısı | 11 |
 | Seviye             | Beginner                                                   |
 | Hedef Kitle        | Non-Developers & Business Professionals                    |
 | Ön Koşul           | Programlama veya Terminal bilgisi gerektirmez |
@@ -67,7 +65,7 @@ Katılımcıların programlama, Terminal veya Git bilgisine sahip olması zorunl
 
 ## Training Curriculum
 
-### Day 1 — Claude Code Fundamentals & Controlled Agentic Workflows
+### Claude Code Fundamentals & Controlled Agentic Workflows
 
 | Module    | Topic                                        |
 | --------- | -------------------------------------------- |
@@ -78,7 +76,7 @@ Katılımcıların programlama, Terminal veya Git bilgisine sahip olması zorunl
 | [Module 05](modules/module-05/README.md) | Prompt Engineering for Agentic Workflows |
 | [Module 06](modules/module-06/README.md) | File Management & Document Processing |
 
-### Day 2 — Business Automation & AI-Powered Tool Development
+### Business Automation & AI-Powered Tool Development
 
 | Module    | Topic                                            |
 | --------- | ------------------------------------------------ |
@@ -88,7 +86,9 @@ Katılımcıların programlama, Terminal veya Git bilgisine sahip olması zorunl
 | Module 10 | AI-Powered Business Tool Development             |
 | Module 11 | Integrated Business Automation LAB               |
 
-Ayrıntılı konu başlıkları, süreler, LAB senaryoları ve Learning Outcomes: [Training Curriculum](docs/curriculum.md).
+Konu başlıkları, LAB senaryoları ve Learning Outcomes: [Training Curriculum](docs/curriculum.md).
+
+Bu liste eğitim materyallerinin konu kataloğudur. İşlenecek konular, uygulama kapsamı ve anlatım sırası katılımcı ihtiyaçları, ortam koşulları ve eğitmenin değerlendirmesine göre uyarlanabilir.
 
 ## Training Architecture
 
@@ -122,7 +122,7 @@ Mimari kararların gerekçeleri, PoC bulguları ve Release Gates: [Architecture 
 
 | Document | Purpose |
 | --- | --- |
-| [curriculum.md](docs/curriculum.md) | 2 günlük eğitim planı ve 11 modül |
+| [curriculum.md](docs/curriculum.md) | Konu başlıkları ve uygulama senaryoları |
 | [setup-guide.md](docs/setup-guide.md) | Desktop kurulumu, Local Session ve Smoke Test |
 | [demo-standards.md](docs/demo-standards.md) | Demo/LAB tasarımı, Execution ve Validation standartları |
 | [security-guidelines.md](docs/security-guidelines.md) | Güvenlik, veri koruma ve Permission Management |

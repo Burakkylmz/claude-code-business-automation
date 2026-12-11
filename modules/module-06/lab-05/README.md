@@ -17,7 +17,6 @@ Bu LAB, düzensiz bir sentetik doküman arşivini analiz etme, sınıflandırma 
 | Permission flow | Plan → Human Approval → Manual |
 | Source | Synthetic PDF, DOCX, TXT, MD |
 | Organization | Copy-only |
-| LAB duration | 25 dakika |
 | Status | In Development — Live LAB Not Run |
 
 Agent'a kaynak dosyaları okuma yetkisi vermek, onları değiştirme yetkisi vermek değildir.
@@ -439,14 +438,13 @@ Gerçek kaynak veya hedef kontrolleri yapılmadan başarı beyanı yazılmaz. Ba
 
 ## 16. Execution Workflow
 
-| Activity | Planned duration |
-| --- | ---: |
-| File Discovery & Single File Inspection | 4 dk |
-| Batch Analysis & Classification | 5 dk |
-| Dry Run & Human Approval | 4 dk |
-| Controlled File Organization & Reporting | 7 dk |
-| Independent Validation | 5 dk |
-| Total | 25 dk |
+**Application sequence:**
+
+1. File Discovery & Single File Inspection
+2. Batch Analysis & Classification
+3. Dry Run & Human Approval
+4. Controlled File Organization & Reporting
+5. Independent Validation
 
 Hazırlık ve bağımsız baseline eğitim öncesi yapılır. Model erişimi, Runtime ve Usage Limit değişebilir. Güvenlik adımlarını atlama; süre yetmezse Not Completed / Not Run kaydet.
 

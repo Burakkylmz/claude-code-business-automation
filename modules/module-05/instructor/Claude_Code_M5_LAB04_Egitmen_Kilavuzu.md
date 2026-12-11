@@ -69,7 +69,7 @@ Claude-Code-Training/module-05/
 - Claude Desktop Code erişimini, Local Session, Plan ve Manual seçeneklerini kontrol edin.
 - Tek erişilebilir modeli iki run için kullanmak yeterlidir; iki farklı model gerekli değildir. Aynı desteklenen Effort değerini seçin, farklılıkları kaydedin.
 - Hazır kaynak, iki temiz klasör, dört Prompt ve insan çalışma şablonunu önceden açın. Katılımcıya Business Brief ve kendi şablonunu hazırlama olanağı verin; eğitmen referans sonuçlarını paylaşmayın.
-- Onaylı LAB akışı 30 dakikadır: Run A 5 dk, insan analizi/Prompt 7 dk, Run B 8 dk, doğrulama/Feedback 7 dk, karşılaştırma 3 dk. Zaman yetmezse Not Run / Not Completed; güvenlik ve bağımsız değerlendirme atlanmaz.
+- LAB akışı: Run A, insan analizi/Prompt, Run B, doğrulama/Feedback ve karşılaştırma. Zaman yetmezse Not Run / Not Completed; güvenlik ve bağımsız değerlendirme atlanmaz.
 
 ## B. Claude Desktop — Run A / Bad Prompt
 

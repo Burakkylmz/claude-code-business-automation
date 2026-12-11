@@ -18,7 +18,6 @@ Bu LAB, aynı operasyon takip görevini aynı Claude modeliyle iki farklı Promp
 | Permission Mode | Plan → Human Approval → Manual |
 | Source | Synthetic CSV only |
 | Reference date | 2026-12-08 |
-| LAB duration | 30 minutes |
 | Status | Materials integrated — Live Comparison Not Run |
 
 Bad Prompt ifadesi eksik iş talimatlarını tanımlar, güvenlik sınırlarının kaldırılmasını değil. Run A'nın başarısız veya Run B'nin başarılı olacağı önceden varsayılmaz.
@@ -370,14 +369,13 @@ flowchart TD
     R --> S
 ```
 
-| Activity | Planned duration |
-| --- | ---: |
-| Bad Prompt Execution | 5 dk |
-| Requirements Analysis & Structured Prompt Preparation | 7 dk |
-| Structured Prompt Execution | 8 dk |
-| Independent Validation & Feedback Loop | 7 dk |
-| Result Comparison | 3 dk |
-| Total | 30 dk |
+**Application sequence:**
+
+1. Bad Prompt Execution
+2. Requirements Analysis & Structured Prompt Preparation
+3. Structured Prompt Execution
+4. Independent Validation & Feedback Loop
+5. Result Comparison
 
 Hazırlık eğitim öncesinde yapılır. Zaman yetmezse tamamlanmayan aşamalar Not Run / Not Completed olarak kaydedilir; güvenlik, insan onayı ve ilk çıktı koruma adımları atlanmaz.
 
@@ -684,4 +682,4 @@ Uygulama ve değerlendirme için Bölüm 14–19 esas alınır; ilk sonuçlar, C
 | Live Prompt comparison and Feedback Loop | Not Run |
 | Training readiness | Not Validated |
 
-Material Development: Completed — Step 09 (static review only). Canlı Agent davranışı, model/Effort erişimi, kaynak bütünlüğü, Permission Enforcement, Excel CSV export ve GitBook render doğrulanmamıştır. 30 dakikada tüm aşamaların tamamlanması garanti değildir.
+Material Development: Completed — Step 09 (static review only). Canlı Agent davranışı, model/Effort erişimi, kaynak bütünlüğü, Permission Enforcement, Excel CSV export ve GitBook render doğrulanmamıştır. Tüm aşamaların tamamlanması garanti değildir.

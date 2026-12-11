@@ -665,7 +665,7 @@ P01'e dahil edilen iş sözleşmesi LAB README Bölüm 6–15 ve 17'den türetil
 | Permission or source violation | Failed / Stop; insan incelemesi |
 | Usage Limit / time | Güvenli durdur; onaysız ücretli kullanım yok |
 
-25 dakikalık LAB'da bütün aşamaların tamamlanması garanti değildir. Runtime ön kontrolü ve kaynak hazırlığı önceden yapılır. Kullanılan araçlar veya bağımlılıklar gerçek ortamda doğrulanmadan garanti edilmez.
+LAB'ın bütün aşamalarının tamamlanması garanti değildir. Runtime ön kontrolü ve kaynak hazırlığı önceden yapılır. Kullanılan araçlar veya bağımlılıklar gerçek ortamda doğrulanmadan garanti edilmez.
 
 ---
 

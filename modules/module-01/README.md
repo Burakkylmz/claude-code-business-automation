@@ -32,7 +32,7 @@ Modül sonunda katılımcıların aşağıdaki yetkinlikleri kazanması hedeflen
 
 ## 3. Prerequisites
 
-Bu modül 45 dakikalık, eğitmen tarafından yönetilen Live Demo ve kavramsal anlatımdan oluşur; programlama, Terminal veya Git bilgisi gerekmez.
+Bu modül eğitmen tarafından yönetilen Live Demo ve kavramsal anlatımdan oluşur; programlama, Terminal veya Git bilgisi gerekmez.
 
 | Component | Requirement |
 | --- | --- |

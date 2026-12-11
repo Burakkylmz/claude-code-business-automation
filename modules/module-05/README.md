@@ -10,7 +10,7 @@ Bu modül, AI Agent sistemlerine açık, kontrollü, doğrulanabilir ve iş gere
 
 Prompt yalnızca bir soru değil; iş hedefini, yetkili kaynakları, iş kurallarını, çıktı sözleşmesini ve kabul koşullarını bir araya getiren görev tanımıdır. Bu yaklaşım teknik erişim kontrolünün veya bağımsız doğrulamanın yerine geçmez.
 
-60 dakika; Intermediate, Business Professionals — Non-developers. Claude Desktop Code / Local; Theory + comparative practice + feedback.
+Intermediate, Business Professionals — Non-developers. Claude Desktop Code / Local; Theory + comparative practice + feedback.
 
 ## 2. Learning Objectives
 
@@ -41,14 +41,13 @@ Katılımcılar ayrıca Input/Output Definition, Deliverables, Clarification, Hu
 
 Yalnızca sentetik veri kullanılır. Önceki modüllerin güvenlik ve bağımsız doğrulama standartları korunur. Bkz. [Setup Guide](../../docs/setup-guide.md) ve [Security Guidelines](../../docs/security-guidelines.md).
 
-| Section | Topics | Planned Duration |
-| --- | --- | ---: |
-| 01 — Traditional vs. Agentic Prompt Engineering | Traditional Prompt Engineering, Agentic Prompt Engineering | 7 dk |
-| 02 — Structured Prompt Framework | Role, Objective, Task, Context, Requirements, Business Rules, Constraints, Input, Output, Deliverables, Acceptance Criteria | 9 dk |
-| 03 — Task Decomposition & Execution Strategy | Task Decomposition, Plan-First Approach, Clarification, Iterative Prompting, Feedback Loop, Human Approval Gates | 8 dk |
-| 04 — Hallucination Management & Output Validation | Kaynak doğrulama, varsayımlar, çıktı ve iş kuralı kontrolü | 6 dk |
-| 05 — Hands-on LAB 04 | Bad Prompt vs. Structured Prompt — Operational Request Follow-up | 30 dk |
-| Total | Theory and practice | 60 dk |
+| Section | Topics |
+| --- | --- |
+| 01 — Traditional vs. Agentic Prompt Engineering | Traditional Prompt Engineering, Agentic Prompt Engineering |
+| 02 — Structured Prompt Framework | Role, Objective, Task, Context, Requirements, Business Rules, Constraints, Input, Output, Deliverables, Acceptance Criteria |
+| 03 — Task Decomposition & Execution Strategy | Task Decomposition, Plan-First Approach, Clarification, Iterative Prompting, Feedback Loop, Human Approval Gates |
+| 04 — Hallucination Management & Output Validation | Kaynak doğrulama, varsayımlar, çıktı ve iş kuralı kontrolü |
+| 05 — Hands-on LAB 04 | Bad Prompt vs. Structured Prompt — Operational Request Follow-up |
 
 İlk dört bölüm kavramları açıklar. LAB sırasında katılımcı Business Brief'ten iş gereksinimlerini çıkarır, Structured Prompt şablonunu tamamlar ve standart eğitmen örneğiyle karşılaştırır.
 
@@ -346,7 +345,7 @@ Kurgusal operasyon departmanı çeşitli departmanlardan gelen talepleri analiz 
 
 Run A'da eksik iş gereksinimleri içeren kısa Prompt; Run B'de Business Brief üzerinden oluşturulan Structured Prompt kullanılır. İki yeni Local Session'da aynı model ve aynı veri seti çalıştırılır.
 
-30 dakikalık LAB, Run A (kısa ve eksik iş talimatı), insan gereksinim analizi ve Run B (standart Structured Prompt), bağımsız değerlendirme ve gerektiğinde kontrollü Feedback Loop aşamalarından oluşur. Ortak güvenlik sınırları iki run için aynıdır. Module 04 farklı model ve aynı Prompt; Module 05 aynı model ve farklı Prompt yaklaşımı kullanır. Önceki modülün canlı çalıştırıldığı varsayılmaz.
+LAB, Run A (kısa ve eksik iş talimatı), insan gereksinim analizi ve Run B (standart Structured Prompt), bağımsız değerlendirme ve gerektiğinde kontrollü Feedback Loop aşamalarından oluşur. Ortak güvenlik sınırları iki run için aynıdır. Module 04 farklı model ve aynı Prompt; Module 05 aynı model ve farklı Prompt yaklaşımı kullanır. Önceki modülün canlı çalıştırıldığı varsayılmaz.
 
 ```text
 Operasyon taleplerini incele. Takip edilmesi gereken işleri belirle ve yönetim için bir rapor hazırla.
@@ -389,7 +388,7 @@ Bad Prompt her zaman kötü çıktı üretmez; Structured Prompt doğruluk garan
 
 PowerPoint ayrı dağıtılır: `Claude_Code_Module_05_Prompt_Engineering_Agentic_Workflows.pptx` (35 slayt, Step 07).
 
-Bu kayıt materyal geliştirme ve statik entegrasyon durumudur. Canlı Agent davranışı, model/Effort erişimi, kaynak bütünlüğü, Permission Enforcement, AC-01–AC-12, CMP-01–CMP-03, FB-01–FB-03, karşılaştırma sonuçları, Feedback Loop, Excel CSV export ve GitBook render doğrulanmamıştır. Step 07'de 35 slaytın render ve taşma kontrolleri tamamlanmıştır; native PowerPoint testi Not Run kalır. 30 dakikalık LAB içinde bütün adımların tamamlanması garanti değildir; iki run tek başına nedensellik veya genel başarı kanıtı değildir. Materyal durumu [LAB 04 — Readiness](lab-04/README.md#22-related-resources--readiness) bölümündedir.
+Bu kayıt materyal geliştirme ve statik entegrasyon durumudur. Canlı Agent davranışı, model/Effort erişimi, kaynak bütünlüğü, Permission Enforcement, AC-01–AC-12, CMP-01–CMP-03, FB-01–FB-03, karşılaştırma sonuçları, Feedback Loop, Excel CSV export ve GitBook render doğrulanmamıştır. Step 07'de 35 slaytın render ve taşma kontrolleri tamamlanmıştır; native PowerPoint testi Not Run kalır. LAB sırasında bütün adımların tamamlanması garanti değildir; iki run tek başına nedensellik veya genel başarı kanıtı değildir. Materyal durumu [LAB 04 — Readiness](lab-04/README.md#22-related-resources--readiness) bölümündedir.
 
 ## 9. Related Resources
 

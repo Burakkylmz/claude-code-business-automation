@@ -222,9 +222,9 @@ Modül seviyesindeki README, teorik öğrenme içeriğinin ve modül navigasyonu
 
 | Order | Section | Required content |
 | ---: | --- | --- |
-| 1 | Module Overview | Amaç, hedef kitle, süre, ortam, senaryo ve kapsam |
+| 1 | Module Overview | Amaç, hedef kitle, ortam, senaryo ve kapsam |
 | 2 | Learning Objectives | Müfredatla uyumlu, ölçülebilir Learning Outcomes; mevcut LO kimlikleri |
-| 3 | Prerequisites & Teaching Sequence | Önceki bilgi, ortak araç gereksinimleri, teori/LAB süreleri |
+| 3 | Prerequisites & Teaching Sequence | Önceki bilgi, ortak araç gereksinimleri ve konu akışı |
 | 4 | Core Concepts | Kavramlar, mekanizmalar, trade-off, örnekler ve ilgili güvenlik açıklamaları |
 | 5 | Hands-on Practice | Kısa iş senaryosu, uygulama amacı ve Demo/LAB README bağlantısı |
 | 6 | Scope & Next Module | Kapsam dışı konular, bir sonraki modül veya müfredat bağlantısı |
@@ -455,7 +455,7 @@ PowerShell komutları, Claude Code slash commands ve Natural Language Prompts ay
 
 | Material | Primary responsibility |
 | --- | --- |
-| docs/curriculum.md | Onaylı konu kapsamı, modül sırası, eğitim süreleri |
+| docs/curriculum.md | Konu kataloğu ve Learning Outcomes |
 | docs/decisions.md | Architecture Decisions ve Release Gates |
 | docs/demo-standards.md | Ortak geliştirme, dokümantasyon ve doğrulama standartları |
 | docs/setup-guide.md | Ortak ortam hazırlığı |
@@ -466,11 +466,13 @@ PowerShell komutları, Claude Code slash commands ve Natural Language Prompts ay
 | instructor/ | Eğitmen uygulama ve öğretim rehberi |
 | input/, expected/, evaluation/ | Yetkili kaynak, insan referansı ve değerlendirme şablonları |
 
+Katılımcıya açık repository dokümanlarında toplam eğitim süresi, gün sayısı, toplam modül/LAB sayısı veya dakika bazlı öğretim planı belirtilmez. Konu kataloğu bir tamamlama taahhüdü değildir. Gerekli zaman planlaması repository dışında eğitmen tarafından yönetilir; iş kurallarındaki zaman değerleri ve gerçek performans ölçümleri bu kuralın dışındadır.
+
 Genel kurallara relative link ile yönlendirilir; uygulamaya özgü güvenlik, izin ve kabul koşulları ilgili LAB'da açıkça belirtilir. Kullanıcının yanlış dosya açmasına neden olan tekrarlar kaldırılır. Aynı bilginin Prompt'a aktarılması işin güvenli ve bağımsız yürütülmesi için gerekliyse bu bir istisnadır; Prompt ile sözleşme tutarlılığı doğrulanır.
 
 ### 10.5. Documentation review gates
 
-Refactoring veya yeni modül yayınlama öncesi: onaylı kapsam ve süreleri, Markdown heading/anchor ve relative link'leri, dosya varlığını, BR/RULE/SEC/AC/Test Case kimlik ve sözleşmelerini, Prompt uyumunu, materyal durumunu ve değişiklik kapsamını kontrol et. Gerektiğinde önceki commit ile Git diff ve blob hash karşılaştırması yap. Eğitmen kılavuzları ve veri/çıktı dosyaları kapsam dışıysa byte düzeyinde korunur. GitBook render, harici link erişimi ve canlı testler yapılmadıysa Not Run / Not Verified olarak ayrı kaydedilir.
+Refactoring veya yeni modül yayınlama öncesi: onaylı konu kapsamını, Markdown heading/anchor ve relative link'leri, dosya varlığını, BR/RULE/SEC/AC/Test Case kimlik ve sözleşmelerini, Prompt uyumunu, materyal durumunu ve değişiklik kapsamını kontrol et. Gerektiğinde önceki commit ile Git diff ve blob hash karşılaştırması yap. Eğitmen kılavuzları ve veri/çıktı dosyaları kapsam dışıysa byte düzeyinde korunur. GitBook render, harici link erişimi ve canlı testler yapılmadıysa Not Run / Not Verified olarak ayrı kaydedilir.
 
 ---
 
@@ -480,7 +482,7 @@ Her Live Demo, Hands-on LAB veya Integrated LAB için bir uygulama README dosyas
 
 | Order | Section | Required content |
 | ---: | --- | --- |
-| 1 | Overview & Business Scenario | Uygulama amacı, iş problemi, süre ve Module Learning Outcomes bağlantısı |
+| 1 | Overview & Business Scenario | Uygulama amacı, iş problemi ve Module Learning Outcomes bağlantısı |
 | 2 | Prerequisites & Workspace | Uygulamaya özgü preflight, kaynak ve çıktı kapsamı, Ground Truth isolation |
 | 3 | Input Files & Data Contract | Yetkili kaynaklar, şema, veri kalitesi ve exception davranışı |
 | 4 | Business Requirements & Rules | İzlenebilir BR/RULE kimlikleri, karar önceliği ve deterministik kurallar |

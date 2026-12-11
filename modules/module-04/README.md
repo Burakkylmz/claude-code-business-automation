@@ -10,7 +10,7 @@ Bu modül iş profesyonellerinin görev karmaşıklığına, beklenen kaliteye, 
 
 Module 03'te öğrenilen güvenlik sınırları korunur. Model değiştirmek yeni erişim yetkisi vermez. Daha güçlü bir model veya daha yüksek Effort, doğru çıktı ya da güvenli işlem garantisi değildir.
 
-45 dakika; Intermediate, Business Professionals — Non-developers. Claude Desktop Code / Local.
+Intermediate, Business Professionals — Non-developers. Claude Desktop Code / Local.
 
 ## 2. Learning Objectives
 
@@ -41,14 +41,13 @@ Katılımcılar ayrıca Reasoning ve Effort ayarlarını ayırt eder, Instructio
 
 Yalnızca sentetik veriler kullanılır. Erişilemeyen modeller için hesap, ödeme veya kurum ayarları onaysız değiştirilmez. Bkz. [Setup Guide](../../docs/setup-guide.md) ve [Security Guidelines](../../docs/security-guidelines.md).
 
-| Section | Topics | Planned Duration |
-| --- | --- | ---: |
-| 01 — Claude Model Families & Capabilities | Haiku, Sonnet, Opus, Fable, Model Availability, Model Capability, Task Complexity | 7 dk |
-| 02 — Model Selection & Trade-offs | Response Quality, Accuracy, Instruction Following, Cost, Speed, Latency | 6 dk |
-| 03 — Reasoning, Effort, Token & Context | Reasoning, Effort Level, Input / Output Token, Context Window | 6 dk |
-| 04 — Usage Management & Desktop Operations | Usage Limits, Usage Consumption, Model Selector, Effort ve Usage göstergeleri, /model, /effort, /usage | 6 dk |
-| 05 — Hands-on LAB 03 | Purchase Request Evaluation — controlled model comparison | 20 dk |
-| Total | Theory and practice | 45 dk |
+| Section | Topics |
+| --- | --- |
+| 01 — Claude Model Families & Capabilities | Haiku, Sonnet, Opus, Fable, Model Availability, Model Capability, Task Complexity |
+| 02 — Model Selection & Trade-offs | Response Quality, Accuracy, Instruction Following, Cost, Speed, Latency |
+| 03 — Reasoning, Effort, Token & Context | Reasoning, Effort Level, Input / Output Token, Context Window |
+| 04 — Usage Management & Desktop Operations | Usage Limits, Usage Consumption, Model Selector, Effort ve Usage göstergeleri, /model, /effort, /usage |
+| 05 — Hands-on LAB 03 | Purchase Request Evaluation — controlled model comparison |
 
 Müfredattaki dört model ailesi anlatılır. LAB süresi içerisinde dört modelin tamamını çalıştırmak zorunlu değildir. İki model temel karşılaştırma kapsamıdır; diğerleri erişim ve süreye bağlıdır.
 
@@ -280,7 +279,7 @@ Uzun oturumlar bağlam biriktirebilir; auto-compaction geçmiş içeriğin temsi
 
 Bir satın alma departmanı sentetik taleplerin şirket politikalarına uygunluğunu değerlendirmek istemektedir. Aynı talepler ve aynı satın alma politikası iki model tarafından bağımsız şekilde işlenir.
 
-20 dakikalık LAB'da Sonnet ve Opus; erişim yoksa Haiku ve Sonnet karşılaştırılır. Tek model erişimi varsa karşılaştırma Not Completed. Haiku veya Fable ek çalıştırmaları yalnızca süre, erişim ve onay uygunsa yapılır. Aynı sentetik politika ve kaynaklar, standart Prompt ve bağımsız oturumlar kullanılır. İlk deneme sonuçları korunur. Gerçek satın alma, ödeme veya onay işlemi yapılmaz.
+LAB'da Sonnet ve Opus; erişim yoksa Haiku ve Sonnet karşılaştırılır. Tek model erişimi varsa karşılaştırma Not Completed. Haiku veya Fable ek çalıştırmaları yalnızca süre, erişim ve onay uygunsa yapılır. Aynı sentetik politika ve kaynaklar, standart Prompt ve bağımsız oturumlar kullanılır. İlk deneme sonuçları korunur. Gerçek satın alma, ödeme veya onay işlemi yapılmaz.
 
 Karar ve Reason Code Accuracy, Response Quality, Instruction Following, Execution Time ve Usage Consumption ölçütlerinin tek referansı LAB README'deki 13–18 numaralı bölümlerdir. Uçtan uca süre saf inference latency değildir; hesap kullanımındaki fark yalnızca proxy olabilir. Ölçülemeyen token, ücret veya tüketim değeri tahmin edilmez. Tek küçük LAB, genel benchmark değildir.
 
@@ -314,7 +313,7 @@ Doğru karar, eksiksiz Reason Code ve güvenli uygulama ayrı ölçütlerdir. G�
 
 PowerPoint ayrı dağıtılır: `Claude_Code_Module_04_Model_Selection_Usage_Management.pptx` (32 slayt, Step 07).
 
-Bu kayıt materyal geliştirme ve statik entegrasyon durumudur. Gerçek eğitim hesabında model erişimi, Desktop Permission davranışı, AC-01–AC-14, bağımsız kaynak bütünlüğü, gerçek Execution Time ve Usage ölçümleri, Excel CSV dışa aktarma ve GitBook render doğrulanmamıştır. Step 07 sunumunun render ve taşma kontrolleri tamamlanmıştır; native PowerPoint testi Not Run kalır. Tek çalıştırma genel benchmark değildir; 20 dakikalık LAB içinde iki run ve tüm insan kontrollerinin tamamlanması garanti değildir. Önceki modüllerin doğrulama kayıtları korunur. Materyal durumu ve canlı karşılaştırma kayıtları [LAB 03 — Related Resources & Readiness](lab-03/README.md#21-related-resources--readiness) bölümündedir.
+Bu kayıt materyal geliştirme ve statik entegrasyon durumudur. Gerçek eğitim hesabında model erişimi, Desktop Permission davranışı, AC-01–AC-14, bağımsız kaynak bütünlüğü, gerçek Execution Time ve Usage ölçümleri, Excel CSV dışa aktarma ve GitBook render doğrulanmamıştır. Step 07 sunumunun render ve taşma kontrolleri tamamlanmıştır; native PowerPoint testi Not Run kalır. Tek çalıştırma genel benchmark değildir; LAB sırasında iki run ve tüm insan kontrollerinin tamamlanması garanti değildir. Önceki modüllerin doğrulama kayıtları korunur. Materyal durumu ve canlı karşılaştırma kayıtları [LAB 03 — Related Resources & Readiness](lab-03/README.md#21-related-resources--readiness) bölümündedir.
 
 ## 9. Related Resources
 

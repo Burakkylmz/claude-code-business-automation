@@ -10,7 +10,7 @@ Bu modül, kurumsal dokümanları keşfetme, içeriklerini analiz etme, sınıfl
 
 Agent'a dosya organizasyonu yetkisi vermek, kaynak dosyaları değiştirme yetkisi vermek değildir. LAB, kaynak dosyaların yeni hedeflere byte düzeyinde değişmeden kopyalanması üzerine kuruludur.
 
-50 dakika; Intermediate, Business Professionals — Non-developers. Claude Desktop Code / Local; Theory + controlled hands-on LAB.
+Intermediate, Business Professionals — Non-developers. Claude Desktop Code / Local; Theory + controlled hands-on LAB.
 
 ## 2. Learning Objectives
 
@@ -48,14 +48,13 @@ Gerekli kabiliyet yoksa eğitmen eğitim öncesi onaylı çözümü belirler. E�
 
 Bkz. [Setup Guide](../../docs/setup-guide.md), [Security Guidelines](../../docs/security-guidelines.md).
 
-| Section | Topics | Planned Duration |
-| --- | --- | ---: |
-| 01 — File Discovery & Processing Strategies | File Discovery, Single File Processing, Multiple File Processing, Batch Processing | 6 dk |
-| 02 — Document Intelligence & Information Extraction | Text Extraction, Metadata Extraction, Document Classification, Document Summarization | 7 dk |
-| 03 — File Organization, Naming & Duplicate Detection | File Organization, File Naming Conventions, Duplicate Detection | 7 dk |
-| 04 — Dry Run, Source Protection & Output Management | Dry Run, Source File Protection, Output Directory Management | 5 dk |
-| 05 — Hands-on LAB 05 | Intelligent Document Organizer | 25 dk |
-| Total | Theory and practice | 50 dk |
+| Section | Topics |
+| --- | --- |
+| 01 — File Discovery & Processing Strategies | File Discovery, Single File Processing, Multiple File Processing, Batch Processing |
+| 02 — Document Intelligence & Information Extraction | Text Extraction, Metadata Extraction, Document Classification, Document Summarization |
+| 03 — File Organization, Naming & Duplicate Detection | File Organization, File Naming Conventions, Duplicate Detection |
+| 04 — Dry Run, Source Protection & Output Management | Dry Run, Source File Protection, Output Directory Management |
+| 05 — Hands-on LAB 05 | Intelligent Document Organizer |
 
 İlk dört bölüm kavramsal altyapıyı oluşturur. LAB küçük bir tek dosya incelemesinden başlayarak aynı iş kurallarını arşivin tamamına uygular.
 
@@ -336,7 +335,7 @@ Kurgusal şirketin departman dokümanları düzensiz alt klasörlere dağılmı�
 
 Operasyon yönetimi bütün kaynakların envanterini çıkarmak, benzersiz belgeleri kategori bazlı dizinlerde organize etmek ve veri kalitesi bulgularını raporlamak ister. İş yalnız analiz, kopyalama ve raporlamadır. Gerçek kurumsal arşiv, müşteri verisi, e-posta veya Production Systems kullanılmaz.
 
-25 dakikalık LAB: read-only tek dosya pilotu, Batch Analysis, Dry Run, açık insan onayı, Manual Copy-only organizasyon, CSV/XLSX/Markdown ve bağımsız doğrulama. Module 05'in dokuz bileşenli Structured Prompt Framework'ü uygulanır.
+LAB: read-only tek dosya pilotu, Batch Analysis, Dry Run, açık insan onayı, Manual Copy-only organizasyon, CSV/XLSX/Markdown ve bağımsız doğrulama. Module 05'in dokuz bileşenli Structured Prompt Framework'ü uygulanır.
 
 ```mermaid
 flowchart TD
@@ -381,7 +380,7 @@ Klasör seçimi, Prompt ve Permission Mode teknik erişim garantisi değildir. �
 
 **Module 07 — Context Engineering, Memory & Session Management**
 
-Day 02'de Context Engineering, Prompt vs. Context, Context Window Management, Context Pollution, Context Compaction, Persistent Instructions, Project Memory, Auto Memory, CLAUDE.md, User-level Instructions, Project-level Instructions, Session Management, Session Continuation ve Workspace Separation ele alınacaktır.
+Sonraki konu grubunda Context Engineering, Prompt vs. Context, Context Window Management, Context Pollution, Context Compaction, Persistent Instructions, Project Memory, Auto Memory, CLAUDE.md, User-level Instructions, Project-level Instructions, Session Management, Session Continuation ve Workspace Separation ele alınacaktır.
 
 LAB 06 — Creating a Business Workspace with CLAUDE.md, tekrar kullanılabilir proje talimatlarına odaklanacaktır. Kalıcı talimatlar teknik güvenlik mekanizması olarak sunulmayacaktır.
 
@@ -398,7 +397,7 @@ Dry Run ve insan onayı toplu işlemlerden önce, bağımsız doğrulama sonras�
 **Overall Status: In Development — Step 06 materials present in repository**  
 **Training Readiness: Not Validated — Live LAB Not Run**
 
-Repository'de kaynak fixture, LAB README, dört standart Prompt, referans organize kopyalar, CSV, XLSX, Markdown ve output/.gitkeep mevcuttur. PowerPoint ve Instructor Application Guide bu repository snapshot'ında doğrulanmış değildir; Step 09 final entegrasyon kapanışı iddia edilmez. PDF/DOCX/XLSX runtime uyumluluğu, canlı Dry Run, Manual execution, bağımsız hash ve AC-01–AC-16 doğrulaması Not Run / Not Verified durumundadır. 25 dakikalık uygulama süresi ölçülmemiştir. Ayrıntılar [LAB Readiness](lab-05/README.md#24-related-resources--readiness).
+Repository'de kaynak fixture, LAB README, dört standart Prompt, referans organize kopyalar, CSV, XLSX, Markdown ve output/.gitkeep mevcuttur. PowerPoint ve Instructor Application Guide bu repository snapshot'ında doğrulanmış değildir; Step 09 final entegrasyon kapanışı iddia edilmez. PDF/DOCX/XLSX runtime uyumluluğu, canlı Dry Run, Manual execution, bağımsız hash ve AC-01–AC-16 doğrulaması Not Run / Not Verified durumundadır. Canlı uygulama süresi ölçülmemiştir. Ayrıntılar [LAB Readiness](lab-05/README.md#24-related-resources--readiness).
 
 ## 9. Related Resources
 

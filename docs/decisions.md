@@ -5,7 +5,7 @@
 **Decision date:** 2026-12-08  
 **Architecture status:** Accepted as training design; implementation and release validation pending.
 
-Bu kayıt, daha önceki Terminal merkezli yaklaşımı ve uygulanmamış Browser-First önerisini supersede eder. Eğitim adı, 2 gün / 10 saat eğitim, 11 modül, hedef kitle, iş senaryoları ve sentetik referans verileri korunur. Katılımcıların programlama veya Terminal bilgisi zorunlu değildir. Türkçe dokümantasyon ve English teknik terminoloji korunur.
+Bu kayıt, daha önceki Terminal merkezli yaklaşımı ve uygulanmamış Browser-First önerisini supersede eder. Eğitim adı, hedef kitle, iş senaryoları ve sentetik referans verileri korunur. Katılımcıların programlama veya Terminal bilgisi zorunlu değildir. Türkçe dokümantasyon ve English teknik terminoloji korunur.
 
 ## 1. Accepted Architecture
 

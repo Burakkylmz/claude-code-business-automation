@@ -59,7 +59,7 @@
 6. İki input kopyasını orijinal kaynakla insan olarak karşılaştırın; aynı içerik ve sürüm kullanılmalıdır. `.gitkeep`, README, prompts, expected ve eğitmen kılavuzunu run klasörlerine kopyalamayın.
 7. Ground Truth dosyalarını repository'de veya ayrı insan erişimli konumda tutun. Agent'a `module-04` üst klasörünü veya repository kökünü seçtirmeyin. Ayrı klasör, teknik OS erişim kontrolü garantisi değildir.
 
-> Eğitmen hazırlığı: 20 dakikalık LAB başlamadan klasörleri, erişilebilir modelleri, iki Prompt'u, kronometreyi ve insan değerlendirme şablonunu hazır edin. Canlı sürede yetişmeyen çalışma Not Completed olarak kaydedilir; güvenlik veya insan onayı atlanmaz.
+> Eğitmen hazırlığı: LAB başlamadan klasörleri, erişilebilir modelleri, iki Prompt'u, kronometreyi ve insan değerlendirme şablonunu hazır edin. Canlı sürede yetişmeyen çalışma Not Completed olarak kaydedilir; güvenlik veya insan onayı atlanmaz.
 
 ## B. Claude Desktop — Run A / Model Selection & Effort
 
