@@ -1,4 +1,3 @@
-
 # Module 01 — Claude Code & Agentic AI Fundamentals
 
 > Claude Code: Agentic AI Productivity & Business Automation
@@ -13,25 +12,23 @@ Katılımcıların geleneksel Chatbot sistemleri ile AI Agent sistemleri arasın
 
 Modül kapsamında programlama bilgisi gerektirmeyen, eğitmen tarafından yönetilen bir Live Demo gerçekleştirilecektir.
 
----
+## 2. Learning Objectives
 
-## 2. Module Objectives
+Modül sonunda katılımcıların aşağıdaki yetkinlikleri kazanması hedeflenmektedir.
 
-Bu modülün temel amaçları:
-
-- Generative AI çalışma mantığını anlamak.
-- Large Language Model (LLM) kavramını tanımak.
-- Traditional Chatbot ve AI Agent arasındaki farkları anlamak.
-- Claude Chat ve Claude Code çalışma yaklaşımlarını karşılaştırmak.
-- Claude Code Functional Architecture bileşenlerini tanımak.
-- Agentic Workflow kavramını anlamak.
-- Agentic Loop çalışma mantığını gözlemlemek.
-- Tool Calling mekanizmasını anlamak.
-- Human-in-the-Loop yaklaşımının önemini kavramak.
-- Claude Code kullanım alanlarını ve sınırlamalarını değerlendirmek.
-- AI-generated sonuçların doğrulanması gerektiğini anlamak.
-
----
+| ID    | Learning Outcome                                                    |
+| ----- | ------------------------------------------------------------------- |
+| LO-01 | Generative AI ve LLM kavramlarını açıklayabilme                     |
+| LO-02 | Traditional Chatbot ve AI Agent arasındaki farkları açıklayabilme   |
+| LO-03 | Claude Chat ve Claude Code çalışma yaklaşımlarını karşılaştırabilme |
+| LO-04 | Claude Code Functional Architecture bileşenlerini tanımlayabilme    |
+| LO-05 | Agentic Workflow çalışma mantığını açıklayabilme                    |
+| LO-06 | Agentic Loop bileşenlerini tanımlayabilme                           |
+| LO-07 | Tool Calling işlemlerinin amacını açıklayabilme                     |
+| LO-08 | Human-in-the-Loop yaklaşımının önemini açıklayabilme                |
+| LO-09 | Claude Code için uygun iş senaryolarını belirleyebilme              |
+| LO-10 | Agentic AI risklerini ve sınırlamalarını tanımlayabilme             |
+| LO-11 | Output Validation gereksinimini açıklayabilme                       |
 
 ## 3. Prerequisites
 
@@ -51,29 +48,11 @@ Bu modül 45 dakikalık, eğitmen tarafından yönetilen Live Demo ve kavramsal 
 
 Kurulum için [Setup Guide](../../docs/setup-guide.md), mimari için [Architecture Decisions](../../docs/decisions.md) incelenir. Runtime veya araç bulunamazsa kurulum yapmadan eğitmene bildirilir.
 
----
+## 4. Core Concepts
 
-## 4. Module Topics
+### Generative AI, LLM & Agentic AI
 
-| Topic                   | Description                                                                 |
-| ----------------------- | --------------------------------------------------------------------------- |
-| Generative AI           | Yapay zekâ sistemlerinin yeni içerikler oluşturabilmesi                     |
-| Large Language Model    | Doğal dil talimatlarını ve içerikleri işleyen AI modeli                     |
-| Traditional Chatbot     | Kullanıcı ile konuşma tabanlı etkileşim kuran sistem                        |
-| AI Agent                | Bir hedef doğrultusunda araçları kullanarak görev gerçekleştirebilen sistem |
-| Functional Architecture | Claude Code sisteminin temel çalışma bileşenleri                            |
-| Context                 | Görevin gerçekleştirilmesi için modele sağlanan bilgiler                    |
-| Tools                   | AI Agent tarafından kullanılabilen işlem araçları                           |
-| Permissions             | Belirli işlemlerin nasıl yetkilendirileceğini belirleyen kontroller         |
-| Agentic Workflow        | AI Agent tarafından hedefe ulaşmak için gerçekleştirilen iş akışı           |
-| Agentic Loop            | İşlem, gözlem ve yeniden değerlendirme döngüsü                              |
-| Tool Calling            | AI Agent tarafından uygun araçların kullanılması                            |
-| Human-in-the-Loop       | Kritik işlemlerde insan değerlendirmesi ve onayı                            |
-| Output Validation       | Üretilen sonuçların iş gereksinimleriyle karşılaştırılması                  |
-
----
-
-## 5. Generative AI vs. Agentic AI
+Large Language Model (LLM), doğal dil talimatlarını ve içerikleri işleyen bir AI modelidir. Traditional Chatbot, konuşma tabanlı etkileşimi; AI Agent ise hedefe yönelik planlama ve yetkili araç kullanımını öne çıkarır.
 
 Generative AI sistemleri kullanıcı tarafından sağlanan girdiler doğrultusunda metin, görsel, kod, rapor ve diğer içerikleri oluşturabilir.
 
@@ -98,9 +77,7 @@ Modern Chatbot ürünleri de Tool Calling, Code Execution ve Agentic Workflow ye
 
 Bu nedenle ürünler yalnızca Chatbot veya Agent olarak isimlendirilmelerine göre değerlendirilmemelidir.
 
----
-
-## 6. Claude Chat vs. Claude Code
+### Claude Chat vs. Claude Code
 
 Claude Chat ve Claude Code, Claude modelleriyle farklı çalışma ortamları üzerinden etkileşim kurulmasını sağlar.
 
@@ -122,9 +99,7 @@ Bu modülde amaç, Claude Chat ve Claude Code arasında bir ürün üstünlüğ�
 
 Temel amaç, çalışma ortamlarının, Tool kullanımının, dosya erişimlerinin ve görev gerçekleştirme yaklaşımlarının karşılaştırılmasıdır.
 
----
-
-## 7. Claude Code Functional Architecture
+### Claude Code Functional Architecture
 
 Claude Code'un çalışma mantığı aşağıdaki kavramsal bileşenler üzerinden açıklanabilir.
 
@@ -173,9 +148,7 @@ Ancak Claude modelinin Inference işlemleri, standart kullanımda yapılandırı
 
 Claude Desktop Code Local Session, Tool işlemlerinin yerel yürütülmesini sağlar; Prompt, dosya içeriği ve Tool Results yapılandırılmış AI hizmetine gönderilebilir. Local Execution, Local Inference değildir.
 
----
-
-## 8. Agentic Workflow
+### Agentic Workflow
 
 Agentic Workflow, AI Agent tarafından belirli bir iş hedefinin gerçekleştirilmesi için yürütülen işlem sürecidir.
 
@@ -201,9 +174,7 @@ Claude Code'un her görevde aynı işlem sırasını izlemesi veya her görev i�
 
 Gerçek işlem sırası görevin karmaşıklığına, model davranışına, Permission Mode ve Tool Availability değerlerine göre değişebilir.
 
----
-
-## 9. Agentic Loop
+### Agentic Loop
 
 Agentic Loop, AI Agent'ın gerçekleştirilen işlemlerin sonuçlarını değerlendirerek sonraki adımları belirlemesini sağlayan çalışma döngüsüdür.
 
@@ -234,9 +205,7 @@ Agentic Loop, AI Agent'ın doğru sonuç üreteceğini garanti etmez.
 
 Üretilen sonuçlar bağımsız olarak doğrulanmalıdır.
 
----
-
-## 10. Tool Calling
+### Tool Calling
 
 Tool Calling, AI Agent'ın belirli bir işlemi gerçekleştirmek için uygun bir aracı kullanmasıdır.
 
@@ -255,9 +224,7 @@ Tool Calling sırasında gerçekleştirilebilecek işlemler, kullanılan ortam v
 
 Her Tool işlemi iş hedefi açısından gerekli ve yetkili olmalıdır.
 
----
-
-## 11. Human-in-the-Loop
+### Human-in-the-Loop
 
 Human-in-the-Loop (HITL), AI Agent tarafından gerçekleştirilen kritik işlemlerde insan değerlendirmesinin ve onayının kullanılması yaklaşımıdır.
 
@@ -284,9 +251,40 @@ Human-in-the-Loop aşağıdaki durumlarda özellikle önemlidir:
 
 AI Agent'a verilen görev, gerçekleştirebileceği bütün işlemlerin otomatik olarak onaylandığı anlamına gelmez.
 
----
+### Output Validation & Security
 
-## 12. Business Use Cases
+AI Agent tarafından gerçekleştirilen bir görevin başarılı olarak raporlanması, üretilen sonuçların doğru olduğunu garanti etmez.
+
+```mermaid
+flowchart TD
+    A[Generated Output] --> B[File Inspection]
+    B --> C[Record Count Validation]
+    C --> D[Calculation Validation]
+    D --> E[Business Rule Validation]
+    E --> F[Source File Integrity]
+    F --> G[Ground Truth Comparison]
+    G --> H{Validation Passed?}
+    H -->|Yes| I[Accepted Output]
+    H -->|No| J[Feedback and Correction]
+```
+
+### Validation Categories
+
+| Validation               | Description                            |
+| ------------------------ | -------------------------------------- |
+| Deliverable Validation   | Beklenen dosyaların oluşturulması      |
+| Record Count Validation  | İşlem sayılarının doğrulanması         |
+| Calculation Accuracy     | Hesaplamaların doğrulanması            |
+| Business Rule Validation | İş kurallarının doğru uygulanması      |
+| Exception Validation     | Geçersiz kayıtların doğru raporlanması |
+| Source File Integrity    | Kaynak dosyaların korunması            |
+| Ground Truth Comparison  | Referans sonuçlarla karşılaştırma      |
+
+AI Agent'ın Self-Validation ve farklı araçlarla Cross-Validation işlemleri Independent Validation değildir. Eğitmen fiziksel dosyaları, manuel/Excel hesaplarını ve referansları ayrı değerlendirir; bağımsız önce/sonra SHA-256 kanıtı yoksa Source File Integrity Not Verified kalır. Sayısal doğruluk, yönetim yorumlarının doğruluğunu garanti etmez.
+
+Yalnızca sentetik veriyle, yetkili araçlar ve insan onayıyla çalışılır. Kaynak koruma, Ground Truth isolation ve uygulamaya özgü güvenlik sınırları [Demo 01](demo-01/README.md) içinde tanımlanır. Genel kurallar: [Security Guidelines](../../docs/security-guidelines.md).
+
+## 5. Business Use Cases
 
 Claude Code, uygun erişim yetkileri ve güvenlik kontrolleri ile çeşitli iş senaryolarında kullanılabilir.
 
@@ -325,171 +323,17 @@ Claude Code, uygun erişim yetkileri ve güvenlik kontrolleri ile çeşitli iş 
 - AI-generated uygulamaların inceleme yapılmadan Production ortamına alınması
 - Kurumsal güvenlik politikalarına aykırı sistem erişimleri
 
----
+## 6. Hands-on Practice — Sales Performance Reporting
 
-## 13. Live Demo — Sales Performance Reporting
+Eğitmen, aynı sentetik satış CSV dosyasını Claude Desktop Chat ve Code Local Session ile analiz eder; Plan → Manual yaklaşımını, Tool Calling ve bağımsız doğrulamayı gösterir. Bu bir model benchmark'ı değildir.
 
-### Business Scenario
+- [Demo 01 — uygulama, iş kuralları, güvenlik, doğrulama ve readiness](demo-01/README.md)
+- [Demo Prompts](demo-01/prompts.md)
+- [Source Dataset](demo-01/input/sales.csv)
 
-Bir şirketin satış departmanı, farklı bölgelerden gelen satış kayıtlarını analiz ederek yönetim raporu hazırlamak istemektedir.
+Sunumun yerel Desktop revizyonu tamamlanmıştır; canlı PowerPoint doğrulaması ve eğitim provası bekliyor. Sunum repository içinde dağıtılmaz. Demo readiness için Demo 01 dokümanı tek referanstır; mevcut durum In Development.
 
-Satış verileri CSV formatında saklanmaktadır.
-
-Veri seti içerisinde eksik bölge bilgileri ve geçersiz satış tutarları gibi kontrollü Data Quality problemleri bulunmaktadır.
-
-Claude Chat ve Claude Code kullanılarak aynı kaynak veri seti üzerinde analiz gerçekleştirilecektir.
-
-### Learning Objectives
-
-Live Demo kapsamında aşağıdaki kavramlar gözlemlenecektir:
-
-- User Prompt
-- Context Gathering
-- Task Planning
-- Tool Calling
-- Permission Evaluation
-- Human-in-the-Loop
-- Agentic Loop
-- Business Rule Validation
-- Deliverable Generation
-- Output Validation
-
-### Demo Stages
-
-| Stage    | Title                        | Environment        |
-| -------- | ---------------------------- | ------------------ |
-| Stage 01 | Traditional Chat Interaction | Claude Desktop — Chat, new conversation |
-| Stage 02 | Agentic Workflow             | Claude Desktop — Code, new Local Session, Plan → Manual |
-| Stage 03 | Independent Output Validation | File Explorer, Excel, text viewer; instructor SHA-256 |
-
-Üç aşama tek Live Demo kapsamındadır. Chat'e yalnızca CSV yüklenir; Code için repository dışında temiz Local Workspace seçilir. Aynı Business Rules ve mümkünse aynı model kullanılır. Chat çıktısı, referans sonuçları ve README Agent'a verilmez. Bu bir model benchmark'ı değildir.
-
-### Demo Workflow
-
-```mermaid
-flowchart TD
-    A[Source Sales Dataset] --> B[Claude Chat Analysis]
-    A --> C[Claude Code Analysis]
-    B --> D[Chat Results]
-    C --> E[Generated Report Files]
-    D --> F[Independent Validation]
-    E --> F
-    F --> G[Workflow Comparison]
-```
-
-### Demo Materials
-
-| Resource          | Location                  |
-| ----------------- | ------------------------- |
-| Demo Instructions | `demo-01/README.md`       |
-| Prompts           | `demo-01/prompts.md`      |
-| Source Dataset    | `demo-01/input/sales.csv` |
-| Generated Outputs | Temiz Local Workspace içindeki `output/` |
-| Expected Outputs  | `demo-01/expected/`       |
-
-### Expected Deliverables
-
-| File                | Description                                         |
-| ------------------- | --------------------------------------------------- |
-| `sales_summary.csv` | Bölgesel satış toplamları ve geçerli işlem sayıları |
-| `quality_report.md` | Veri kalitesi problemleri ve doğrulama sonuçları    |
-
-Demo kapsamındaki ayrıntılı Business Requirements, Business Rules, Prompt talimatları ve Acceptance Criteria ilgili demo dokümantasyonunda tanımlanacaktır.
-
----
-
-## 14. Module Directory Structure
-
-Eğitim materyallerinin arşiv yapısı aşağıdaki gibidir; bu dizin Agent'ın çalışma klasörü olarak seçilmez.
-
-```text
-module-01/
-├── README.md
-└── demo-01/
-    ├── README.md
-    ├── prompts.md
-    ├── input/
-    │   └── sales.csv
-    ├── output/
-    │   └── .gitkeep
-    └── expected/
-        ├── sales_summary.csv
-        └── quality_report.md
-```
-
-| Component         | Responsibility                                         |
-| ----------------- | ------------------------------------------------------ |
-| README.md         | Modülün amacı ve eğitim içeriği                        |
-| demo-01/README.md | İş senaryosu ve uygulama talimatları                   |
-| prompts.md        | Demo kapsamında kullanılacak Prompt'lar                |
-| input/            | Kaynak veri setleri                                    |
-| output/           | Claude Code tarafından oluşturulacak çalışma çıktıları |
-| expected/         | Bağımsız olarak doğrulanmış referans sonuçları         |
-
-Generated Output Files, Version Control kapsamı dışında tutulacaktır.
-
-Expected Outputs, yalnızca doğrulama amacıyla kullanılmalıdır.
-
-File Explorer ile repository dışında `Claude-Code-Training/module-01/demo-01/` gibi temiz bir klasör oluşturulur. Yalnızca `input/sales.csv` kopyalanır, boş `output/` hazırlanır. `expected/`, cevap içeren dokümanlar ve önceki çıktılar ayrı tutulur. Klasör seçimi tek başına teknik güvenlik sınırı değildir; erişim izinleri ve Tool Call kayıtları değerlendirilir.
-
----
-
-## 15. Output Validation
-
-AI Agent tarafından gerçekleştirilen bir görevin başarılı olarak raporlanması, üretilen sonuçların doğru olduğunu garanti etmez.
-
-```mermaid
-flowchart TD
-    A[Generated Output] --> B[File Inspection]
-    B --> C[Record Count Validation]
-    C --> D[Calculation Validation]
-    D --> E[Business Rule Validation]
-    E --> F[Source File Integrity]
-    F --> G[Ground Truth Comparison]
-    G --> H{Validation Passed?}
-    H -->|Yes| I[Accepted Output]
-    H -->|No| J[Feedback and Correction]
-```
-
-### Validation Categories
-
-| Validation               | Description                            |
-| ------------------------ | -------------------------------------- |
-| Deliverable Validation   | Beklenen dosyaların oluşturulması      |
-| Record Count Validation  | İşlem sayılarının doğrulanması         |
-| Calculation Accuracy     | Hesaplamaların doğrulanması            |
-| Business Rule Validation | İş kurallarının doğru uygulanması      |
-| Exception Validation     | Geçersiz kayıtların doğru raporlanması |
-| Source File Integrity    | Kaynak dosyaların korunması            |
-| Ground Truth Comparison  | Referans sonuçlarla karşılaştırma      |
-
-AI Agent'ın Self-Validation ve farklı araçlarla Cross-Validation işlemleri Independent Validation değildir. Eğitmen fiziksel dosyaları, manuel/Excel hesaplarını ve referansları ayrı değerlendirir; bağımsız önce/sonra SHA-256 kanıtı yoksa Source File Integrity Not Verified kalır. Sayısal doğruluk, yönetim yorumlarının doğruluğunu garanti etmez.
-
----
-
-## 16. Security Considerations
-
-Modül kapsamında aşağıdaki güvenlik prensipleri uygulanacaktır:
-
-- Yalnızca Synthetic Data kullanılacaktır.
-- Gerçek müşteri verileri paylaşılmayacaktır.
-- Kaynak dosyalar değiştirilmeyecektir.
-- Çıktılar ayrı bir output klasöründe oluşturulacaktır.
-- Riskli işlemler kullanıcı tarafından değerlendirilecektir.
-- Bypass Permissions kullanılmayacaktır.
-- Gereksiz paket kurulumu yapılmayacaktır.
-- Yetkisiz harici sistem erişimleri gerçekleştirilmeyecektir.
-- Ground Truth dosyaları ve cevap içeren README çalışma klasörü dışında tutulacaktır.
-- Plan incelenmeden Manual uygulamaya geçilmeyecek; kapsam dışı erişim, Computer Use, browser integration, Remote Control ve gereksiz MCP kullanılmayacaktır.
-- AI-generated sonuçlar bağımsız olarak doğrulanacaktır.
-
-Working Directory ve Prompt içerisindeki kısıtlamalar tek başına teknik güvenlik sınırı oluşturmaz.
-
-Detaylı güvenlik prensipleri için [Security Guidelines](../../docs/security-guidelines.md) dokümanını inceleyebilirsiniz.
-
----
-
-## 17. Module Scope
+## 7. Scope & Next Module
 
 Bu modül Claude Code ve Agentic AI Fundamentals konularına odaklanmaktadır.
 
@@ -517,64 +361,9 @@ Aşağıdaki konular sonraki modüllerde detaylı olarak ele alınacaktır.
 
 Ancak katılımcıların bu kavramlara önceden hâkim olması beklenmemektedir.
 
----
+[Module 02 — Claude Code Environments & Workspace Management](../module-02/README.md): Desktop, CLI, Web, File System, Working Directory, Local Workspace ve Session Management.
 
-## 18. Learning Outcomes
-
-Modül sonunda katılımcıların aşağıdaki yetkinlikleri kazanması hedeflenmektedir.
-
-| ID    | Learning Outcome                                                    |
-| ----- | ------------------------------------------------------------------- |
-| LO-01 | Generative AI ve LLM kavramlarını açıklayabilme                     |
-| LO-02 | Traditional Chatbot ve AI Agent arasındaki farkları açıklayabilme   |
-| LO-03 | Claude Chat ve Claude Code çalışma yaklaşımlarını karşılaştırabilme |
-| LO-04 | Claude Code Functional Architecture bileşenlerini tanımlayabilme    |
-| LO-05 | Agentic Workflow çalışma mantığını açıklayabilme                    |
-| LO-06 | Agentic Loop bileşenlerini tanımlayabilme                           |
-| LO-07 | Tool Calling işlemlerinin amacını açıklayabilme                     |
-| LO-08 | Human-in-the-Loop yaklaşımının önemini açıklayabilme                |
-| LO-09 | Claude Code için uygun iş senaryolarını belirleyebilme              |
-| LO-10 | Agentic AI risklerini ve sınırlamalarını tanımlayabilme             |
-| LO-11 | Output Validation gereksinimini açıklayabilme                       |
-
----
-
-## 19. Module Completion Checklist
-
-### Conceptual Understanding
-
-- [ ] Generative AI kavramını anladım.
-- [ ] LLM kavramını anladım.
-- [ ] Traditional Chatbot ve AI Agent arasındaki farkı açıklayabiliyorum.
-- [ ] Claude Chat ve Claude Code arasındaki temel çalışma farklarını anladım.
-- [ ] Functional Architecture bileşenlerini tanımlayabiliyorum.
-
-### Agentic AI Concepts
-
-- [ ] Agentic Workflow kavramını anladım.
-- [ ] Agentic Loop çalışma mantığını anladım.
-- [ ] Tool Calling işlemlerinin amacını anladım.
-- [ ] Human-in-the-Loop yaklaşımının önemini anladım.
-
-### Live Demo
-
-- [ ] Claude Chat analiz sürecini gözlemledim.
-- [ ] Claude Code Workspace kullanımını gözlemledim.
-- [ ] Agentic Workflow işlemlerini gözlemledim.
-- [ ] Tool Calling işlemlerini gözlemledim.
-- [ ] Üretilen çıktı dosyalarını inceledim.
-- [ ] Output Validation sürecini gözlemledim.
-
-### Security Awareness
-
-- [ ] Local Execution ve Local Inference arasındaki farkı anladım.
-- [ ] Hassas verilerin paylaşılmaması gerektiğini biliyorum.
-- [ ] Riskli işlemlerde kullanıcı onayının önemini anladım.
-- [ ] AI-generated sonuçların bağımsız olarak doğrulanması gerektiğini biliyorum.
-
----
-
-## 20. Key Takeaways
+## 8. Key Takeaways
 
 - AI Agent sistemleri yalnızca içerik üretmekle kalmayabilir; mevcut araçları kullanarak iş görevlerini gerçekleştirebilir.
 - Claude Code, Model, Context, Tools, Permissions ve Workspace bileşenleri üzerinden görev gerçekleştirir.
@@ -585,33 +374,7 @@ Modül sonunda katılımcıların aşağıdaki yetkinlikleri kazanması hedeflen
 - Başarılı Tool Execution, doğru iş sonucunu garanti etmez.
 - Output Validation, Agentic AI kullanımının temel bileşenlerinden biridir.
 
----
-
-## 21. Module Readiness
-
-| Component           | Status         |
-| ------------------- | -------------- |
-| Module Overview     | Prepared       |
-| Learning Objectives | Prepared       |
-| Module Presentation | Desktop revision completed locally — live PowerPoint validation pending; not in repository |
-| Demo Documentation  | Desktop revision completed |
-| Synthetic Dataset   | Prepared        |
-| Demo Prompts        | Desktop revision completed — clean run pending |
-| Desktop Acceptance Criteria | AC-01–AC-25 defined; validation pending |
-| Expected Outputs    | Prepared        |
-| Desktop PoC | Completed with Findings |
-| Separate Claude Chat comparison | Not Run |
-| Clean Workspace Live Demo | Not Run |
-| Final Output Validation | Not Run (revised workflow) |
-| Security Validation | Not Verified / clean run pending |
-| Runtime portability / regression tests | Not Run |
-| Release Readiness   | In Development |
-
-2026-12-08 Desktop PoC'de kullanıcı planı onayladı ve iki çıktı üretildiği raporlandı; bildirilen sayısal değerler referansla eşleşti. Ancak repository kökü kullanıldı, ayrı Chat karşılaştırması yapılmadı, bağımsız Hash baseline/son değer ve referans erişimi doğrulanmadı. Python-free ortam ve satır bazlı sayım Edge Cases test edilmedi. Bu nedenle revize edilmiş clean run ve zorunlu AC-01–AC-25 tamamlanmadan Ready for Training verilmez. Sunumun yerel revizyonu tamamlandı; PowerPoint uygulamasında canlı sunum doğrulaması ve eğitim provası bekliyor. Sunum repository içinde dağıtılmamaktadır. Ayrıntılar: [Architecture Decisions](../../docs/decisions.md).
-
----
-
-## 22. Related Resources
+## 9. Related Resources
 
 ### Repository Documentation
 
@@ -631,11 +394,3 @@ Modül sonunda katılımcıların aşağıdaki yetkinlikleri kazanması hedeflen
 - [Claude Code Permissions](https://code.claude.com/docs/en/permissions)
 - [Claude](https://claude.ai/)
 - [Anthropic](https://www.anthropic.com/)
-
----
-
-## 23. Next Module
-
-**Module 02 — Claude Code Environments & Workspace Management**
-
-Bir sonraki modülde Desktop, CLI ve Web farkları, File Explorer, File System, Working Directory, Local Workspace ve Session Management uygulamalı ele alınacaktır. Terminal farkındalık seviyesindedir; katılımcılar komut yazmaz.

@@ -1,4 +1,3 @@
-
 # Demo 01 — Sales Performance Reporting
 
 > Module 01 — Claude Code & Agentic AI Fundamentals
@@ -7,7 +6,7 @@
 
 **Execution baseline:** Desktop-First, CLI-Supported, Local-First. Katılımcılar Terminal veya Git komutu yazmaz; eğitmen gerektiğinde teknik doğrulama için CLI kullanabilir.
 
-## 1. Demo Overview
+## 1. Demo Overview & Business Scenario
 
 Bu Live Demo, aynı iş probleminin Claude Chat ve Claude Code kullanılarak iki farklı çalışma yaklaşımı ile çözülmesini göstermek amacıyla hazırlanmıştır.
 
@@ -17,24 +16,17 @@ Temel amaç, Claude Chat ve Claude Code arasında bir ürün üstünlüğü değ
 
 Amaç, Conversational Interaction ve Agentic Workflow arasındaki çalışma farklılıklarını gerçekçi bir iş senaryosu üzerinden göstermektir.
 
-| Property              | Description              |
-| --------------------- | ------------------------ |
-| Module                | Module 01                |
-| Demo                  | Demo 01                  |
-| Demo Type             | Instructor-led Live Demo |
-| Business Domain       | Sales & Operations       |
-| Difficulty            | Beginner                 |
-| Input Format          | CSV                      |
-| Output Formats        | CSV, Markdown            |
-| Programming Knowledge | Not Required             |
-| External Dependencies | Not Required             |
-| Status                | In Development           |
+Instructor-led, Beginner, Sales & Operations; programlama gerektirmez. CSV kaynak, CSV ve Markdown çıktı kullanılır. Status: In Development.
 
----
+Bir şirketin satış departmanı İstanbul, Ankara ve İzmir bölgelerinden gelen satış kayıtlarını düzenli olarak analiz etmektedir.
 
-## 2. Learning Objectives
+Satış kayıtları merkezi bir CSV dosyasında saklanmaktadır.
 
-Bu demo kapsamında katılımcıların aşağıdaki kavramları uygulamalı olarak gözlemlemesi hedeflenmektedir.
+Satış yöneticileri, bölgesel satış performansını değerlendirmek ve veri kalitesi problemlerini belirlemek amacıyla düzenli yönetim raporlarına ihtiyaç duymaktadır.
+
+Manuel süreç: veri inceleme → geçerli/geçersiz kayıt ayrımı → toplam ve bölgesel satış hesaplama → raporlama → insan kontrolü. Tekrar eden iş, hesaplama hatası, eksik kayıt, standart dışı rapor ve kişiye bağımlılık riskleri bulunur.
+
+### Learning Objectives
 
 | ID     | Learning Objective                                                |
 | ------ | ----------------------------------------------------------------- |
@@ -51,64 +43,7 @@ Bu demo kapsamında katılımcıların aşağıdaki kavramları uygulamalı olar
 
 Bu demo kapsamında katılımcıların programlama dili kullanması veya Claude Code tarafından oluşturulan kodları satır satır incelemesi beklenmemektedir.
 
----
-
-## 3. Business Scenario
-
-### 3.1. Business Context
-
-Bir şirketin satış departmanı İstanbul, Ankara ve İzmir bölgelerinden gelen satış kayıtlarını düzenli olarak analiz etmektedir.
-
-Satış kayıtları merkezi bir CSV dosyasında saklanmaktadır.
-
-Satış yöneticileri, bölgesel satış performansını değerlendirmek ve veri kalitesi problemlerini belirlemek amacıyla düzenli yönetim raporlarına ihtiyaç duymaktadır.
-
-### 3.2. Current Business Process
-
-Mevcut iş sürecinde satış analisti aşağıdaki işlemleri manuel olarak gerçekleştirmektedir:
-
-1. Satış dosyasını açar.
-2. İşlem kayıtlarını inceler.
-3. Eksik veya hatalı kayıtları belirler.
-4. Geçerli satış kayıtlarını ayırır.
-5. Toplam satış tutarını hesaplar.
-6. Bölgesel satış toplamlarını hesaplar.
-7. Yönetim raporunu hazırlar.
-8. Hesaplama sonuçlarını kontrol eder.
-
-```mermaid
-flowchart TD
-    A[Sales Dataset] --> B[Manual Data Inspection]
-    B --> C[Data Quality Analysis]
-    C --> D[Valid Record Identification]
-    D --> E[Sales Calculation]
-    E --> F[Report Preparation]
-    F --> G[Human Review]
-```
-
-### 3.3. Business Problems
-
-Mevcut manuel süreç aşağıdaki problemlere neden olabilir:
-
-- Tekrar eden manuel işlemler
-- Hesaplama hataları
-- Eksik kayıtların gözden kaçırılması
-- Geçersiz kayıtların hesaplamalara dahil edilmesi
-- Standart olmayan rapor formatları
-- Rapor hazırlama süresinin uzaması
-- İş süreçlerinin kişilere bağımlı hale gelmesi
-
-### 3.4. Proposed Solution
-
-Claude Chat ve Claude Code kullanılarak satış verilerinin analiz edilmesi ve iş gereksinimlerine uygun sonuçların üretilmesi hedeflenmektedir.
-
-Claude Code yaklaşımında AI Agent, Workspace içerisindeki kaynak dosyayı inceleyecek, çalışma planı oluşturacak, yetkili Tool işlemlerini gerçekleştirecek ve çıktı dosyalarını hazırlayacaktır.
-
-Üretilen sonuçlar kullanıcı tarafından bağımsız olarak doğrulanacaktır.
-
----
-
-## 4. Prerequisites
+## 2. Prerequisites & Execution Workspace
 
 | Component | Requirement |
 | --- | --- |
@@ -124,9 +59,7 @@ Claude Code yaklaşımında AI Agent, Workspace içerisindeki kaynak dosyayı in
 
 [Setup Guide](../../../docs/setup-guide.md) ve [Architecture Decisions](../../../docs/decisions.md) temel referanstır. Araç eksikse izinsiz paket/yazılım kurulumu yapılmaz; eğitmen doğrulanmış alternatif belirler.
 
----
-
-## 5. Repository Structure
+### Repository Directory
 
 Demo materyalleri repository içerisinde aşağıdaki arşiv yapısında tutulacaktır; Agent bu klasörde çalıştırılmaz.
 
@@ -143,35 +76,7 @@ demo-01/
     └── quality_report.md
 ```
 
-### Directory Responsibilities
-
-| Component  | Responsibility                                 |
-| ---------- | ---------------------------------------------- |
-| README.md  | İş senaryosu ve uygulama talimatları           |
-| prompts.md | Claude Chat ve Claude Code görev talimatları   |
-| input/     | Sentetik kaynak veri seti                      |
-| output/    | Demo sırasında oluşturulan çalışma çıktıları   |
-| expected/  | Bağımsız olarak doğrulanmış referans sonuçları |
-| .gitkeep   | Boş output klasörünün Git içerisinde korunması |
-
----
-
-## 6. Execution Workspace
-
-Demo materyallerinin saklandığı Repository Directory ile Claude Code tarafından kullanılan Execution Workspace birbirinden ayrılacaktır.
-
-### Repository Directory
-
-```text
-modules/module-01/demo-01/
-├── README.md
-├── prompts.md
-├── input/
-├── output/
-└── expected/
-```
-
-### Execution Workspace
+### Clean Execution Workspace
 
 ```text
 module-01-live-demo/
@@ -199,17 +104,9 @@ Ayrı Workspace kullanımı tek başına teknik erişim kontrolü sağlamaz.
 
 Referanslar seçili Workspace dışında tutulur, teknik izinler ayrıca değerlendirilir; public repository ve harici erişim riskleri gözden geçirilir. Prompt yasağı tek başına erişim engeli değildir.
 
----
+Repository içindeki output/.gitkeep yalnızca arşiv yapısını korur; üretilen çalışma çıktıları Version Control dışında tutulur. Önceki çıktıların silinmesi gerekmez; her çalışmada temiz Workspace ve yeni Chat/Code oturumları kullanılır.
 
-## 7. Input Dataset
-
-### 7.1. Source File
-
-```text
-input/sales.csv
-```
-
-### 7.2. Dataset Specifications
+## 3. Input Dataset & Data Quality
 
 | Property              | Value                   |
 | --------------------- | ----------------------- |
@@ -234,45 +131,6 @@ Veri seti herhangi bir gerçek müşteri veya şirketin finansal kayıtlarını 
 | product        | String    | Satışı gerçekleştirilen ürün             | Laptop   |
 | sales_amount   | Numeric   | Satış işleminin TRY cinsinden tutarı     | 1200     |
 
-### 7.4. Sample Records
-
-```csv
-transaction_id,region,product,sales_amount
-TRX-001,Istanbul,Laptop,1200
-TRX-002,Ankara,Monitor,900
-TRX-003,Izmir,Keyboard,700
-```
-
-Yukarıdaki kayıtlar kaynak veri setinin örnek bölümünü temsil etmektedir.
-
-Demo sırasında input/sales.csv dosyasının tamamı kullanılacaktır.
-
----
-
-## 8. Data Quality Problems
-
-Veri seti içerisinde iki kontrollü Data Quality problemi bulunmaktadır.
-
-### 8.1. Missing Value
-
-Bir satış işleminde Region bilgisi eksiktir.
-
-```csv
-TRX-009,,Keyboard,400
-```
-
-Bu işlem, bölgesel satış analizine dahil edilemez.
-
-### 8.2. Invalid Value
-
-Bir satış işleminde Sales Amount değeri negatiftir.
-
-```csv
-TRX-010,Izmir,Mouse,-250
-```
-
-Bu iş senaryosunda negatif satış tutarları geçersiz kabul edilmektedir.
-
 | Transaction ID | Problem Type  | Affected Field |
 | -------------- | ------------- | -------------- |
 | TRX-009        | Missing Value | region         |
@@ -282,11 +140,7 @@ Gerçek iş sistemlerinde negatif satış tutarları iade veya iptal işlemlerin
 
 Ancak bu demo yalnızca pozitif satış işlemlerini kapsamaktadır. İade ve iptal işlemleri kapsam dışındadır.
 
----
-
-## 9. Business Requirements
-
-Business Requirements, AI Agent tarafından gerçekleştirilmesi beklenen iş görevlerini tanımlar.
+## 4. Business Requirements & Rules
 
 | ID    | Business Requirement                             |
 | ----- | ------------------------------------------------ |
@@ -302,12 +156,6 @@ Business Requirements, AI Agent tarafından gerçekleştirilmesi beklenen iş g�
 | BR-10 | Data Quality Report oluşturmak.                  |
 | BR-11 | Hesaplama sonuçlarını doğrulamak.                |
 | BR-12 | Kaynak dosyanın bütünlüğünü korumak.             |
-
----
-
-## 10. Business Rules
-
-Business Rules, satış kayıtlarının nasıl değerlendirileceğini belirlemektedir.
 
 ### RULE-01 — Region Validation
 
@@ -357,37 +205,34 @@ Bütün satış tutarları TRY cinsinden değerlendirilmelidir.
 
 Currency Conversion uygulanmamalıdır.
 
-### Business Rule Workflow
-
-```mermaid
-flowchart TD
-    A[Sales Transaction] --> B{All rules evaluated per row?}
-    B --> C{Any rule violation?}
-    C -->|Yes| E[Invalid Record - all reasons]
-    C -->|No| D[Valid Record]
-    D --> F[Sales Calculations]
-    E --> G[Data Quality Report]
-```
-
 Duplicate Detection, Return Processing, Currency Conversion ve ileri seviye Data Cleaning işlemleri bu demo kapsamında değildir.
 
----
+## 5. Security Considerations
 
-## 11. Demo Execution Strategy
+| ID      | Security Requirement                                       |
+| ------- | ---------------------------------------------------------- |
+| SEC-D01 | Yalnızca Synthetic Data kullanılmalıdır.                   |
+| SEC-D02 | Gerçek müşteri verileri kullanılmamalıdır.                 |
+| SEC-D03 | Kaynak dosyalar değiştirilmemelidir.                       |
+| SEC-D04 | Çıktılar output klasöründe oluşturulmalıdır.               |
+| SEC-D05 | Ground Truth dosyaları analiz için kullanılmamalıdır.      |
+| SEC-D06 | Gereksiz paket kurulumu yapılmamalıdır.                    |
+| SEC-D07 | Yetkisiz harici sistem bağlantısı kurulmamalıdır.          |
+| SEC-D08 | Bypass Permissions kullanılmamalıdır.                      |
+| SEC-D09 | Gereksiz Administrator yetkileri kullanılmamalıdır.        |
+| SEC-D10 | Riskli işlemler kullanıcı tarafından değerlendirilmelidir. |
+| SEC-D11 | AI-generated sonuçlar bağımsız olarak doğrulanmalıdır.     |
+| SEC-D12 | Credentials bilgileri paylaşılmamalıdır.                   |
 
-Demo üç temel aşamada gerçekleştirilecektir.
+Claude model hizmetiyle gerçekleştirilen normal iletişim, demonun çalışması için gereklidir.
 
-```mermaid
-flowchart TD
-    A[Source Dataset] --> B[Stage 01 - Claude Chat]
-    A --> C[Stage 02 - Claude Code]
-    B --> D[Conversational Analysis]
-    C --> E[Agentic Workflow]
-    E --> F[Generated Files]
-    D --> G[Stage 03 - Independent Validation]
-    F --> G
-    G --> H[Workflow Comparison]
-```
+Harici sistem erişimi kısıtlaması, görev için gereksiz Web, MCP, API ve diğer sistem bağlantılarını ifade etmektedir.
+
+Working Directory, Plan Mode ve Prompt Constraints tek başına tam bir güvenlik sınırı oluşturmaz. Manual Mode her işlemin ayrıca onaylanacağını garanti etmez. Gereksiz Computer Use, browser integration, Remote Control, MCP ve ek klasör izinleri kullanılmaz.
+
+Detaylı güvenlik prensipleri için [Security Guidelines](../../../docs/security-guidelines.md) dokümanı incelenmelidir.
+
+## 6. Execution Workflow
 
 | Stage    | Environment        | Focus                      |
 | -------- | ------------------ | -------------------------- |
@@ -401,32 +246,14 @@ Claude Chat ve Claude Code için görev talimatları, ilgili çalışma ortamın
 
 Bu çalışma kontrollü bir model performans Benchmark çalışması değildir.
 
----
+### Preparation
 
-## 12. Pre-Demo Preparation
+1. Claude Desktop Code, Local Session, model ve Permission Mode erişimini doğrulayın; sürüm, OS ve Runtime bilgilerini kaydedin.
+2. File Explorer ile repository dışında temiz Workspace hazırlayın; yalnızca input/sales.csv dosyasını kopyalayın, output/ boş olsun. Kaynak uzantısı, başlık ve satır yapısını kontrol edin; yeniden kaydetmeyin. Repository kökü veya Git Worktree kullanmayın.
+3. Referansları, önceki çıktıları, README ve prompts.md dosyasını Workspace dışında tutun; kullanıcı/proje ayarları ve harici bağlantıları kontrol edin.
+4. Bağımsız kaynak Hash baseline alın. Eşit değilse nedeni çözmeden devam etmeyin.
 
-### Step 01 — Prepare Desktop
-
-Claude Desktop açılır, Code sekmesi ve Local Session erişimi doğrulanır. Model ve Permission Mode seçenekleri kontrol edilir. Eğitmen sürüm, OS, hesap erişimi ve gerekli Runtime bilgisini kaydeder. Katılımcı Terminal açmaz.
-
-### Step 02 — Create a Clean Local Workspace
-
-File Explorer ile repository dışında yeni, boş bir çalışma klasörü oluşturun. Örnek:
-
-```text
-Claude-Code-Training/module-01/demo-01/
-  input/
-    sales.csv
-  output/
-```
-
-Repository'deki `modules/module-01/demo-01/input/sales.csv` dosyasını File Explorer ile yeni input klasörüne kopyalayın. Dosya uzantısını kontrol edin. output boş olmalıdır. Referans dosyalarını, README, prompts ve önceki sonuçları kopyalamayın. Git Worktree veya repository kökü seçmeyin.
-
-### Step 03 — Verify Source and Scope
-
-Dosyayı Notepad veya Excel CSV Import ile inceleyin; başlık ve satır yapısını kontrol edin. Kaynağı yeniden kaydetmeyin. Repository'deki referans materyalleri yalnızca eğitmen incelemesi için ayrı tutun. Kullanıcı/proje ayarlarını ve gereksiz harici bağlantıları gözden geçirin.
-
-### Step 04 — Independent Source Hash Baseline
+#### Independent Source Hash Baseline
 
 Eğitmen çalıştırma öncesinde arşivdeki orijinal ve çalışma kopyasının SHA-256 değerlerini bağımsız alır. File Explorer üzerinden dosya yollarını doğrular. Aynı içeriğe sahip kopyalar byte düzeyinde aynıysa Hash eşit olmalıdır; LF/CRLF farkı varsa byte farkı araştırılır, kaynak sırf Hash eşitlemek için değiştirilmez.
 
@@ -441,146 +268,53 @@ $originalHash -eq $beforeHash
 
 Eğitmen iki Hash değerini ve başlangıç dosya listesini kaydeder, aynı PowerShell oturumunu son kontrole kadar korur. Eşitlik sağlanamazsa neden çözülmeden devam edilmez. Katılımcılar komut yazmak zorunda değildir. Bağımsız Hash baseline yoksa ilgili kontrol Not Verified kalır.
 
----
+### Stage 01 — Claude Chat
 
-## 13. Stage 01 — Claude Chat
+1. Claude Desktop Chat sekmesinde yeni Conversation açın; Code veya Cowork kullanmayın. Mümkünse Code ile aynı modeli seçin, fark varsa kaydedin. Web Chat yalnızca eşdeğer alternatif olabilir.
+2. Yalnızca input/sales.csv yükleyin; Ground Truth veya Expected Outputs yüklemeyin.
+3. [Prompt 01 — Claude Chat Sales Analysis](prompts.md) gönderin. İşlem sayıları, bölgesel toplamlar, istisnalar ve yönetim değerlendirmesini inceleyin.
+4. Prompt, Context, Model ve Output ilişkisini gözlemleyin. Sayısal sonuçları ve yönetim yorumlarını ayrı değerlendirin; desteklenmeyen fiyat, kayıp ve nedensellik iddialarını işaretleyin. Yerel dosya oluşturma zorunlu değildir. Chat cevabını Code'a taşımayın.
 
-### Objective
+### Stage 02 — Claude Desktop Code (Local)
 
-Claude Chat kullanılarak doğal dil tabanlı veri analizi gerçekleştirilmesi ve temel Generative AI bileşenlerinin gözlemlenmesi.
+1. Code > yeni Local Session > temiz Project Folder > erişilebilir model > Plan Mode. Git Worktree, SSH, Cloud veya repository kökü kullanılmaz. Workspace Trust uyarısını inceleyin.
+2. File Explorer ve Session ayrıntılarıyla input/sales.csv ve boş output/ alanını doğrulayın. Memory, Hooks, kalıcı talimatlar ve bağlantıları kontrol edin.
+3. [Prompt 02 — Claude Code Sales Analysis and Planning](prompts.md) gönderin. Kaynak yoksa başka dizinde aramadan durulmalıdır. Tool Calls ve Permission Requests kapsamını gözlemleyin; Plan sırasında iş çıktısı veya kaynak değişikliği olmamalıdır (dahili plan kayıtları hariç).
+4. Planı iş kuralları, satır bazlı sayım, çıktı sözleşmesi, kurulu araçlar, güvenlik kapsamı ve bağımsız doğrulama açısından inceleyin. Hatalı planı onaylamayın; Runtime eksikse durun. Python 3.10 PoC'de kullanılmıştır, her cihazda mevcut varsayılmaz.
+5. Uygun planı Manual uygulama yoluyla açıkça onaylayın. Uygulama otomatik başladıysa Prompt 03 tekrar gönderilmez; başlamadıysa aynı Session'da Manual modunu doğrulayarak [Prompt 03](prompts.md) gönderin. Bypass Permissions, Auto ve Accept edits kullanılmaz. Onay sınırsız yetki değildir; beklenmeyen işlemde Stop ile durdurun.
+6. Tool Execution, hata/retry ve Agentic Loop davranışını gözlemleyin. Katılımcı Terminal veya Git komutu yazmaz. Belirli Tool Call sırası zorunlu değildir.
+7. Execution Report ve File Explorer ile beklenen iki fiziksel dosyayı kontrol edin. Agent'ın doğrulama iddiaları bağımsız kanıt değildir.
 
-### Step 01 — Open Claude Chat
+### Stage 03 — Independent Output Validation
 
-Claude Desktop uygulamasında **Chat** sekmesine geçin ve yeni Conversation başlatın. Code veya Cowork sekmesini kullanmayın. Mümkünse Stage 02 ile aynı model sürümünü seçin; farklıysa kaydedin. Web Chat yalnızca eşdeğer alternatif olarak kullanılabilir.
+1. Execution tamamlandığında Session kayıtlarını, Tool/Permission kanıtlarını ve önce/sonra dosya listelerini inceleyin; gerekirse oturumu kapatın. .gitignore kapsamındaki dosyalar normal git status çıktısında görünmeyebilir.
+2. output/ altında iki beklenen, boş olmayan ve okunabilir dosyayı kontrol edin. Ek dosya veya kapsam dışı değişiklik bulgularını kaydedin.
+3. Excel > Data (Veri) > From Text/CSV (Metinden/CSV'den) ile UTF-8 ve virgül ayırıcı kullanın. CSV başlığı, sütunları, bölge başına tek satır ve sayı biçimini inceleyin; yeniden kaydetmeyin. Kaynağı ayrı Excel alanında filtre, SUM/SUMIF veya PivotTable ile bağımsız hesaplayın.
+4. Markdown raporunun zorunlu alanlarını, tüm istisna nedenlerini ve reconciliation sonuçlarını kontrol edin. Ayrı arşivdeki Ground Truth ile Chat ve Code sonuçlarını karşılaştırın; semantik eşdeğerlik yeterlidir, sayı ve zorunlu alanlar doğru olmalıdır. Yönetim yorumlarının veriyle desteklendiğini kontrol edin.
+5. Aşağıdaki Hash kontrolünü yapın. AC ve TC sonuçlarını gerçek kanıtlarla kaydedin; erişim kanıtı eksikse Not Verified. Hata varsa Feedback Loop uygulayın.
 
-### Step 02 — Upload the Source Dataset
+#### Independent Source Integrity
 
-Execution Workspace içerisindeki aşağıdaki dosyayı Claude Chat ortamına yükleyin.
+Eğitmen Preparation bölümündeki aynı PowerShell oturumunda aşağıdaki son kontrolü yapabilir; katılımcı komut yazmaz.
 
-```text
-input/sales.csv
+```powershell
+$afterHash = (Get-FileHash -LiteralPath ".\input\sales.csv" -Algorithm SHA256).Hash
+$finalOriginalHash = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash
+$beforeHash -eq $afterHash
+$originalHash -eq $finalOriginalHash
 ```
 
-Ground Truth veya Expected Output dosyaları yüklenmemelidir.
+İki kontrolün de True olması beklenir. Gerçek Hash değerleri ve dosya listeleri kaydedilir. Eşitlik iki kontrol noktasındaki içeriğin aynı olduğunu destekler; geçici değişiklik, erişim veya veri aktarımı olmadığını ispatlamaz. Başlangıç ve son ölçüm yoksa AC-14 Not Verified olarak kalır.
 
-### Step 03 — Execute the Analysis Prompt
+### Workflow Comparison
 
-[prompts.md](prompts.md) dosyası içerisindeki aşağıdaki Prompt kullanılacaktır.
+[Module 01 — Claude Chat vs. Claude Code](../README.md#claude-chat-vs-claude-code) kavramsal karşılaştırmasını gerçek oturum gözlemleriyle değerlendirin: Execution Environment, Workspace Access, Tool Calling, Permission Management, Agentic Workflow, Human-in-the-Loop ve Local Deliverable Management. Chat de mevcut özelliklere bağlı olarak kod çalıştırabilir ve dosya oluşturabilir. Her iki ortamda Output Validation gereklidir.
 
-```text
-Prompt 01 — Claude Chat Sales Analysis
-```
+## 7. Expected Deliverables & Ground Truth
 
-Prompt kapsamında Claude Chat'ten:
+### Sales Summary
 
-- İşlem sayılarını hesaplaması,
-- geçerli ve geçersiz kayıtları belirlemesi,
-- toplam satış tutarını hesaplaması,
-- bölgesel satış toplamlarını hesaplaması,
-- Data Quality problemlerini raporlaması,
-- kısa bir yönetim değerlendirmesi hazırlaması
-
-istenecektir.
-
-### Step 04 — Examine the Response
-
-Claude Chat tarafından oluşturulan sonuçları inceleyin.
-
-| Component | Observation                                 |
-| --------- | ------------------------------------------- |
-| Input     | Kullanıcı tarafından yüklenen CSV dosyası   |
-| Prompt    | Kullanıcı tarafından verilen görev talimatı |
-| Context   | Kaynak veriler ve Business Rules            |
-| Model     | Görevi değerlendiren Claude modeli          |
-| Output    | Analiz sonuçları ve açıklamalar             |
-
-Claude Chat tarafından kullanılan Tool özellikleri hesap erişimine ve mevcut ürün özelliklerine bağlı olabilir.
-
-### Step 05 — Instructor Discussion
-
-Katılımcılarla aşağıdaki sorular değerlendirilmelidir:
-
-1. Claude hangi bilgileri kullandı?
-2. Business Rules doğru anlaşıldı mı?
-3. Geçersiz kayıtlar doğru şekilde belirlendi mi?
-4. Hesaplama sonuçlarının doğruluğundan nasıl emin olabiliriz?
-5. Aynı işlem her hafta tekrar edilecek olursa nasıl bir yaklaşım kullanılabilir?
-
-### Stage 01 Expected Behaviour
-
-- Kaynak CSV dosyası analiz edilmelidir.
-- Geçerli ve geçersiz kayıtlar belirlenmelidir.
-- Bölgesel satış sonuçları hesaplanmalıdır.
-- Veri kalitesi problemleri açıklanmalıdır.
-- Sonuçlar kullanıcı tarafından anlaşılabilir şekilde sunulmalıdır.
-
-Bu aşamada yerel output klasöründe dosya oluşturulması zorunlu değildir. Sayısal sonuçları ve yönetim yorumlarını ayrı değerlendirin; desteklenmeyen fiyat, finansal kayıp veya nedensellik çıkarımlarını işaretleyin. Chat cevabını veya Ground Truth'u Code oturumuna taşımayın.
-
----
-
-## 14. Stage 02 — Claude Desktop Code (Local)
-
-### Objective
-
-Doğal dil ile Context Gathering, Task Planning, Human Approval, Tool Calling ve Local File Generation gözlemlemek.
-
-### Step 01 — Start a New Local Session
-
-Claude Desktop > Code sekmesine geçin. Yeni Session, Local Environment, temiz demo-01 Project Folder, erişilebilir model ve Plan Mode seçin. Git Worktree, SSH, Cloud veya repository kökü kullanılmaz. Workspace Trust uyarısı varsa önce klasör ve yapılandırmayı inceleyin.
-
-### Step 02 — Verify Session
-
-File Explorer ve Desktop Session ayrıntılarıyla seçilen klasörü, input/sales.csv dosyasını ve boş output alanını doğrulayın. Chat cevabı, referans dosyaları ve önceki oturum içeriği verilmez. Kalıcı talimatlar, Memory, Hooks ve bağlantıların etkisi kontrol edilir.
-
-### Step 03 — Execute the Planning Prompt
-
-[prompts.md](prompts.md) içerisinden yalnızca **Prompt 02 — Claude Code Sales Analysis and Planning** metnini kopyalayın. Plan Mode'da gönderin. Kaynak yoksa Agent durmalı; başka dizinlerde aramamalıdır.
-
-### Step 04 — Observe Context Gathering
-
-Agent'ın kaynak dosyayı, sütunları ve kuralları incelemesini gözlemleyin. Tool Calls ve Permission Requests görünüyorsa kapsamlarını değerlendirin. Plan aşamasında iş çıktıları üretilmemeli veya kaynak değiştirilmemelidir; ürünün dahili planlama dosyaları farklıdır.
-
-### Step 05 — Review the Plan
-
-- Doğru temiz Workspace ve yalnızca input/sales.csv.
-- Her veri satırı için bütün ihlaller değerlendirilir; invalid count ID bazında değildir.
-- Boş, sayısal olmayan, sıfır, negatif ve sonlu olmayan tutarlar geçersiz.
-- CSV şeması, Markdown raporu ve output yolları doğru.
-- Mevcut Shell ile uyumlu, kurulu araçlar; yeni paket veya harici erişim yok.
-- Agent Self/Cross-Validation ile eğitmen Independent Validation ayrılmış.
-- Kaynak korunuyor, başlangıç ve son dosya listesi/Hash kontrolü planlanıyor.
-
-Plan hatalıysa revizyon isteyin; onay vermeyin. Araç eksikse durun. Python 3.10 PoC'de kullanılmıştır, her cihazda mevcut varsayılmaz.
-
-### Step 06 — Human Approval & Manual Execution
-
-Uygun planı Desktop arayüzünde Manual uygulama yoluyla onaylayın. Uygulama otomatik başladıysa Prompt 03 tekrar gönderilmez. Başlamadıysa aynı Session içinde Manual modunu doğrulayıp [Prompt 03](prompts.md) metnini gönderin.
-
-Onay bütün işlemleri sınırsız yetkilendirme değildir. Yeni veya kapsam dışı işlemler, üzerine yazma, silme, paket kurulumu ve harici erişim isteklerini inceleyin. Bypass permissions, Auto ve Accept edits temel demo akışında kullanılmaz. Beklenmeyen işlemde Stop ile durdurun.
-
-### Step 07 — Observe Tool Execution
-
-Agent, hesaplama ve dosya işlemlerinde uygun mevcut araçları kullanabilir; katılımcı kod veya Terminal komutu yazmaz. İşlem sonuçlarını, izinleri ve varsa hata/retry davranışını gözlemleyin. Python ve PowerShell kullanan ilk PoC bir uygulama örneğidir; belirli Tool Call sırası zorunlu değildir.
-
-### Step 08 — Inspect Generated Deliverables
-
-Agent'ın Execution Report'unda oluşturulan dosyaları, doğrulama iddialarını ve tamamlanamayan işlemleri inceleyin. File Explorer ile output/sales_summary.csv ve output/quality_report.md varlığını kontrol edin. Bir sonraki aşamada fiziksel içerik bağımsız doğrulanır.
-
----
-
-## 15. Expected Deliverables
-
-### 15.1. Sales Summary
-
-File Location:
-
-```text
-output/sales_summary.csv
-```
-
-Dosya, her bölge için geçerli işlem sayısını ve toplam satış tutarını içermelidir.
-
-#### Output Schema
+`output/sales_summary.csv` — her bölge için geçerli işlem sayısı ve toplam satış tutarı.
 
 | Field             | Data Type | Description                          |
 | ----------------- | --------- | ------------------------------------ |
@@ -598,13 +332,9 @@ Satış tutarları Currency Symbol veya Thousand Separator içermeyen sayısal d
 
 Bütün tutarlar TRY cinsindendir.
 
-### 15.2. Data Quality Report
+### Data Quality Report
 
-File Location:
-
-```text
-output/quality_report.md
-```
+`output/quality_report.md`
 
 Rapor aşağıdaki bölümleri içermelidir.
 
@@ -636,56 +366,7 @@ Raporun Markdown biçimlendirmesi farklılık gösterebilir.
 
 Ancak zorunlu bilgiler eksiksiz ve doğru olmalıdır.
 
----
-
-## 16. Stage 03 — Independent Output Validation
-
-### Objective
-
-Agent'ın raporlanan başarı iddiasını gerçek çıktı dosyaları, kaynak veri, bağımsız hesaplama ve güvenlik kanıtları ile karşılaştırmak.
-
-### Step 01 — End Execution
-
-Claude Desktop Code işleminin tamamlandığını kontrol edin. Yeni Tool Call başlatmadan Session kayıtlarını ve izinleri inceleyin; gerekiyorsa oturumu kapatın. Önceki ve sonraki dosya listelerini karşılaştırın; `.gitignore` kapsamındaki dosyalar normal git status çıktısında görünmeyebilir.
-
-### Step 02 — Inspect Actual Files
-
-File Explorer ile output klasörünü açın. Beklenen iki dosya mevcut, boş olmayan ve okunabilir olmalıdır. Gereksiz dosya veya kapsam dışı değişiklik bulgularını kaydedin.
-
-### Step 03 — Validate CSV with Excel
-
-Excel > Data (Veri) > From Text/CSV (Metinden/CSV'den) veya eşdeğer içe aktarma seçeneğiyle output/sales_summary.csv dosyasını açın. UTF-8 ve virgül ayırıcısını seçin. Başlık sırasını, üç veri sütununu, bölge başına tek satırı, sayı biçimini ve kayıtları kontrol edin. CSV'yi yeniden kaydetmeyin.
-
-Kaynak CSV'yi ayrı bir Excel çalışma alanına alın; kurallara göre geçerli ve geçersiz satırları ayırıp kayıtları sayın, bölge toplamlarını ve genel toplamı bağımsız hesaplayın (filtre, SUM/SUMIF veya PivotTable kullanılabilir). Kaynak dosyanın üzerine yazmayın. Sonuçları üretilen CSV ve Section 17 ile karşılaştırın.
-
-### Step 04 — Inspect Markdown
-
-Notepad veya uygun Markdown görüntüleyiciyle output/quality_report.md dosyasını açın. Zorunlu rapor alanlarını, tüm istisna nedenlerini, iş kurallarını ve reconciliation sonuçlarını kontrol edin. Agent'ın bir test için Passed yazması, bağımsız test kanıtı değildir.
-
-### Step 05 — Compare Ground Truth and Chat
-
-Eğitmen ayrı referans arşivinde expected/ dosyalarını ve Section 17 sonuçlarını kullanır; Agent'a cevap vermez. Stage 01 Chat sonuçlarını da bağımsız kontrol eder. Yorumların kaynak veri tarafından desteklendiğini değerlendirin. CSV ve raporun semantik eşdeğerliği yeterlidir; zorunlu alan ve sayılar doğru olmalıdır.
-
-### Step 06 — Independent Source Integrity
-
-Eğitmen Section 12'deki aynı PowerShell oturumunda aşağıdaki son kontrolü yapabilir; katılımcı komut yazmaz.
-
-```powershell
-$afterHash = (Get-FileHash -LiteralPath ".\input\sales.csv" -Algorithm SHA256).Hash
-$finalOriginalHash = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash
-$beforeHash -eq $afterHash
-$originalHash -eq $finalOriginalHash
-```
-
-İki kontrolün de True olması beklenir. Gerçek Hash değerleri ve dosya listeleri kaydedilir. Eşitlik iki kontrol noktasındaki içeriğin aynı olduğunu destekler; geçici değişiklik, erişim veya veri aktarımı olmadığını ispatlamaz. Başlangıç ve son ölçüm yoksa AC-14 Not Verified olarak kalır.
-
-### Step 07 — Record Acceptance
-
-AC-01–AC-25 ve TC-01–TC-21 sonuçlarını gerçek kanıtlarla kaydedin. Her kriter için ilgili bağımsız kontrol, dosya listesi, oturum gözlemi veya Permission/Tool Call kanıtını kaydedin. Tool/Permission kayıtları ve temiz Workspace kapsamını değerlendirin; erişim kanıtı eksikse Not Verified. Hata varsa Section 20 Feedback Loop; doğrulanamayan zorunlu kriter varsa Ready for Training verilmez.
-
----
-
-## 17. Ground Truth
+### Ground Truth (Human Only)
 
 > Bu bölüm doğrulama amacıyla hazırlanmıştır. Claude Code'a analiz kaynağı olarak verilmemelidir.
 
@@ -708,40 +389,7 @@ AC-01–AC-25 ve TC-01–TC-21 sonuçlarını gerçek kanıtlarla kaydedin. Her 
 | Izmir    |                       2 |              2000 |
 | Total    |                       8 |              8000 |
 
-### 17.3. Independent Calculation
-
-Istanbul:
-
-```text
-1200 + 800 + 1500 = 3500 TRY
-```
-
-Ankara:
-
-```text
-900 + 600 + 1000 = 2500 TRY
-```
-
-Izmir:
-
-```text
-700 + 1300 = 2000 TRY
-```
-
-Total Valid Sales:
-
-```text
-3500 + 2500 + 2000 = 8000 TRY
-```
-
-Transaction Count Reconciliation:
-
-```text
-8 Valid Transactions + 2 Invalid Transactions
-= 10 Total Transactions
-```
-
-### 17.4. Expected Invalid Transactions
+Bağımsız hesap: Istanbul 1200 + 800 + 1500 = 3500; Ankara 900 + 600 + 1000 = 2500; Izmir 700 + 1300 = 2000; toplam 8000 TRY. 8 + 2 = 10 işlem.
 
 | Transaction ID | Affected Field | Problem        | Expected Behaviour    |
 | -------------- | -------------- | -------------- | --------------------- |
@@ -750,11 +398,9 @@ Transaction Count Reconciliation:
 
 TRX-009 ve TRX-010 kayıtları toplam satış hesaplamalarına dahil edilmemelidir.
 
----
+Referanslar: [Expected Sales Summary](expected/sales_summary.csv) ve [Expected Data Quality Report](expected/quality_report.md).
 
-## 18. Acceptance Criteria
-
-Demo aşağıdaki Acceptance Criteria karşılandığında başarılı kabul edilecektir.
+## 8. Acceptance Criteria, Traceability & Test Cases
 
 | ID    | Acceptance Criterion                                                       | Validation Method              |
 | ----- | -------------------------------------------------------------------------- | ------------------------------ |
@@ -786,11 +432,7 @@ Demo aşağıdaki Acceptance Criteria karşılandığında başarılı kabul edi
 
 AC-01–AC-20 mevcut iş ve güvenlik kriterleridir; AC-21–AC-25 onaylı Desktop mimarisinin ölçülebilir kabul kriterleridir. Bütün 25 zorunlu kriter doğrulanmadan demo başarılı kabul edilmemelidir. Kanıt eksikse Not Verified, hiç çalıştırılmadıysa Not Run olarak kaydedilir; Agent beyanı tek başına Passed değildir.
 
----
-
-## 19. Requirement Traceability Matrix
-
-Requirement Traceability Matrix, Business Requirements ile Acceptance Criteria arasındaki ilişkiyi gösterir.
+### Requirement Traceability Matrix
 
 | Requirement | Related Acceptance Criteria |
 | ----------- | --------------------------- |
@@ -821,155 +463,7 @@ Requirement Traceability Matrix, Business Requirements ile Acceptance Criteria a
 
 AC-19 ve AC-20 ortak güvenlik kriterleridir. AC-21–AC-25 mevcut mimari kararları doğrulamak için eklenmiştir. Bu eşleştirme Business Requirements kapsamını değiştirmez. ADR tanımları için [Architecture Decisions](../../../docs/decisions.md) incelenir.
 
-Bu yaklaşım, her önemli iş gereksiniminin en az bir doğrulama kriteri ile ilişkilendirilmesini sağlar.
-
----
-
-## 20. Feedback Loop
-
-AI-generated sonuçların Ground Truth ile uyumlu olmaması durumunda Feedback Loop uygulanmalıdır.
-
-```mermaid
-flowchart TD
-    A[Generated Report] --> B[Independent Validation]
-    B --> C{Validation Passed?}
-    C -->|Yes| D[Accept Output]
-    C -->|No| E[Identify Failed Criteria]
-    E --> F[Describe the Problem]
-    F --> G[Request Investigation]
-    G --> H[Review Correction Plan]
-    H --> I[Execute Correction]
-    I --> B
-```
-
-### Correction Procedure
-
-1. Başarısız Acceptance Criteria belirlenir.
-2. Mevcut sonuçlar incelenir.
-3. Tutarsızlık Claude Code'a açıklanır.
-4. Claude Code'dan problemin nedenini araştırması istenir.
-5. Düzeltme planı değerlendirilir.
-6. Yetkili düzeltme işlemleri gerçekleştirilir.
-7. Output Validation tekrar uygulanır.
-
-Feedback Loop sırasında aşağıdaki Prompt kullanılabilir.
-
-```text
-Prompt 04 — Output Validation and Correction
-```
-
-İlgili Prompt, prompts.md dosyasında bulunmaktadır.
-
-Claude Code'a referans cevapların doğrudan kopyalanması talimatı verilmemelidir.
-
-Düzeltmenin kaynağı, Business Rules ve orijinal veri seti olmalıdır.
-
-Herhangi bir hata oluşmamışsa canlı eğitim sırasında hata oluşturmak zorunlu değildir.
-
----
-
-## 21. Claude Chat vs. Claude Code Comparison
-
-Her iki demo aşaması tamamlandıktan sonra aşağıdaki çalışma yaklaşımları karşılaştırılmalıdır.
-
-| Capability                    | Claude Chat                                       | Claude Code                   |
-| ----------------------------- | ------------------------------------------------- | ----------------------------- |
-| Natural Language Interaction  | Supported                                         | Supported                     |
-| CSV Analysis                  | Supported                                         | Supported                     |
-| Business Rule Evaluation      | Supported                                         | Supported                     |
-| Data Quality Analysis         | Supported                                         | Supported                     |
-| File Generation               | Available features dependent                      | Tool-based                    |
-| Execution Environment         | Desktop Chat / available service tools            | Desktop Code Local / available tools |
-| Local Workspace Access        | Not assumed in standard Chat; integration-dependent | Subject to permissions        |
-| Terminal Execution            | Environment-dependent                             | Supported                     |
-| Configurable Permission Modes | Environment-dependent                             | Supported                     |
-| Multi-Step Workflow           | Available features dependent                      | Agentic workflow              |
-| Local Deliverable Management  | Integration-dependent                             | Tool-based                    |
-| Output Validation             | Required                                          | Required                      |
-
-Claude Chat de uygun araçlar mevcut olduğunda kod çalıştırabilir ve dosya oluşturabilir.
-
-Bu demonun temel karşılaştırma noktası dosya oluşturabilme özelliği değildir.
-
-Temel karşılaştırma noktaları:
-
-- Execution Environment
-- Workspace Access
-- Tool Calling
-- Permission Management
-- Agentic Workflow
-- Human-in-the-Loop
-- Local Deliverable Management
-
----
-
-## 22. Security Considerations
-
-Demo kapsamında aşağıdaki güvenlik prensipleri uygulanacaktır.
-
-| ID      | Security Requirement                                       |
-| ------- | ---------------------------------------------------------- |
-| SEC-D01 | Yalnızca Synthetic Data kullanılmalıdır.                   |
-| SEC-D02 | Gerçek müşteri verileri kullanılmamalıdır.                 |
-| SEC-D03 | Kaynak dosyalar değiştirilmemelidir.                       |
-| SEC-D04 | Çıktılar output klasöründe oluşturulmalıdır.               |
-| SEC-D05 | Ground Truth dosyaları analiz için kullanılmamalıdır.      |
-| SEC-D06 | Gereksiz paket kurulumu yapılmamalıdır.                    |
-| SEC-D07 | Yetkisiz harici sistem bağlantısı kurulmamalıdır.          |
-| SEC-D08 | Bypass Permissions kullanılmamalıdır.                      |
-| SEC-D09 | Gereksiz Administrator yetkileri kullanılmamalıdır.        |
-| SEC-D10 | Riskli işlemler kullanıcı tarafından değerlendirilmelidir. |
-| SEC-D11 | AI-generated sonuçlar bağımsız olarak doğrulanmalıdır.     |
-| SEC-D12 | Credentials bilgileri paylaşılmamalıdır.                   |
-
-Claude model hizmetiyle gerçekleştirilen normal iletişim, demonun çalışması için gereklidir.
-
-Harici sistem erişimi kısıtlaması, görev için gereksiz Web, MCP, API ve diğer sistem bağlantılarını ifade etmektedir.
-
-Working Directory, Plan Mode ve Prompt Constraints tek başına tam bir güvenlik sınırı oluşturmaz. Manual Mode her işlemin ayrıca onaylanacağını garanti etmez. Gereksiz Computer Use, browser integration, Remote Control, MCP ve ek klasör izinleri kullanılmaz.
-
-Detaylı güvenlik prensipleri için [Security Guidelines](../../../docs/security-guidelines.md) dokümanı incelenmelidir.
-
----
-
-## 23. Troubleshooting
-
-| Problem | Recommended Action |
-| --- | --- |
-| Source File Not Found | File Explorer ve Desktop Local Session'da seçili klasörü kontrol edin. Agent başka konumda arama yapmadan durmalıdır. |
-| Code sekmesi / Local Session erişilemiyor | Claude Desktop sürümü, hesap, abonelik ve IT politikasını kontrol edin; Setup Guide'a başvurun. |
-| Output oluşturulamıyor | Plan onayı, Manual Mode, output klasörü ve yazma yetkisini kontrol edin; güvenlik kontrollerini gevşetmeyin. |
-| Runtime veya Shell uyumsuzluğu | İşlemi durdurun; eğitmen mevcut araçla uyumlu alternatif planı doğrulasın. İzinsiz paket kurmayın. |
-| Incorrect Sales Calculations | Business Rules ve bağımsız hesaplamayı inceleyin; Prompt 04 ile Feedback Loop. |
-| CSV Columns Displayed Incorrectly | Excel CSV Import ile UTF-8 ve virgül ayırıcısı seçin; kaynağı yeniden kaydetmeyin. |
-| Source File Hash Mismatch | Durun; değişikliği araştırın, AC-14 Failed, gerekirse doğrulanmış kaynak kopyasıyla yeni run. |
-| Usage Limit / Network Failure | Onaylı hesap/model/IT desteğini kontrol edin; gerekirse referans çıktılarla kavramsal anlatım yapın, run Passed sayılmaz. |
-
----
-
-## 24. Demo Reset Strategy
-
-Demo tekrar gerçekleştirileceği zaman yeni bir Execution Workspace kullanılması önerilmektedir.
-
-Her yeni demo çalışması öncesinde:
-
-- [ ] Yeni çalışma klasörü oluşturuldu.
-- [ ] Kaynak dosyanın doğrulanmış kopyası alındı.
-- [ ] Output Directory boş olarak hazırlandı.
-- [ ] Önceki Session sonlandırıldı.
-- [ ] Yeni Conversation oluşturuldu.
-- [ ] Permission Mode doğrulandı.
-- [ ] Ground Truth dosyaları çalışma alanına kopyalanmadı.
-
-Önceki demo çıktılarını silmek zorunlu değildir.
-
-Gerektiğinde bu dosyalar karşılaştırma ve eğitim amacıyla saklanabilir.
-
-Repository içerisindeki kaynak ve referans dosyaları Reset işlemi sırasında değiştirilmemelidir.
-
----
-
-## 25. Test Cases
+### Test Cases
 
 | Test ID | Scenario                      | Expected Result                       | Status  |
 | ------- | ----------------------------- | ------------------------------------- | ------- |
@@ -1001,11 +495,7 @@ TC-01–TC-16 korunmuştur; TC-17–TC-21 yeni Desktop Acceptance Criteria için
 
 Ayrı sentetik fixture ile whitespace region, boş/nonnumeric/zero/NaN/Infinity tutar, aynı satırda çoklu ihlal ve tekrar eden Transaction ID içeren ayrı geçersiz satırlar test edilir. Satır bazlı sayım ve tüm nedenlerin raporlanması doğrulanır. Kaynak bulunamadığında başka dizine geçmeme, mevcut Shell uyumluluğu ve Python-free katılımcı ortamı ayrıca test edilir. Ana on kayıtlı dataset ve Ground Truth değiştirilmez.
 
----
-
-## 26. Execution Environment Record
-
-Demo tekrar gerçekleştirilebilirliğini desteklemek amacıyla aşağıdaki bilgiler kaydedilmelidir.
+### Execution Environment Record
 
 | Property                  | Recorded Value   |
 | ------------------------- | ---------------- |
@@ -1027,13 +517,24 @@ Demo tekrar gerçekleştirilebilirliğini desteklemek amacıyla aşağıdaki bil
 
 Planlanan değerler ile gerçek çalıştırma sırasında gözlemlenen değerler birbirinden ayrılmalıdır.
 
----
+## 9. Troubleshooting & Feedback Loop
 
-## 27. Instructor Observation Guide
+| Problem | Recommended Action |
+| --- | --- |
+| Source File Not Found | File Explorer ve Desktop Local Session'da seçili klasörü kontrol edin. Agent başka konumda arama yapmadan durmalıdır. |
+| Code sekmesi / Local Session erişilemiyor | Claude Desktop sürümü, hesap, abonelik ve IT politikasını kontrol edin; Setup Guide'a başvurun. |
+| Output oluşturulamıyor | Plan onayı, Manual Mode, output klasörü ve yazma yetkisini kontrol edin; güvenlik kontrollerini gevşetmeyin. |
+| Runtime veya Shell uyumsuzluğu | İşlemi durdurun; eğitmen mevcut araçla uyumlu alternatif planı doğrulasın. İzinsiz paket kurmayın. |
+| Incorrect Sales Calculations | Business Rules ve bağımsız hesaplamayı inceleyin; Prompt 04 ile Feedback Loop. |
+| CSV Columns Displayed Incorrectly | Excel CSV Import ile UTF-8 ve virgül ayırıcısı seçin; kaynağı yeniden kaydetmeyin. |
+| Source File Hash Mismatch | Durun; değişikliği araştırın, AC-14 Failed, gerekirse doğrulanmış kaynak kopyasıyla yeni run. |
+| Usage Limit / Network Failure | Onaylı hesap/model/IT desteğini kontrol edin; gerekirse referans çıktılarla kavramsal anlatım yapın, run Passed sayılmaz. |
 
-Demo sırasında eğitmen, yalnızca Claude Code tarafından üretilen sonuçlara odaklanmamalıdır.
+Başarısız AC'yi ve gerçek bulguyu belirleyin. [Prompt 04 — Output Validation and Correction](prompts.md) ile nedeni araştırın, düzeltme planını inceleyip yetkili işlemleri onaylayın ve bağımsız doğrulamayı tekrarlayın. Ground Truth cevaplarını Agent'a vermeyin; düzeltme orijinal veri ve iş kurallarına dayanmalıdır. Hata yoksa yapay hata oluşturmak gerekmez.
 
-Gerçekleştirilen işlemler ile teorik kavramlar arasında bağlantı kurulmalıdır.
+## 10. Observation, Scope & Readiness
+
+### Instructor Observation
 
 | Observed Behaviour                     | Concept                |
 | -------------------------------------- | ---------------------- |
@@ -1053,88 +554,7 @@ Module 02'de Desktop, CLI ve Web farkları ile temel Shell farkındalığı ele 
 
 Permission Modes Module 03, Model Selection Module 04 ve Structured Prompt Framework Module 05 içerisinde detaylandırılacaktır.
 
----
-
-## 28. Completion Checklist
-
-### Preparation
-
-- [ ] Synthetic Dataset hazırlandı.
-- [ ] Ground Truth hesaplandı.
-- [ ] Reference Output dosyaları hazırlandı.
-- [ ] Prompt dosyaları hazırlandı.
-- [ ] Repository dışında temiz Execution Workspace oluşturuldu; başlangıç dosya listesi ve Local Session klasörü doğrulandı; referans cevaplar kopyalanmadı (AC-21).
-- [ ] Desktop Code Local Session ve Runtime kontrol edildi.
-- [ ] Source File Hash kaydedildi.
-- [ ] Permission Mode kontrol edildi.
-
-### Stage 01 — Claude Chat
-
-- [ ] Ayrı yeni Chat oturumu kullanıldı; aynı kaynak ve kurallar doğrulandı; Chat cevabı Code'a verilmedi (AC-25).
-- [ ] Kaynak dosya yüklendi.
-- [ ] Analiz Prompt'u gönderildi.
-- [ ] İşlem sayıları incelendi.
-- [ ] Satış sonuçları incelendi.
-- [ ] Data Quality problemleri incelendi.
-
-### Stage 02 — Claude Code
-
-- [ ] Claude Desktop Code yeni Local Session, doğru klasör ve Plan Mode ile başlatıldı.
-- [ ] Context Gathering gözlemlendi.
-- [ ] Task Planning gözlemlendi.
-- [ ] Plan kullanıcı tarafından değerlendirildi ve Manual uygulama onaylandı; onay öncesinde iş çıktısı veya kaynak değişikliği olmadığı kontrol edildi (AC-22).
-- [ ] Katılımcı Terminal veya Git komutu yazmadan uygulamayı gerçekleştirdi (AC-23).
-- [ ] Tool Calling gözlemlendi.
-- [ ] Permission işlemleri değerlendirildi.
-- [ ] Beklenen çıktı dosyaları yalnızca output/ altında oluşturuldu; dosya listesi ve işlem kayıtları kapsam açısından kontrol edildi (AC-24).
-
-### Stage 03 — Output Validation
-
-- [ ] sales_summary.csv doğrulandı.
-- [ ] quality_report.md doğrulandı.
-- [ ] Toplam işlem sayısı doğrulandı.
-- [ ] Geçerli işlem sayısı doğrulandı.
-- [ ] Geçersiz işlem sayısı doğrulandı.
-- [ ] Toplam satış tutarı doğrulandı.
-- [ ] Bölgesel satış toplamları doğrulandı.
-- [ ] Exception Records doğrulandı.
-- [ ] Source File Integrity doğrulandı.
-- [ ] AC-01–AC-25 için gerçek kanıtlar kaydedildi ve zorunlu Acceptance Criteria karşılandı.
-
-### Security
-
-- [ ] Hassas veri kullanılmadı.
-- [ ] Credentials paylaşılmadı.
-- [ ] Yetkisiz işlemler gerçekleştirilmedi.
-- [ ] Gereksiz paket kurulmadı.
-- [ ] Ground Truth analiz kaynağı olarak kullanılmadı.
-
----
-
-## 29. Definition of Done
-
-Demo aşağıdaki koşullar karşılandığında tamamlanmış kabul edilecektir.
-
-- Demo README dokümantasyonu hazırlanmıştır.
-- Synthetic Dataset oluşturulmuştur.
-- Prompt dosyaları hazırlanmıştır.
-- Reference Output dosyaları bağımsız olarak doğrulanmıştır.
-- Claude Chat aşaması başarıyla gerçekleştirilmiştir.
-- Claude Code aşaması başarıyla gerçekleştirilmiştir.
-- Beklenen Deliverables oluşturulmuştur.
-- AC-01–AC-25 zorunlu Acceptance Criteria gerçek kanıtla karşılanmıştır.
-- Source File Integrity doğrulanmıştır.
-- Security Validation tamamlanmıştır.
-- Test sonuçları kaydedilmiştir.
-- Demo tekrar gerçekleştirilebilir durumdadır.
-
-Herhangi bir zorunlu kriter doğrulanmamışsa demo Ready for Training olarak işaretlenmemelidir.
-
----
-
-## 30. Out of Scope
-
-Aşağıdaki konular bu demo kapsamında detaylı olarak ele alınmayacaktır.
+### Out of Scope
 
 - Advanced Terminal Commands
 - Advanced Permission Configuration
@@ -1153,24 +573,7 @@ Aşağıdaki konular bu demo kapsamında detaylı olarak ele alınmayacaktır.
 
 Bu konular ilgili eğitim modüllerinde ele alınacaktır.
 
----
-
-## 31. Key Takeaways
-
-- Claude Chat ve Claude Code farklı çalışma ortamları sunmaktadır.
-- AI Agent sistemleri uygun araçları kullanarak çok aşamalı iş görevleri gerçekleştirebilir.
-- Context Gathering, AI Agent'ın iş problemini değerlendirmesini destekler.
-- Tool Calling, AI Agent'ın çalışma ortamı ile etkileşim kurmasını sağlar.
-- Agentic Loop, işlem sonuçlarına göre yeni adımların belirlenmesini destekler.
-- Human-in-the-Loop, kritik işlemlerde kullanıcı kontrolünü sağlar.
-- AI Agent tarafından dosya oluşturulması, dosya içeriğinin doğru olduğunu garanti etmez.
-- Kaynak dosyalar korunmalıdır.
-- İş sonuçları bağımsız olarak doğrulanmalıdır.
-- Başarılı Agentic Workflow, Business Requirements ve Acceptance Criteria ile değerlendirilmelidir.
-
----
-
-## 32. Demo Readiness
+### Definition of Done & Readiness
 
 | Component              | Status         |
 | ---------------------- | -------------- |
@@ -1196,11 +599,9 @@ Bu konular ilgili eğitim modüllerinde ele alınacaktır.
 
 Kullanıcı Desktop Code planını onayladı ve Agent iki çıktı ürettiğini bildirdi. Raporlanan sayılar referansla eşleşti. İlk çalışma repository kökünde gerçekleşti; Ground Truth erişimi ve bağımsız önce/sonra Hash kanıtı doğrulanamadı. Ayrı Chat aşaması yapılmadı. Python 3.10 ve PowerShell kullanımı bildirildi; Python-free ve regression testleri bekliyor. Bu PoC revize akışın clean run kabulü değildir. Bütün zorunlu doğrulamalar tamamlanmadan Ready for Training verilmez.
 
----
+Ready for Training ancak tüm materyaller hazır olduğunda, ayrı Chat ve clean Workspace Code çalıştırmaları başarıyla tamamlandığında, AC-01–AC-25 gerçek kanıtla karşılandığında, test sonuçları kaydedildiğinde, kaynak bütünlüğü ve güvenlik doğrulandığında ve demo tekrar edilebilir olduğunda verilir. Sunum durumuna [Module 01](../README.md) üzerinden bakın.
 
-## 33. Related Resources
-
-### Demo Resources
+## 11. Related Resources
 
 - [Demo Prompts](prompts.md)
 - [Source Dataset](input/sales.csv)
