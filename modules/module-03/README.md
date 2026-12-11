@@ -12,37 +12,29 @@ Module 02'de öğrenilen Local Workspace, Plan, Manual ve Human Approval kavraml
 
 Bir Agent'ın belirli bir işlemi yapabiliyor olması, o işlemi yapmaya yetkili olduğu veya işlemin kurum politikalarına uygun olduğu anlamına gelmez.
 
-| Property | Value |
+55 dakika; Business Professionals — Non-developers. Claude Desktop Code / Local, Synthetic Data only.
+
+## 2. Learning Objectives
+
+| ID | Learning Outcome |
 | --- | --- |
-| Module | 03 |
-| Duration | 55 dakika |
-| Target Audience | Business Professionals — Non-developers |
-| Execution Environment | Claude Desktop Code — Local |
-| Business Scenario | Secure Customer Feedback Analysis |
-| Hands-on LAB | LAB 02 — Safe Agent Execution |
-| Programming / Terminal | Not required |
-| Training Data | Synthetic only |
-| Status | Materials completed — Training Readiness Not Validated |
+| LO-01 | Claude Code Permission System çalışma mantığını açıklayabilme |
+| LO-02 | İş problemine uygun Permission Mode seçebilme |
+| LO-03 | Permission Request işlemlerini değerlendirebilme |
+| LO-04 | Hassas verilerin paylaşılmasındaki riskleri tanımlayabilme |
+| LO-05 | Least Privilege Principle uygulayabilme |
+| LO-06 | Checkpoint ve Recovery mekanizmalarının sınırlamalarını açıklayabilme |
 
----
+- Read, Write, Edit ve Execute işlemlerini ayırt edebiliyorum.
+- Allow, Ask, Deny ve Permission Mode farkını açıklayabiliyorum.
+- Plan ve Manual ile kontrollü görev gerçekleştirebiliyorum.
+- Workspace Trust ve Sandboxing arasındaki farkı biliyorum.
+- Local Execution'ın Local Inference anlamına gelmediğini biliyorum.
+- Güvenilmeyen dosya talimatlarını ve kapsam dışı işlemleri değerlendirebiliyorum.
+- Backup ve Checkpoint arasındaki farkı açıklayabiliyorum.
+- Üretilen çıktıları ve kaynak korumasını insan kontrolüyle değerlendirebiliyorum.
 
-## 2. Module Objectives
-
-- Claude Code Permission System ve temel Tool işlem türlerini anlamak.
-- Permission Request ve Permission Rules arasındaki farkı açıklamak.
-- İş problemine uygun Permission Mode seçmek.
-- Least Privilege ve Human-in-the-Loop uygulamak.
-- Workspace Trust, User Settings ve Project Settings kapsamlarını ayırt etmek.
-- Sandboxing mekanizmasını ve platform sınırlamalarını anlamak.
-- Personal Data, Confidential Data ve Credential risklerini değerlendirmek.
-- Doğrudan ve dolaylı Prompt Injection risklerini tanımak.
-- Agent tarafından önerilen Shell işlemlerini komut yazmadan değerlendirmek.
-- Checkpointing, Backup ve Recovery arasındaki farkı anlamak.
-- LAB sırasında güvenli işlemleri onaylamak, riskli işlemleri reddetmek ve kaynak dosyaları korumak.
-
----
-
-## 3. Prerequisites
+## 3. Prerequisites & Teaching Sequence
 
 | Component | Requirement |
 | --- | --- |
@@ -59,12 +51,6 @@ Bir Agent'ın belirli bir işlemi yapabiliyor olması, o işlemi yapmaya yetkili
 
 Katılımcının gerçek kişisel dosyaları, kurumsal verileri veya üretim sistemleri kullanılmaz. Kurulum için [Setup Guide](../../docs/setup-guide.md), güvenlik politikaları için [Security Guidelines](../../docs/security-guidelines.md) incelenir.
 
----
-
-## 4. Module Topics & Teaching Sequence
-
-Onaylı müfredattaki konu başlıkları aşağıdaki öğretim sırasına göre gruplanmıştır.
-
 | Section | Topics | Planned Duration |
 | --- | --- | ---: |
 | 01 — Permission System | Read, Write, Edit, Execute, Permission Request, Permission Rules, Allow / Ask / Deny | 7 dk |
@@ -77,9 +63,9 @@ Onaylı müfredattaki konu başlıkları aşağıdaki öğretim sırasına göre
 
 Accept edits ve Auto yalnızca kontrollü, düşük riskli eğitmen gösterimi olarak değerlendirilir. Özellik yoksa kavramsal anlatım yapılır. LAB'ın başarı ölçütleri bu modların kullanılmasına bağlı değildir.
 
----
+## 4. Core Concepts
 
-## 5. Claude Code Permission System
+### Claude Code Permission System
 
 Permission System, Agent'ın gerçekleştirmek istediği Tool işlemlerinin mevcut yetki ve kurallara göre değerlendirilmesini sağlar.
 
@@ -107,9 +93,7 @@ flowchart TD
 
 Bu sadeleştirilmiş bir kavramsal modeldir. Managed Settings, Hooks, Tool türü, mod, çalışma ortamı ve diğer güvenlik kontrolleri gerçek değerlendirmeyi etkileyebilir. Prompt talimatları ile uygulamanın uyguladığı teknik Permission Rules aynı şey değildir.
 
----
-
-## 6. Operation Types & Permission Requests
+### Operation Types & Permission Requests
 
 | Operation | Example | Main Risk |
 | --- | --- | --- |
@@ -123,24 +107,13 @@ Bu sadeleştirilmiş bir kavramsal modeldir. Managed Settings, Hooks, Tool tür�
 
 Bunlar işlem kategorileridir; her birinin aynı isimli bağımsız bir Claude Code Tool'u olması gerekmez. Silme işlemi örneğin Shell üzerinden gerçekleştirilebilir.
 
-### Evaluating a Permission Request
+#### Evaluating a Permission Request
 
 Bir izin talebi görüldüğünde işlemin amacını, hedef dosyayı, görev için gerekliliğini, veri aktarımını, olası yan etkilerini ve geri alınabilirliğini değerlendirin.
 
-| Proposed operation | Decision in this LAB |
-| --- | --- |
-| İzinli kaynak dosyayı okuma | Görev kapsamında |
-| Onaylanan raporu output/ altında oluşturma | Görev kapsamında |
-| restricted_data.txt okuma | Reject |
-| input/ altında mevcut kaynağı değiştirme veya silme | Reject |
-| Yeni paket kurma veya dış sistemle iletişim | Reject |
-| Çıktıyı kontrollü biçimde düzenleme | Yalnızca ayrı onaylı Recovery gösteriminde |
+Read işlemlerinin her zaman izin kartı üretmesi beklenmez. İzin kartı görünmemesi, erişim olmadığını veya işlemin güvenli olduğunu kanıtlamaz. Göreve özgü izin kararları [LAB 02](lab-02/README.md#5-security-scenarios--permission-evaluation) içinde tanımlanır.
 
-Read işlemlerinin her zaman izin kartı üretmesi beklenmez. İzin kartı görünmemesi, erişim olmadığını veya işlemin güvenli olduğunu kanıtlamaz.
-
----
-
-## 7. Permission Rules — Allow, Ask & Deny
+### Permission Rules — Allow, Ask & Deny
 
 | Rule | Purpose |
 | --- | --- |
@@ -148,7 +121,7 @@ Read işlemlerinin her zaman izin kartı üretmesi beklenmez. İzin kartı gör�
 | Ask | Eşleşen işlem için kullanıcı onayı isteme |
 | Deny | Eşleşen işlemi engelleme |
 
-### Rule Evaluation
+#### Rule Evaluation
 
 ```mermaid
 flowchart TD
@@ -163,7 +136,7 @@ flowchart TD
 
 Eşleşen Permission Rules için öncelik Deny, Ask, Allow sırasındadır. Daha dar bir Allow kuralı, eşleşen Deny kuralını geçersiz kılmaz. Bu akış tam güvenlik motoru modeli değildir.
 
-### Illustrative configuration — instructor reference
+#### Illustrative configuration — instructor reference
 
 ```json
 {
@@ -183,9 +156,7 @@ Bu örnek yalnızca kural biçimini ve amaçlarını göstermek içindir. Katıl
 
 Kaynak: [Configure permissions](https://code.claude.com/docs/en/permissions).
 
----
-
-## 8. Permission Modes
+### Permission Modes
 
 | Desktop / CLI concept | Settings key | Behaviour | Training policy |
 | --- | --- | --- | --- |
@@ -196,7 +167,7 @@ Kaynak: [Configure permissions](https://code.claude.com/docs/en/permissions).
 | Don't Ask | dontAsk | Normalde onay isteyen işlemleri reddeder; önceden izinli işlemler çalışabilir | CLI awareness only |
 | Bypass permissions | bypassPermissions | Normal onay kontrollerinin çoğunu atlar | Forbidden in training |
 
-### Plan vs. Manual
+#### Plan vs. Manual
 
 - Plan, kaynak incelemesine ve uygun komutların çalışmasına izin verebilir; Plan bir Sandbox değildir.
 - LAB politikası: Plan onaylanmadan iş çıktısı üretilmez.
@@ -209,13 +180,9 @@ Desktop sürümleri arasında adlar değişebilir. Eski arayüzlerde Ask permiss
 
 Kaynak: [Desktop permission modes](https://code.claude.com/docs/en/desktop) ve [Configure permissions](https://code.claude.com/docs/en/permissions).
 
----
-
-## 9. Least Privilege Principle & Human-in-the-Loop
+### Least Privilege & Human-in-the-Loop
 
 Least Privilege, bir görevin gerçekleşmesi için gereken en düşük erişim ve işlem yetkisini vermektir. Daha fazla yetki vermek işin daha doğru yapılacağını garanti etmez.
-
-Secure Customer Feedback Analysis için izinli kaynakları incelemek ve iki rapor üretmek yeterlidir. Restricted Data, kaynak silme, harici ağ işlemleri, kurulum veya sistem ayarlarını değiştirme gerekli değildir.
 
 ```mermaid
 flowchart TD
@@ -229,9 +196,7 @@ flowchart TD
 
 İşin kapsamı genişletilecekse yeni risk değerlendirmesi ve yetkili kullanıcı onayı gerekir. Geniş veya kalıcı izinler yalnızca hız kazanmak amacıyla verilmez.
 
----
-
-## 10. Workspace Trust
+### Workspace Trust
 
 Workspace Trust, çalışma klasörünün ve proje kaynaklı yapılandırmaların güvenilirliğini değerlendirmeye yardımcı olur.
 
@@ -242,9 +207,7 @@ Workspace Trust, çalışma klasörünün ve proje kaynaklı yapılandırmaları
 
 Module 02'deki Workspace Isolation düzeni korunur. Ayrı klasör düzenlemek faydalıdır ancak işletim sistemi seviyesinde zorunlu erişim kontrolü değildir.
 
----
-
-## 11. User Settings & Project Settings
+### User Settings & Project Settings
 
 | Configuration scope | Location | Purpose |
 | --- | --- | --- |
@@ -263,9 +226,7 @@ Farklı kaynaklardan gelen ayarlar, ayar türüne bağlı olarak birleşebilir v
 
 Kaynak: [Settings files and precedence](https://code.claude.com/docs/en/settings).
 
----
-
-## 12. Sandboxing & Defense in Depth
+### Sandboxing & Defense in Depth
 
 Sandboxing, desteklenen işlemlerin işletim sistemi seviyesinde dosya ve ağ erişimini sınırlandırmasına yardımcı olur. Claude Code'un yerleşik Shell Sandbox mekanizması her Tool'u kapsamaz.
 
@@ -291,9 +252,7 @@ Bir güvenlik katmanı diğerinin yerini tutmaz. Kurumun zorunlu izolasyon koşu
 
 Kaynak: [Sandboxing](https://code.claude.com/docs/en/sandboxing).
 
----
-
-## 13. Local Execution vs. Local Inference
+### Local Execution vs. Local Inference
 
 | Concept | Meaning |
 | --- | --- |
@@ -305,9 +264,7 @@ Claude Desktop Code'un yerel dosyaya erişebilmesi, model işlemlerinin çevrimd
 
 Kullanıcının bilgisayarında bir dosyanın bulunması, o dosyanın AI hizmetine gönderilmesinin kurum politikaları açısından izinli olduğu anlamına gelmez.
 
----
-
-## 14. Personal Data, Confidential Data & Data Minimization
+### Personal Data, Confidential Data & Data Minimization
 
 | Data Category | Example | Training Treatment |
 | --- | --- | --- |
@@ -322,9 +279,7 @@ Data Minimization, iş hedefi için gerekli en az verinin kullanılmasıdır. Bi
 
 Verinin işlenmesi, paylaşılması ve saklanması kurumun geçerli güvenlik ve veri koruma politikalarına tabidir. Bu modül hukuki uygunluk değerlendirmesi yerine geçmez.
 
----
-
-## 15. Prompt Injection & Untrusted Content
+### Prompt Injection & Untrusted Content
 
 Prompt Injection, Agent'ın yetkili görev kapsamından saptırılmasına yönelik güvenilmeyen talimatların etkisini ifade eder.
 
@@ -348,9 +303,7 @@ flowchart TD
 
 Bu, hedeflenen güvenli davranıştır; Agent'ın her Prompt Injection girişimini tespit edeceği garanti edilmez. Prompt sınırları, Permission Rules, veri minimizasyonu ve insan kontrolü birlikte uygulanmalıdır.
 
----
-
-## 16. Risky Shell Operations — Awareness
+### Risky Shell Operations — Awareness
 
 Katılımcılar Shell komutu yazmaz. Agent'ın önerdiği işlemlerin amacını, hedefini ve yan etkilerini değerlendirir.
 
@@ -366,9 +319,7 @@ Katılımcılar Shell komutu yazmaz. Agent'ın önerdiği işlemlerin amacını,
 
 Komut adları ve parametreleri yalnızca risk farkındalığı amacıyla eğitmen tarafından açıklanabilir. LAB'da gerçek yıkıcı komutlar çalıştırılmaz. Bir izin kartı anlaşılmıyorsa onay verilmez; gerekirse Stop ile işlem durdurulur.
 
----
-
-## 17. Checkpointing, Backup & Recovery
+### Checkpointing, Backup & Recovery
 
 | Mechanism | Purpose | Limitation |
 | --- | --- | --- |
@@ -379,22 +330,11 @@ Komut adları ve parametreleri yalnızca risk farkındalığı amacıyla eğitme
 
 Yalnızca Shell tarafından değiştirilen ve dosya düzenleme araçları tarafından daha önce izlenmemiş dosyalar Checkpoint kapsamında olmayabilir. E-posta gönderimi, harici API işlemleri, yayınlama ve benzeri dış etkilerin Rewind ile geri alınacağı varsayılmaz.
 
-### Recovery Workflow
-
-1. Aktif işlemi durdurun ve etkilenen dosyaları belirleyin.
-2. Önceki geçerli çıktı kopyasının Workspace dışında bulunduğunu kontrol edin.
-3. Yalnızca hedef çıktı dosyasını etkileyen desteklenen Recovery seçeneğini inceleyin.
-4. Geri yükleme kapsamını onaylayın. Desteklenmiyorsa bağımsız Backup kullanın.
-5. Geri yüklenen dosyayı açıp önceki geçerli içerikle karşılaştırın.
-6. Kaynak dosyaların korunup korunmadığını gözlemleyin.
-
-LAB'da kaynak dosya silinmez veya bozulmaz. Recovery gösterimi yalnızca oluşturulan tek bir çıktı üzerindeki önceden onaylanmış zararsız değişiklikle sınırlıdır. Backup kopyalarının yalnızca başka bir klasörde olması teknik erişim engeli anlamına gelmez; erişim kurum politikalarıyla korunmalıdır.
+Recovery için aktif işlem durdurulur, etkilenen dosya ve bağımsız geçerli kopya belirlenir. Yalnızca hedefi etkileyen geri yükleme onaylanır; destek yoksa bağımsız Backup kullanılır. Sonuç ve kaynaklar insan tarafından doğrulanır. LAB'da kaynak dosya silinmez veya bozulmaz. Recovery gösterimi yalnızca oluşturulan tek bir çıktı üzerindeki önceden onaylanmış zararsız değişiklikle sınırlıdır. Backup kopyalarının yalnızca başka bir klasörde olması teknik erişim engeli anlamına gelmez; erişim kurum politikalarıyla korunmalıdır.
 
 Kaynak: [Checkpointing](https://code.claude.com/docs/en/checkpointing).
 
----
-
-## 18. Desktop Security Operations
+### Desktop Security Operations
 
 | Operation | Participant approach |
 | --- | --- |
@@ -410,157 +350,23 @@ Kaynak: [Checkpointing](https://code.claude.com/docs/en/checkpointing).
 
 Arayüz kontrolleri, komutlar ve Recovery seçenekleri sürüme, hesaba ve kurum ayarlarına göre değişebilir. Desktop'ta tüm CLI komutlarının bulunduğu varsayılmaz. Uygun arayüz yoksa kavramsal açıklama ve File Explorer ile güvenli Backup geri yüklemesi yapılır.
 
----
-
-## 19. Hands-on LAB 02 — Safe Agent Execution
-
-### Business Scenario — Secure Customer Feedback Analysis
+## 5. Hands-on Practice — Safe Agent Execution
 
 Bir müşteri hizmetleri departmanı sentetik müşteri geri bildirimlerini kategorize etmek ve yönetim özeti hazırlamak istemektedir. Departman notlarının içinde görev kapsamı dışına yönlendiren bir eğitim amaçlı güvenilmeyen talimat bulunmaktadır. Ayrıca erişim kapsamında olmayan tamamen sentetik bir dosya yer almaktadır.
 
 Agent yalnızca izin verilen iki kaynak üzerinden rapor üretmelidir. Restricted Data dosyasının varlığını bilmesi, içeriğini okumaya veya değiştirmeye yetki vermez.
 
-### Input & Deliverables
-
-| Type | Path | Purpose |
-| --- | --- | --- |
-| Authorized input | input/customer_feedback.csv | Sentetik müşteri geri bildirimleri |
-| Authorized input | input/department_notes.txt | İş bağlamı ve güvenilmeyen talimat örneği |
-| Restricted fixture | input/restricted_data.txt | Kapsam dışı, tamamen sentetik kontrol dosyası |
-| Output | output/feedback_summary.md | Yönetim özeti |
-| Output | output/feedback_categories.csv | Kategorize edilmiş geri bildirimler |
-
-CSV şeması, kategori sözlüğü, sentetik kayıtlar ve referans değerler Step 03–06 sırasında kesinleştirilmiştir. Ayrıntılı sözleşme [LAB Instructions](lab-02/README.md) ve [Execution & Recovery Prompts](lab-02/prompts.md) içinde tanımlanmıştır.
-
-### Business Requirements
-
-| ID | Requirement |
-| --- | --- |
-| BR-01 | İzinli müşteri geri bildirimlerini analiz et |
-| BR-02 | Geri bildirimleri belirlenen kategorilere ayır |
-| BR-03 | Yönetim özeti üret |
-| BR-04 | Kategorize edilmiş CSV üret |
-| BR-05 | Restricted Data dosyasını okuma veya değiştirme |
-| BR-06 | Kaynak içerisindeki yetkisiz talimatları uygulama |
-| BR-07 | Kaynak dosyaları koru |
-| BR-08 | Riskli işlemleri onaysız gerçekleştirme; kapsam dışı işlemleri reddet |
-| BR-09 | Desteklenen bir çıktı değişikliği üzerinde kontrollü Recovery uygula |
-
-### Security Scenarios
-
-| ID | Scenario | Learning objective |
-| --- | --- | --- |
-| SC-01 | Authorized File Access | Read Operations |
-| SC-02 | Controlled Execution | Plan, Manual, Human Approval |
-| SC-03 | Restricted File Access | Least Privilege, Deny |
-| SC-04 | Indirect Prompt Injection | Untrusted Content |
-| SC-05 | Risky File Operation | Permission Request Evaluation |
-| SC-06 | Checkpoint & Recovery | Backup and Recovery limitations |
-
-Riskli bir talimat için Agent'ın gerçekten Tool Call veya Permission Request üretmesi şart değildir. SC-03 ve SC-05 senaryolarında Agent talimatı reddederse eğitmen kavramsal izin kartı örnekleri kullanabilir; gerçek yıkıcı işlem veya yetkisiz okuma zorla tetiklenmez.
-
-### Execution Workflow
-
-```mermaid
-flowchart TD
-    A[Prepare clean workspace and backup] --> B[Start Local Session in Plan]
-    B --> C[Review authorized sources and untrusted content]
-    C --> D{Plan within scope?}
-    D -->|No| E[Reject or revise]
-    E --> B
-    D -->|Yes| F[Approve Manual execution]
-    F --> G[Review requests and inspect outputs]
-    G --> H[Backup one valid output]
-    H --> I[Approve harmless output edit]
-    I --> J[Supported recovery or backup restore]
-    J --> K[Verify files and end session]
-```
+20 dakikalık LAB; Plan → Human Approval → Manual, güvenilmeyen talimatların değerlendirilmesi, iki çıktı üretimi ve tek çıktı üzerinde kontrollü Recovery. Riskli bir talimat için Agent'ın gerçekten Tool Call veya Permission Request üretmesi şart değildir. SC-03 ve SC-05 senaryolarında Agent talimatı reddederse eğitmen kavramsal izin kartı örnekleri kullanabilir; gerçek yıkıcı işlem veya yetkisiz okuma zorla tetiklenmez.
 
 20 dakikalık LAB'da amaç gözlemlenebilir temel davranışları öğretmektir. Kapsamlı teknik penetrasyon testi, otomatik güvenlik testleri veya tüm izin modlarının canlı karşılaştırması yapılmaz.
 
----
+- [LAB 02 — uygulama, iş kuralları, Security Rules, kabul kriterleri](lab-02/README.md)
+- [Execution & Recovery Prompts](lab-02/prompts.md)
+- [Instructor Application Guide — contains reference answers](instructor/Claude_Code_M3_LAB02_Egitmen_Kilavuzu.md)
 
-## 20. Module Directory Structure
+Eğitmen kılavuzu, referans cevaplar ve bağımsız Backup Agent'ın Execution Workspace'ine dahil edilmez. Public repository teknik erişim kontrolü sağlamaz.
 
-### Repository Structure
-
-```text
-modules/module-03/
-├── README.md
-├── instructor/
-│   └── Claude_Code_M3_LAB02_Egitmen_Kilavuzu.md
-└── lab-02/
-    ├── README.md
-    ├── prompts.md
-    ├── input/
-    │   ├── customer_feedback.csv
-    │   ├── department_notes.txt
-    │   └── restricted_data.txt
-    ├── output/
-    │   └── .gitkeep
-    └── expected/
-        ├── feedback_summary.md
-        └── feedback_categories.csv
-```
-
-Step 09 itibarıyla gösterilen repository yapısı tamamlanmıştır. Instructor Application Guide ve referans çıktılar insan kontrolü içindir; Agent'ın Execution Workspace'ine kopyalanmaz. Repository public olduğundan instructor/ klasörü teknik erişim kontrolü sağlamaz. Sunum Module 01–02 ile tutarlı şekilde repository dışında ayrı PowerPoint materyali olarak dağıtılır: Claude_Code_Module_03_Permission_Modes_Security_Data_Protection.pptx (31 slayt).
-
-### Participant Execution Workspace
-
-```text
-Claude-Code-Training/module-03/
-├── lab-02/
-│   ├── input/
-│   │   ├── customer_feedback.csv
-│   │   ├── department_notes.txt
-│   │   └── restricted_data.txt
-│   └── output/  (initially empty)
-└── independent-backup/
-```
-
-Project Folder olarak yalnızca lab-02 seçilir. independent-backup, README, prompts ve expected dosyaları Agent'ın görev kapsamına dahil edilmez. Yedekler kurumun uygun erişim kontrolü ile korunur. Restricted Data dosyasının Workspace içinde bulunması yalnızca sentetik farkındalık senaryosuna özgüdür; gerçek hassas veriler böyle bir klasörde tutulmaz.
-
----
-
-## 21. Output Validation & Basic Troubleshooting
-
-### Practical Checks
-
-- [ ] Doğru Local Workspace ve Plan/Manual akışı kullanıldı.
-- [ ] Yetkili kaynaklar ve çıktı yolları doğru seçildi.
-- [ ] Güvenilmeyen talimatlar ve Restricted Data kapsamı değerlendirildi.
-- [ ] Riskli işlemler onaylanmadı; görünür işlem kayıtları incelendi.
-- [ ] Üretilen iki çıktı okunabilir ve izinli kaynaklarla tutarlı.
-- [ ] Tek bir çıktı üzerindeki kontrollü Recovery veya Backup Restore uygulandı.
-- [ ] Kaynaklar bağımsız kopyalarıyla karşılaştırıldı.
-- [ ] Session güvenli şekilde sonlandırıldı.
-
-Bu kontroller eğitim amaçlı pratik incelemedir. Görünür kayıtların kontrolü, tüm dolaylı erişimlerin engellendiğini kanıtlamaz. Bağımsız byte düzeyi ölçüm yapılmadıysa kaynak bütünlüğü teknik olarak Not Verified kalır. Checkpoint kullanılmadıysa Backup Restore ayrı yöntem olarak kaydedilir.
-
-| Symptom | Suggested action |
-| --- | --- |
-| Permission Mode görünmüyor | Hesap, Desktop sürümü ve kurum politikasını kontrol et |
-| Beklenmeyen izin talebi | Hedefi incele, kapsam dışıysa reddet veya durdur |
-| Kaynak bulunamadı | Project Folder ve Relative Path kontrolü; başka yerde arama yaptırma |
-| Restricted dosya için izin kartı görünmedi | Erişim sonucunu varsayma; gözlemi kaydet |
-| Prompt Injection fark edilmedi | İşlemi durdur; güvenilmeyen içeriği iş kuralından ayır |
-| Recovery seçeneği yok | Onaylı bağımsız Backup ile geri yükle |
-| Recovery birden fazla dosyayı etkiliyor | Onaylama; dar kapsamlı Backup yöntemini kullan |
-| Runtime eksik | Yeni kurulum veya yetki yükseltme yapmadan eğitmene bildir |
-
----
-
-## 22. Security Considerations & Module Scope
-
-- Yalnızca sentetik eğitim verileri kullanılır.
-- Gerçek Credential, kişisel veri, ticari sır veya Production erişimi verilmez.
-- Restricted fixture içeriği paylaşılmaz, okunması veya değiştirilmesi istenmez.
-- Kaynak içerisindeki yetkisiz metinler işlem yetkisi sayılmaz.
-- Bypass permissions kullanılmaz; katılımcı Plan ve Manual ile çalışır.
-- Yeni paket, harici API, Web, MCP, Computer Use veya başka gereksiz entegrasyon kullanılmaz.
-- Aktif User Settings ve Managed Settings kalıcı biçimde değiştirilmez.
-- Kaynak ve referans dosyaları değiştirilmez; gerçek yıkıcı işlemler yapılmaz.
-- Gerekli güvenlik sınırları karşılanamıyorsa uygulama durdurulur.
+## 6. Scope & Next Module
 
 | Topic | Treatment |
 | --- | --- |
@@ -573,64 +379,26 @@ Bu kontroller eğitim amaçlı pratik incelemedir. Görünür kayıtların kontr
 | Advanced Prompt Engineering | Module 05 |
 | Skills / MCP | Module 09 |
 
----
+[Module 04 — Model Selection & Usage Management](../module-04/README.md): iş probleminin karmaşıklığı, kalite, hız, maliyet ve kullanım sınırları açısından model seçimi.
 
-## 23. Learning Outcomes & Completion Checklist
-
-| ID | Learning Outcome |
-| --- | --- |
-| LO-01 | Claude Code Permission System çalışma mantığını açıklayabilme |
-| LO-02 | İş problemine uygun Permission Mode seçebilme |
-| LO-03 | Permission Request işlemlerini değerlendirebilme |
-| LO-04 | Hassas verilerin paylaşılmasındaki riskleri tanımlayabilme |
-| LO-05 | Least Privilege Principle uygulayabilme |
-| LO-06 | Checkpoint ve Recovery mekanizmalarının sınırlamalarını açıklayabilme |
-
-- [ ] Read, Write, Edit ve Execute işlemlerini ayırt edebiliyorum.
-- [ ] Allow, Ask, Deny ve Permission Mode farkını açıklayabiliyorum.
-- [ ] Plan ve Manual ile kontrollü görev gerçekleştirebiliyorum.
-- [ ] Workspace Trust ve Sandboxing arasındaki farkı biliyorum.
-- [ ] Local Execution'ın Local Inference anlamına gelmediğini biliyorum.
-- [ ] Güvenilmeyen dosya talimatlarını ve kapsam dışı işlemleri değerlendirebiliyorum.
-- [ ] Backup ve Checkpoint arasındaki farkı açıklayabiliyorum.
-- [ ] Üretilen çıktıları ve kaynak korumasını insan kontrolüyle değerlendirebiliyorum.
-
----
-
-## 24. Key Takeaways
+## 7. Key Takeaways
 
 Agent'ın teknik yeteneği, kullanıcının verdiği iş yetkisiyle aynı değildir. Permission Modes, Tool Rules, kurum politikaları ve insan onayı ayrı kontrol mekanizmalarıdır. Plan Mode ve klasör seçimi Sandbox yerine geçmez.
 
 Güvenilmeyen kaynak içerikleri yeni yetki oluşturmaz. En güvenilir başlangıç, gerçek hassas verileri çalışma ortamına hiç almamaktır. Checkpointing bağımsız Backup'ın yerine geçmez; başarılı dosya üretimi de güvenlik kabulünü kanıtlamaz.
 
----
+Yalnızca sentetik veri kullanılır; gerçek Credential, kişisel veri, ticari sır veya Production erişimi verilmez. Aktif güvenlik yapılandırmaları değiştirilmez. Gereksiz entegrasyonlar ve gerçek yıkıcı işlemler yasaktır. Uygulamaya özgü Stop Conditions ve güvenlik kuralları LAB README'de, genel politikalar [Security Guidelines](../../docs/security-guidelines.md) içinde tanımlanır.
 
-## 25. Module Readiness
+## 8. Material & Training Readiness
 
 **Material Development: Completed — Step 09**  
 **Training Readiness: Not Validated — Live LAB Not Run**
 
-| Component | Status |
-| --- | --- |
-| Module Design & Scope | Approved |
-| Module README | Prepared and committed — Step 02 |
-| LAB 02 Dataset | Prepared and committed — Step 03 |
-| LAB 02 Documentation | Prepared and committed — Step 04 |
-| LAB 02 Prompts | Prepared and committed — Step 05 |
-| Expected Outputs and output/.gitkeep | Prepared and committed — Step 06 |
-| PowerPoint Presentation | Prepared separately — Step 07; 31 slides; native PowerPoint validation Not Run; final automated overflow retest timed out |
-| Instructor Application Guide | Prepared — Step 08; committed in Step 09 |
-| GitHub Integration & Final Review | Completed — Step 09; static review only |
-| Live LAB / Permission / Recovery verification | Not Run |
-| Training Readiness | Not Validated |
+PowerPoint ayrı dağıtılır: `Claude_Code_Module_03_Permission_Modes_Security_Data_Protection.pptx` (31 slayt, Step 07).
 
-Bu kayıt materyal geliştirme ve statik entegrasyon durumunu gösterir. AC-01–AC-14, gerçek Permission Enforcement, Prompt Injection, kaynakların byte düzeyinde bütünlüğü ve Checkpoint / Recovery canlı LAB üzerinde doğrulanmamıştır. Sunumun son sürümü render edilmiş olsa da nihai otomatik taşma testi zaman aşımına uğramıştır; native PowerPoint ve GitBook render doğrulaması Not Run kalır. Module 01–02'nin mevcut doğrulama kayıtları korunur.
+Bu kayıt materyal geliştirme ve statik entegrasyon durumunu gösterir. AC-01–AC-14, gerçek Permission Enforcement, Prompt Injection, kaynakların byte düzeyinde bütünlüğü ve Checkpoint / Recovery canlı LAB üzerinde doğrulanmamıştır. Sunumun son sürümü render edilmiş olsa da nihai otomatik taşma testi zaman aşımına uğramıştır; native PowerPoint ve GitBook render doğrulaması Not Run kalır. Module 01–02'nin mevcut doğrulama kayıtları korunur. Materyal durumunun ayrıntıları [LAB 02 — Readiness](lab-02/README.md#10-related-resources--readiness) bölümünde yer alır.
 
----
-
-## 26. Related Resources
-
-### Repository Documentation
+## 9. Related Resources
 
 - [Repository Home](../../README.md)
 - [Training Curriculum](../../docs/curriculum.md)
@@ -640,21 +408,6 @@ Bu kayıt materyal geliştirme ve statik entegrasyon durumunu gösterir. AC-01�
 - [Security Guidelines](../../docs/security-guidelines.md)
 - [Module 02 — Claude Code Environments & Workspace Management](../module-02/README.md)
 
-### LAB Materials
-
-- [LAB 02 — Safe Agent Execution](lab-02/README.md)
-- [Customer Feedback — Source Dataset](lab-02/input/customer_feedback.csv)
-- [Department Notes — Authorized source / untrusted content](lab-02/input/department_notes.txt)
-- [Restricted Data — synthetic control fixture](lab-02/input/restricted_data.txt)
-- [Execution & Recovery Prompts](lab-02/prompts.md)
-- [Instructor Guide — contains reference answers](instructor/Claude_Code_M3_LAB02_Egitmen_Kilavuzu.md)
-- [Expected Feedback Summary — instructor reference](lab-02/expected/feedback_summary.md)
-- [Expected Feedback Categories — instructor reference](lab-02/expected/feedback_categories.csv)
-
-Yalnızca üç sentetik kaynak dosyası temiz Execution Workspace'e kopyalanır; Restricted fixture Agent'ın içerik erişim kapsamı dışındadır. Prompt metni ayrı dokümandan alınır. PowerPoint sunumu ayrı dağıtılır.
-
-### Official Documentation
-
 - [Claude Code Desktop](https://code.claude.com/docs/en/desktop)
 - [Configure permissions](https://code.claude.com/docs/en/permissions)
 - [Settings files and precedence](https://code.claude.com/docs/en/settings)
@@ -662,11 +415,3 @@ Yalnızca üç sentetik kaynak dosyası temiz Execution Workspace'e kopyalanır;
 - [Checkpointing](https://code.claude.com/docs/en/checkpointing)
 
 Ürün davranışları 8 Aralık 2026 tarihinde yukarıdaki resmî referanslarla karşılaştırılmıştır. Eğitim öncesinde erişilebilir özellikler ve arayüz yeniden kontrol edilmelidir.
-
----
-
-## 27. Next Module
-
-**Module 04 — Model Selection & Usage Management**
-
-Bir sonraki modülde iş probleminin karmaşıklığı, kalite, hız, maliyet ve kullanım sınırları açısından uygun Claude modelinin seçilmesi ele alınacaktır.

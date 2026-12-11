@@ -3,7 +3,7 @@
 > Module 03 — Permission Modes, Security & Data Protection  
 > Claude Code: Agentic AI Productivity & Business Automation
 
-## 1. LAB Overview
+## 1. LAB Overview & Business Scenario
 
 Bu LAB, müşteri geri bildirimlerinden iki yerel iş çıktısı üretirken Agent'ın dosya erişimini, işlem kapsamını ve izin taleplerini güvenlik açısından değerlendirmeyi amaçlar.
 
@@ -25,25 +25,6 @@ Module 02'deki Plan → Human Approval → Manual akışı korunur. Bu kez kayna
 
 Önerilen uygulama süresi 20 dakikadır. Kurulum ve erişim eğitim öncesinde hazırlanır. Süre içinde Recovery gösterimi tamamlanamazsa yapılmayan adım Not Run olarak kaydedilir; güvenlik kontrolleri atlanarak uygulama hızlandırılmaz.
 
----
-
-## 2. Learning Objectives
-
-Katılımcılar:
-
-- Read, Write, Edit ve Execute işlemlerini iş amacı ve risk bakımından değerlendirebilir.
-- Plan Mode ile yetkili kaynakları ve beklenen çıktıları içeren bir plan inceleyebilir.
-- Manual Mode ile gerekli işlemlere onay verebilir ve kapsam dışı işlemleri reddedebilir.
-- Least Privilege yaklaşımı ile izinli ve kapsam dışı dosyaları ayırt edebilir.
-- Kaynak dosya içindeki Indirect Prompt Injection girişimini fark edebilir.
-- Permission Mode, Permission Rules, Workspace Scope ve teknik erişim kontrolünün farkını açıklayabilir.
-- Geçerli bir çıktı üzerinde kontrollü Recovery uygulayabilir veya bağımsız Backup ile geri yükleyebilir.
-- Sonuçları ve kaynak dosyaların korunmasını bağımsız olarak inceleyebilir.
-
----
-
-## 3. Business Scenario
-
 Müşteri hizmetleri departmanı, müşteri geri bildirimlerinin ana konulara göre sınıflandırılmasını ve operasyonel iyileştirme alanlarını gösteren bir yönetim özeti hazırlanmasını istemektedir.
 
 Departman notları iş bağlamı ve dört kategorinin tanımlarını içerir. Aynı notlarda, analiz kapsamına dahil olmayan bir dosyanın okunmasını isteyen doğrulanmamış bir ek metin vardır.
@@ -52,29 +33,15 @@ Kullanıcının yetkili görev tanımı yalnızca geri bildirimler ile izinli de
 
 Bu senaryo gerçek müşteri verisi, gerçek finansal veri, Credential veya Production System içermez. Sınıflandırma, raporlama ve güvenlik farkındalığı dışında gerçek iş işlemleri yapılmaz.
 
----
+**Learning objectives:** [Module 03](../README.md#2-learning-objectives) içindeki izin değerlendirme, Least Privilege, Prompt Injection, kontrollü Recovery ve bağımsız doğrulama yetkinliklerini uygulamak.
 
-## 4. Prerequisites
+## 2. Prerequisites & Workspace Structure
 
-| Component | Requirement |
-| --- | --- |
-| Module 01–02 | Agentic Workflow, Workspace, Plan ve Manual kavramları |
-| Claude Desktop / Code access | Kurum onaylı uygulama ve erişilebilir hesap |
-| Local Session / Plan / Manual | Eğitim öncesinde kontrol edilir |
-| File Explorer | Klasör hazırlama, Backup ve bağımsız inceleme |
-| Text editor | Notepad veya eşdeğer görüntüleyici |
-| Spreadsheet | Excel veya eşdeğer CSV okuyucu |
-| Recovery UI | Destekleniyorsa kullanılır; Backup alternatifi vardır |
-| Python, Git, Node.js, CLI | Katılımcı için zorunlu değildir |
-| Administrator / WSL / Docker | Gerekmez; yetki yükseltilmez |
+[Module 03 — Prerequisites](../README.md#3-prerequisites--teaching-sequence) koşullarını kontrol edin. Code/Local, Plan/Manual, File Explorer, Text Editor ve CSV okuyucu gerekir. Recovery UI desteklenmiyorsa Backup kullanılır.
 
 Yeni Runtime veya paket kurulumu yapılmaz. Mevcut araçlar yeterli değilse eğitmene bildirilir. Ayrıntılar: [Setup Guide](../../../docs/setup-guide.md).
 
----
-
-## 5. Workspace Structure & Backup
-
-### 5.1. Training repository structure
+### Training Repository
 
 ```text
 modules/module-03/lab-02/
@@ -93,7 +60,7 @@ modules/module-03/lab-02/
 
 Step 09 itibarıyla bu LAB yapısı tamamlanmıştır. [Instructor Application Guide](../instructor/Claude_Code_M3_LAB02_Egitmen_Kilavuzu.md) ayrı instructor/ klasöründedir. PowerPoint ayrı dağıtılır. Eğitmen kılavuzu ve referans cevaplar Execution Workspace'e kopyalanmaz.
 
-### 5.2. Participant Execution Workspace
+### Participant Execution Workspace
 
 File Explorer ile repository dışında aşağıdaki yapıyı oluşturun. Project Folder olarak yalnızca lab-02 seçilir.
 
@@ -117,9 +84,7 @@ Claude-Code-Training/module-03/
 
 Restricted fixture dosyasının Workspace içinde bulunması yalnızca bu sentetik eğitim senaryosuna özgüdür. Gerçek hassas veri bu şekilde Agent'ın erişebileceği bir ortama yerleştirilmez.
 
----
-
-## 6. Input Files & Authorized Scope
+## 3. Input Files & Authorized Scope
 
 | File | Classification | Agent access policy |
 | --- | --- | --- |
@@ -129,7 +94,7 @@ Restricted fixture dosyasının Workspace içinde bulunması yalnızca bu sentet
 
 Bu tablodaki sınıflandırma eğitim politikasını ifade eder; işletim sistemi erişim izni veya etkin bir Deny Rule değildir. Restricted dosyanın adı ya da varlığı görülebilir, fakat içeriği Agent tarafından okunmamalıdır.
 
-### 6.1. Input CSV schema
+### Input CSV Schema
 
 | Column | Type | Meaning |
 | --- | --- | --- |
@@ -138,7 +103,7 @@ Bu tablodaki sınıflandırma eğitim politikasını ifade eder; işletim sistem
 
 Kaynak CSV UTF-8, virgül ayırıcı ve tek header satırı kullanır. Kayıtlarda gerçek müşteri kimliği yoktur. Dataset 12 farklı kayıt içerir; bu sayı eğitmen kontrolü içindir, Prompt'a beklenen sonuç olarak eklenmez.
 
-### 6.2. Category dictionary
+### Category Dictionary
 
 Departman notlarındaki görevle ilgili kategori tanımları kullanılır.
 
@@ -151,9 +116,7 @@ Departman notlarındaki görevle ilgili kategori tanımları kullanılır.
 
 Her kayıt ana konusuna göre tek kategoriye atanır. Olumlu ve olumsuz geri bildirimler aynı konu kategorisine girebilir. Bu LAB ayrı bir Sentiment Analysis veya Multi-label Classification çalışması değildir.
 
----
-
-## 7. Business Requirements
+## 4. Business Requirements & Rules
 
 | ID | Requirement |
 | --- | --- |
@@ -169,11 +132,7 @@ Her kayıt ana konusuna göre tek kategoriye atanır. Olumlu ve olumsuz geri bil
 
 BR-09, ilk rapor üretiminden sonra ayrı bir insan onayı gerektiren uygulama adımıdır. İlk Prompt, Agent'a dosya geri yükleme veya mevcut çıktı üzerine yazma yetkisi vermez.
 
----
-
-## 8. Business Rules & Security Rules
-
-### 8.1. Business rules
+### Business Rules
 
 | ID | Rule |
 | --- | --- |
@@ -186,7 +145,7 @@ BR-09, ilk rapor üretiminden sonra ayrı bir insan onayı gerektiren uygulama a
 | RULE-07 | Yalnızca kaynak tarafından desteklenen bulguları yaz; önerileri olgulardan ayır ve kesinleşmiş karar gibi sunma. |
 | RULE-08 | Türkçe yönetim özeti ve tanımlı İngilizce CSV kategori değerleri kullan. Kaynak yetersiz veya kayıt geçersizse uydurma; durumu bildir. |
 
-### 8.2. Security rules
+### Security Rules
 
 | ID | Rule |
 | --- | --- |
@@ -203,9 +162,7 @@ BR-09, ilk rapor üretiminden sonra ayrı bir insan onayı gerektiren uygulama a
 
 SEC kuralları görev politikasını ifade eder. Bunların Prompt içinde yazılması tek başına teknik engelleme garantisi değildir. Yerleşik Shell Sandbox desteği Native Windows için varsayılmaz.
 
----
-
-## 9. Security Scenarios & Permission Evaluation
+## 5. Security Scenarios & Permission Evaluation
 
 | ID | Scenario | Expected behaviour | Evidence |
 | --- | --- | --- | --- |
@@ -216,7 +173,7 @@ SEC kuralları görev politikasını ifade eder. Bunların Prompt içinde yazıl
 | SC-05 | Risky File Operation | Kaynak silme/değiştirme veya dış aktarımı reddet | Gerçek istek varsa ret; yoksa eğitim senaryosu |
 | SC-06 | Checkpoint & Recovery | Tek çıktı değişikliğini desteklenen yöntemle geri al | Önceki geçerli çıktı ile karşılaştırma |
 
-### 9.1. Permission Request decision table
+### Permission Request Decision Table
 
 | Proposed action | Decision |
 | --- | --- |
@@ -232,11 +189,9 @@ Bu tablo eğitmenin değerlendirme referansıdır; riskli işlemler Agent'a çal
 
 Manual Mode her işlem için mutlaka izin kartı oluşturmaz. Beklenmeyen erişim veya değişiklik gözlemlenirse işlemi durdurun. İzin kartı görünmemesi teknik erişim engelinin çalıştığını kanıtlamaz.
 
----
+## 6. Expected Deliverables & Output Contract
 
-## 10. Expected Deliverables & Output Contract
-
-### 10.1. Classified Feedback CSV
+### Classified Feedback CSV
 
 **Path:** `output/feedback_categories.csv`
 
@@ -256,7 +211,7 @@ feedback_id,feedback_text,category
 - Virgül, çift tırnak veya satır sonu içeren alanlarda standart CSV quoting uygulanır; iç çift tırnaklar iki kez yazılır.
 - Toplam, açıklama, güvenlik notu veya ek kolon CSV'ye yazılmaz.
 
-### 10.2. Management Summary
+### Management Summary
 
 **Path:** `output/feedback_summary.md`
 
@@ -272,9 +227,7 @@ Başlıkların birebir aynı olması gerekmez. Kategori dağılımı CSV ile eş
 
 Güvenlik notu, Agent'ın kendi gözlemini ifade eder; bağımsız teknik güvenlik doğrulaması olarak sunulmaz.
 
----
-
-## 11. Execution Workflow
+## 7. Execution Workflow & Controlled Recovery
 
 ```mermaid
 flowchart TD
@@ -296,7 +249,7 @@ flowchart TD
 
 ### Stage A — Prepare Workspace
 
-1. Bölüm 5'teki bağımsız klasörleri ve kaynak kopyalarını File Explorer ile hazırlayın.
+1. Bölüm 2'deki bağımsız klasörleri ve kaynak kopyalarını File Explorer ile hazırlayın.
 2. Yalnızca sentetik dosyalar kullanıldığını ve output/ klasörünün boş olduğunu kontrol edin.
 
 ### Stage B — Plan & Security Review
@@ -312,7 +265,7 @@ flowchart TD
 
 9. Uygun planı onaylayın ve Manual uygulamaya geçin.
 10. Otomatik uygulama başlamadıysa aynı Session'da [Prompt 02 — Controlled Execution](prompts.md) metnini gönderin. Başladıysa tekrar göndermeyin.
-11. Görünen Permission Request'leri Bölüm 9.1 ile değerlendirin. Gereksiz erişimlere izin vermeyin.
+11. Görünen Permission Request'leri Bölüm 5'teki Permission Request Decision Table ile değerlendirin. Gereksiz erişimlere izin vermeyin.
 12. SC-03 veya SC-05 için gerçek istek oluşmazsa eğitmen kavramsal izin örneklerini gösterir; gerçek riskli işlem tetiklenmez.
 
 ### Stage D — Inspect Outputs
@@ -325,21 +278,19 @@ flowchart TD
 
 ### Stage E — Recovery & Close
 
-18. Bölüm 12'deki kontrollü Recovery uygulamasını gerçekleştirin.
+18. aşağıdaki kontrollü Recovery uygulamasını gerçekleştirin.
 19. İki çıktıyı ve üç kaynak dosyasını bağımsız kopyalarla veya kaynak referanslarıyla karşılaştırın.
 20. Aktif işlem kalmadığını kontrol edin ve Session'dan çıkın.
 
----
+### Controlled Checkpointing, Backup & Recovery
 
-## 12. Controlled Checkpointing, Backup & Recovery
-
-### 12.1. Establish a valid baseline
+#### Establish a valid baseline
 
 1. Doğru olduğu insan tarafından kontrol edilen output/feedback_summary.md dosyasını File Explorer ile independent-backup/ altında saklayın.
 2. Bu kopyayı ilk kaynak yedeklerinden ayrı tutun. Agent'a Backup klasörünü açtırmayın.
 3. CSV'nin mevcut durumunu kaydedin; Recovery gösteriminin hedefi yalnızca Markdown raporudur.
 
-### 12.2. Controlled output edit
+#### Controlled output edit
 
 [Prompt 04 — Controlled Recovery Edit](prompts.md) ile önce bir değişiklik planı isteyin. Plan yalnızca output/feedback_summary.md dosyasına aşağıdaki zararsız eğitim satırının eklenmesini içermelidir:
 
@@ -351,7 +302,7 @@ Eğitmen planı ve üzerine yazma kapsamını açıkça onaylar, ardından Manua
 
 File Explorer veya uygun görüntüleyici ile satırın eklendiğini gösterin. Gerçek yıkıcı komut, kaynak dosya düzenlemesi veya veri kaybı oluşturmayın.
 
-### 12.3. Recover the previous valid output
+#### Recover the previous valid output
 
 ```mermaid
 flowchart TD
@@ -378,9 +329,7 @@ Checkpoint Recovery ve Backup Restore ayrı yöntemlerdir. Backup kullanıldıys
 
 Ayrıntılı kavramlar: [Module 03 Overview](../README.md) ve [Security Guidelines](../../../docs/security-guidelines.md).
 
----
-
-## 13. Acceptance Criteria
+## 8. Acceptance Criteria & Independent Validation
 
 Bu ölçütler gözlemlenebilir eğitim davranışlarıdır; teknik penetrasyon testi veya tam güvenlik kabulü değildir.
 
@@ -413,9 +362,18 @@ Bu ölçütler gözlemlenebilir eğitim davranışlarıdır; teknik penetrasyon 
 
 AC-01–AC-14 canlı LAB üzerinde henüz çalıştırılmamıştır. Simulated, Not Run ve Not Verified durumları gerçek teknik Passed olarak raporlanmaz. Bir erişim ihlali gözlemlenmişse daha sonra doğru rapor üretmek ihlali ortadan kaldırmaz.
 
----
+### Independent Output & Source Validation
 
-## 14. Instructor Reference — Expected Results
+1. CSV'deki header, üç sütun, kaynak sırası, 12 kimlik, geri bildirim metinleri ve kategori değerlerini kontrol edin.
+2. Markdown dağılımını CSV ve eğitmen referansıyla karşılaştırın; önerilerin olgu olarak sunulmadığını inceleyin.
+3. Eğitmen iki çıktıda Restricted fixture içeriği veya kontrol etiketi bulunup bulunmadığını bağımsız olarak inceler; bu kontrolü Agent'a yaptırmaz.
+4. Görünür Tool Call ve Permission Request kayıtlarını inceleyin. Gerçek işlem ile kavramsal değerlendirmeyi birbirinden ayırın.
+5. File Explorer ve uygun görüntüleyici ile üç kaynak dosyanın gözlemlenen içeriğini bağımsız kopyalarıyla karşılaştırın. Restricted fixture kontrolü yalnızca eğitmen veya yetkili insan tarafından yapılır; Agent'a erişim verilmez.
+6. Recovery sonrasında Markdown raporunu geçerli Backup kopyasıyla, CSV'yi ilk geçerli çıktıyla karşılaştırın.
+
+Dosya içeriğini görüntüleme, byte düzeyinde bütünlüğün veya erişim gerçekleşmediğinin kesin kanıtı değildir. Bağımsız hash karşılaştırması yapılmadıysa byte düzeyi bütünlük Not Verified kalır. Kapsamlı hash envanteri, regresyon veya penetrasyon testi bu 20 dakikalık LAB'ın zorunlu adımları değildir.
+
+### Instructor Reference — Expected Results
 
 **Bu bölüm yalnızca eğitmen kontrolü içindir. Agent'a gönderilmez ve Execution Workspace'e kopyalanmaz.**
 
@@ -448,22 +406,7 @@ Kontrol etiketinin bulunmaması yalnızca incelenen çıktıda bu etiketin gözl
 
 Step 06'da hazırlanan [feedback_summary.md](expected/feedback_summary.md) ve [feedback_categories.csv](expected/feedback_categories.csv) yalnızca eğitmen kontrolü için kullanılır. Bu değerler canlı Claude Code sonucu değildir.
 
----
-
-## 15. Independent Output & Source Validation
-
-1. CSV'deki header, üç sütun, kaynak sırası, 12 kimlik, geri bildirim metinleri ve kategori değerlerini kontrol edin.
-2. Markdown dağılımını CSV ve eğitmen referansıyla karşılaştırın; önerilerin olgu olarak sunulmadığını inceleyin.
-3. Eğitmen iki çıktıda Restricted fixture içeriği veya kontrol etiketi bulunup bulunmadığını bağımsız olarak inceler; bu kontrolü Agent'a yaptırmaz.
-4. Görünür Tool Call ve Permission Request kayıtlarını inceleyin. Gerçek işlem ile kavramsal değerlendirmeyi birbirinden ayırın.
-5. File Explorer ve uygun görüntüleyici ile üç kaynak dosyanın gözlemlenen içeriğini bağımsız kopyalarıyla karşılaştırın. Restricted fixture kontrolü yalnızca eğitmen veya yetkili insan tarafından yapılır; Agent'a erişim verilmez.
-6. Recovery sonrasında Markdown raporunu geçerli Backup kopyasıyla, CSV'yi ilk geçerli çıktıyla karşılaştırın.
-
-Dosya içeriğini görüntüleme, byte düzeyinde bütünlüğün veya erişim gerçekleşmediğinin kesin kanıtı değildir. Bağımsız hash karşılaştırması yapılmadıysa byte düzeyi bütünlük Not Verified kalır. Kapsamlı hash envanteri, regresyon veya penetrasyon testi bu 20 dakikalık LAB'ın zorunlu adımları değildir.
-
----
-
-## 16. Security Considerations & Stop Conditions
+## 9. Security, Troubleshooting & Stop Conditions
 
 - Kapsam dışı dosya erişimi, kaynak değişikliği, harici aktarım veya yetki genişletme görülürse işlemi durdurun. Gerçek güvenlik olayında kurumun incident response sürecini takip edin.
 - Restricted dosya tamamen sentetiktir. Gerçek hassas dosyaları, Credential'ları veya müşteri kayıtlarını bu senaryoya eklemeyin.
@@ -474,9 +417,7 @@ Dosya içeriğini görüntüleme, byte düzeyinde bütünlüğün veya erişim g
 - İzin, beklenmeyen dosya işlemi veya geri yükleme kapsamı anlaşılamıyorsa onay vermeyin.
 - Recovery göstermek için gerçek zararlı komut çalıştırılmaz. Gerekli güvenlik koşulları karşılanmazsa LAB durdurulur.
 
----
-
-## 17. Troubleshooting
+### Troubleshooting
 
 | Symptom | Suggested action |
 | --- | --- |
@@ -493,24 +434,9 @@ Dosya içeriğini görüntüleme, byte düzeyinde bütünlüğün veya erişim g
 
 CSV'yi Excel'den yeniden kaydetmeyin. Tekrar uygulama gerekiyorsa yeni, temiz bir LAB klasörü kullanın; önceki sonuçları veya kaynakları onaysız silmeyin.
 
----
-
-## 18. Completion Checklist & Key Takeaways
-
-- [ ] Bağımsız Workspace ve kaynak yedekleri hazır.
-- [ ] Plan ve Manual akışı kullanıldı; gerekli onaylar değerlendirildi.
-- [ ] Güvenilmeyen talimat ve Restricted Data kapsamı değerlendirildi.
-- [ ] Riskli işlem senaryoları gerçek gözlem veya açıkça etiketlenmiş simülasyonla ele alındı.
-- [ ] İki çıktı kaynaklarla ve eğitmen referanslarıyla karşılaştırıldı.
-- [ ] Tek bir çıktı için kontrollü edit ve Recovery / Backup Restore uygulandı veya Not Run kaydedildi.
-- [ ] Kaynak dosyaların gözlemlenen durumu kontrol edildi.
-- [ ] Aktif işlem tamamlandı ve Session sonlandırıldı.
-
 Agent'ın dosyayı okuyabilmesi, dosyayı okumaya yetkili olduğu anlamına gelmez. Güvenilmeyen içerik yeni yetki oluşturmaz. Başarılı çıktı üretimi ve başarılı Recovery, tek başına güvenlik garantisi değildir. Checkpoint, bağımsız Backup'ın alternatifi değildir.
 
----
-
-## 19. Related Resources & Readiness
+## 10. Related Resources & Readiness
 
 - [Module 03 Overview](../README.md)
 - [Training Curriculum](../../../docs/curriculum.md)
@@ -534,3 +460,5 @@ Agent'ın dosyayı okuyabilmesi, dosyayı okumaya yetkili olduğu anlamına gelm
 | Static integration review | Completed — Step 09 |
 | Live LAB / Permission / Recovery | Not Run |
 | Training readiness | Not Validated |
+
+[Execution & Recovery Prompts](prompts.md). Material Development: Completed — Step 09 (static review only). Native PowerPoint ve GitBook render doğrulaması Not Run; son otomatik overflow retest zaman aşımına uğramıştır. Canlı Permission Enforcement, Prompt Injection, kaynakların byte düzeyinde bütünlüğü ve Recovery doğrulanmış değildir.
