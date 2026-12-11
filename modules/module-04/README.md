@@ -318,7 +318,6 @@ Bu kayıt materyal geliştirme ve statik entegrasyon durumudur. Gerçek eğitim 
 ## 9. Related Resources
 
 - [Repository Home](../../README.md)
-- [Training Curriculum](../../docs/curriculum.md)
 - [Architecture Decisions](../../docs/decisions.md)
 - [Setup Guide](../../docs/setup-guide.md)
 - [Demo Development Standards — Model Selection Standards](../../docs/demo-standards.md)

@@ -313,7 +313,6 @@ Bu LAB'da detaylı Permission Management (Module 03), Model Selection (Module 04
 ## 10. Related Resources & Readiness
 
 - [Module 02 Overview](../README.md)
-- [Training Curriculum](../../../docs/curriculum.md)
 - [Setup Guide](../../../docs/setup-guide.md)
 - [Demo Development Standards](../../../docs/demo-standards.md)
 - [Claude Code Desktop](https://code.claude.com/docs/en/desktop)

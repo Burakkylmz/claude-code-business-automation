@@ -713,7 +713,6 @@ Uygulama ve değerlendirme için Bölüm 16–21, Preflight ve 16 AC esas alın�
 ## 24. Related Resources & Readiness
 
 - [Module 06 Overview](../README.md)
-- [Training Curriculum](../../../docs/curriculum.md)
 - [Architecture Decisions](../../../docs/decisions.md)
 - [Demo Development Standards](../../../docs/demo-standards.md)
 - [Security Guidelines](../../../docs/security-guidelines.md)

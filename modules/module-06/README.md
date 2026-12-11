@@ -402,7 +402,6 @@ Repository'de kaynak fixture, LAB README, dört standart Prompt, referans organi
 ## 9. Related Resources
 
 - [Repository Home](../../README.md)
-- [Training Curriculum](../../docs/curriculum.md)
 - [Architecture Decisions](../../docs/decisions.md)
 - [Setup Guide](../../docs/setup-guide.md)
 - [Demo Development Standards](../../docs/demo-standards.md)

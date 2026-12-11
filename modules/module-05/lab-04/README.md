@@ -654,7 +654,6 @@ Uygulama ve değerlendirme için Bölüm 14–19 esas alınır; ilk sonuçlar, C
 ## 22. Related Resources & Readiness
 
 - [Module 05 Overview](../README.md)
-- [Training Curriculum](../../../docs/curriculum.md)
 - [Architecture Decisions](../../../docs/decisions.md)
 - [Demo Development Standards](../../../docs/demo-standards.md)
 - [Security Guidelines](../../../docs/security-guidelines.md)

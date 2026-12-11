@@ -379,7 +379,6 @@ Ancak katılımcıların bu kavramlara önceden hâkim olması beklenmemektedir.
 ### Repository Documentation
 
 - [Architecture Decisions](../../docs/decisions.md)
-- [Training Curriculum](../../docs/curriculum.md)
 - [Setup Guide](../../docs/setup-guide.md)
 - [Demo Development Standards](../../docs/demo-standards.md)
 - [Security Guidelines](../../docs/security-guidelines.md)

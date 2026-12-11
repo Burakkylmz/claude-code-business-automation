@@ -567,7 +567,6 @@ Doğru karar ile eksiksiz gerekçe aynı şey değildir. Hızlı yanıt, doğru 
 ## 21. Related Resources & Readiness
 
 - [Module 04 Overview](../README.md)
-- [Training Curriculum](../../../docs/curriculum.md)
 - [Architecture Decisions](../../../docs/decisions.md)
 - [Demo Development Standards](../../../docs/demo-standards.md)
 - [Setup Guide](../../../docs/setup-guide.md)

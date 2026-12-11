@@ -439,7 +439,6 @@ Agent'ın dosyayı okuyabilmesi, dosyayı okumaya yetkili olduğu anlamına gelm
 ## 10. Related Resources & Readiness
 
 - [Module 03 Overview](../README.md)
-- [Training Curriculum](../../../docs/curriculum.md)
 - [Architecture Decisions](../../../docs/decisions.md)
 - [Setup Guide](../../../docs/setup-guide.md)
 - [Demo Development Standards](../../../docs/demo-standards.md)

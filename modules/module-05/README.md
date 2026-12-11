@@ -393,7 +393,6 @@ Bu kayıt materyal geliştirme ve statik entegrasyon durumudur. Canlı Agent dav
 ## 9. Related Resources
 
 - [Repository Home](../../README.md)
-- [Training Curriculum](../../docs/curriculum.md)
 - [Architecture Decisions](../../docs/decisions.md)
 - [Setup Guide](../../docs/setup-guide.md)
 - [Demo Development Standards](../../docs/demo-standards.md)

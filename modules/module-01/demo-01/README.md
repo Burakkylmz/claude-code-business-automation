@@ -612,7 +612,6 @@ Ready for Training ancak tüm materyaller hazır olduğunda, ayrı Chat ve clean
 
 - [Module 01 Overview](../README.md)
 - [Architecture Decisions](../../../docs/decisions.md)
-- [Training Curriculum](../../../docs/curriculum.md)
 - [Setup Guide](../../../docs/setup-guide.md)
 - [Demo Development Standards](../../../docs/demo-standards.md)
 - [Security Guidelines](../../../docs/security-guidelines.md)

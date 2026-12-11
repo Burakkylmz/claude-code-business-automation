@@ -77,7 +77,6 @@ Bu kayıt yalnızca migration dokümantasyonu için closure sağlar. Yeni bir Ag
 
 ## 4. Related Documents
 
-- [Curriculum](curriculum.md)
 - [Setup Guide](setup-guide.md)
 - [Demo Development Standards](demo-standards.md)
 - [Security Guidelines](security-guidelines.md)

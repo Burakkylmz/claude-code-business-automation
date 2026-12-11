@@ -288,7 +288,6 @@ PowerPoint sunumu ayrı dağıtılır: `Claude_Code_Module_02_Environments_Works
 ### Repository Documentation
 
 - [Repository Home](../../README.md)
-- [Training Curriculum](../../docs/curriculum.md)
 - [Architecture Decisions](../../docs/decisions.md)
 - [Setup Guide](../../docs/setup-guide.md)
 - [Demo Development Standards](../../docs/demo-standards.md)

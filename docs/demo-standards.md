@@ -169,7 +169,6 @@ claude-code-business-automation/
 ├── LICENSE
 ├── .gitignore
 ├── docs/
-│   ├── curriculum.md
 │   ├── setup-guide.md
 │   ├── demo-standards.md
 │   ├── security-guidelines.md
@@ -180,12 +179,7 @@ claude-code-business-automation/
     ├── module-03/
     ├── module-04/
     ├── module-05/
-    ├── module-06/
-    ├── module-07/
-    ├── module-08/
-    ├── module-09/
-    ├── module-10/
-    └── module-11/
+    └── module-06/
 ```
 
 Modül klasörleri geliştirme sürecinde ihtiyaç oldukça oluşturulacaktır.
@@ -227,12 +221,12 @@ Modül seviyesindeki README, teorik öğrenme içeriğinin ve modül navigasyonu
 | 3 | Prerequisites & Teaching Sequence | Önceki bilgi, ortak araç gereksinimleri ve konu akışı |
 | 4 | Core Concepts | Kavramlar, mekanizmalar, trade-off, örnekler ve ilgili güvenlik açıklamaları |
 | 5 | Hands-on Practice | Kısa iş senaryosu, uygulama amacı ve Demo/LAB README bağlantısı |
-| 6 | Scope & Next Module | Kapsam dışı konular, bir sonraki modül veya müfredat bağlantısı |
+| 6 | Scope & Next Module | Kapsam dışı konular ve varsa ilgili mevcut materyal bağlantısı |
 | 7 | Key Takeaways | Tekrar etmeyen kısa öğrenme özeti |
 | 8 | Material & Training Readiness | Materyal durumu ve canlı eğitim doğrulamasının ayrı gösterimi |
 | 9 | Related Resources | İlgili repository dokümanları ve resmi kaynaklar |
 
-Bu tablo yeni modüller için varsayılan dokuz bölümlü yapıdır. Örneğin yalnız Live Demo içeren Module 01 gibi özel durumlarda ilgili başlıklar birleştirilebilir; zorunlu bilgiler kaybolmaz. Henüz oluşturulmamış modüle kırık bağlantı eklemek yerine müfredata yönlendirilir.
+Bu tablo yeni modüller için varsayılan dokuz bölümlü yapıdır. Örneğin yalnız Live Demo içeren Module 01 gibi özel durumlarda ilgili başlıklar birleştirilebilir; zorunlu bilgiler kaybolmaz. Henüz oluşturulmamış modüller için bağlantı veya ayrıntılı konu taahhüdü eklenmez.
 
 Module README, LAB'a özgü tam veri şemasını, Business Rules tablolarını, Ground Truth cevaplarını, ayrıntılı Execution Workflow'u, Acceptance Criteria ve Test Cases'i tekrar etmez. Kavramsal örnek ile uygulama sözleşmesi farklı amaçlara sahiptir. Kesin uygulama ayrıntıları Bölüm 11 uyarınca ilgili Demo/LAB README'de tutulur.
 
@@ -328,7 +322,7 @@ demo-03
 
 ### 9.3. Hands-on LAB Directories
 
-Hands-on LAB klasörlerinde müfredat içerisinde tanımlanan LAB numaraları kullanılacaktır.
+Hands-on LAB klasörlerinde mevcut uygulama kimlikleri kullanılacaktır.
 
 ```text
 lab-01
@@ -369,7 +363,6 @@ CLAUDE.md
 SKILL.md
 LICENSE
 prompts.md
-curriculum.md
 setup-guide.md
 demo-standards.md
 security-guidelines.md
@@ -455,7 +448,7 @@ PowerShell komutları, Claude Code slash commands ve Natural Language Prompts ay
 
 | Material | Primary responsibility |
 | --- | --- |
-| docs/curriculum.md | Konu kataloğu ve Learning Outcomes |
+| Özel eğitmen planlama materyali (repository dışında) | Konu seçimi ve Learning Outcomes planlaması |
 | docs/decisions.md | Architecture Decisions ve Release Gates |
 | docs/demo-standards.md | Ortak geliştirme, dokümantasyon ve doğrulama standartları |
 | docs/setup-guide.md | Ortak ortam hazırlığı |
@@ -466,7 +459,7 @@ PowerShell komutları, Claude Code slash commands ve Natural Language Prompts ay
 | instructor/ | Eğitmen uygulama ve öğretim rehberi |
 | input/, expected/, evaluation/ | Yetkili kaynak, insan referansı ve değerlendirme şablonları |
 
-Katılımcıya açık repository dokümanlarında toplam eğitim süresi, gün sayısı, toplam modül/LAB sayısı veya dakika bazlı öğretim planı belirtilmez. Konu kataloğu bir tamamlama taahhüdü değildir. Gerekli zaman planlaması repository dışında eğitmen tarafından yönetilir; iş kurallarındaki zaman değerleri ve gerçek performans ölçümleri bu kuralın dışındadır.
+Katılımcıya açık repository dokümanlarında toplam eğitim süresi, gün sayısı, toplam modül/LAB sayısı, ayrıntılı gelecek modül planı veya dakika bazlı öğretim planı belirtilmez. Konu kataloğu bir tamamlama taahhüdü değildir. Gerekli zaman planlaması repository dışında eğitmen tarafından yönetilir; iş kurallarındaki zaman değerleri ve gerçek performans ölçümleri bu kuralın dışındadır.
 
 Genel kurallara relative link ile yönlendirilir; uygulamaya özgü güvenlik, izin ve kabul koşulları ilgili LAB'da açıkça belirtilir. Kullanıcının yanlış dosya açmasına neden olan tekrarlar kaldırılır. Aynı bilginin Prompt'a aktarılması işin güvenli ve bağımsız yürütülmesi için gerekliyse bu bir istisnadır; Prompt ile sözleşme tutarlılığı doğrulanır.
 
@@ -1648,7 +1641,7 @@ Repository geliştirme sürecinde açıklayıcı Commit Message değerleri kulla
 Örnek:
 
 ```text
-docs: add training curriculum
+docs: add learning materials
 docs: add environment setup guide
 docs: define demo development standards
 feat: add module 01 sales dataset
@@ -1673,19 +1666,7 @@ Katılımcıların Git kullanması zorunlu değildir.
 
 Her demo ilgili modülün Learning Objectives kapsamına uygun olmalıdır.
 
-| Module    | Primary Focus                  |
-| --------- | ------------------------------ |
-| Module 01 | Agentic AI Fundamentals        |
-| Module 02 | Claude Code Environments and Workspace |
-| Module 03 | Permissions and Security       |
-| Module 04 | Model Selection                |
-| Module 05 | Prompt Engineering             |
-| Module 06 | File and Document Processing   |
-| Module 07 | Context and Memory             |
-| Module 08 | Business Data Processing       |
-| Module 09 | Skills and Reusable Workflows  |
-| Module 10 | Business Tool Development      |
-| Module 11 | Integrated Business Automation |
+Ayrıntılı eğitim planı repository dışında eğitmen tarafından yönetilir; bu doküman sabit bir modül listesi veya tamamlanacak konu taahhüdü içermez.
 
 Demo geliştirme sürecinde aşağıdaki yaklaşımlardan kaçınılmalıdır:
 
