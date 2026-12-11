@@ -369,6 +369,7 @@ Bu workflow iş sözleşmesidir; gerçek Tool Call sırası ve dahili araçlar o
 - [Reference Excel Workbook — human only](lab-05/expected/document_index.xlsx)
 - [Reference Classification Report — human only](lab-05/expected/classification_report.md)
 - [Reference Organized Copies — human only](lab-05/expected/organized/)
+- [Instructor Application Guide — human only](instructor/Claude_Code_M6_LAB05_Egitmen_Kilavuzu.md)
 
 Yalnız input/ ve boş output/ temiz Execution Workspace'e alınır. Ground Truth, README, prompts ve insan kanıtları ayrı tutulur. Public repository ve klasör ayrımı teknik erişim engeli değildir. Classification Accuracy, AC Pass Rate, kaynak ve kopya hash kontrollerinin kesin ölçütleri LAB README Bölüm 17–20'de yer alır.
 
@@ -378,11 +379,7 @@ OCR, şifreli doküman çözme, karmaşık tablo çıkarımı, semantic duplicat
 
 Klasör seçimi, Prompt ve Permission Mode teknik erişim garantisi değildir. İzin kartı görülmemesi işlemin teknik olarak engellendiğini kanıtlamaz.
 
-**Module 07 — Context Engineering, Memory & Session Management**
-
-Sonraki konu grubunda Context Engineering, Prompt vs. Context, Context Window Management, Context Pollution, Context Compaction, Persistent Instructions, Project Memory, Auto Memory, CLAUDE.md, User-level Instructions, Project-level Instructions, Session Management, Session Continuation ve Workspace Separation ele alınacaktır.
-
-LAB 06 — Creating a Business Workspace with CLAUDE.md, tekrar kullanılabilir proje talimatlarına odaklanacaktır. Kalıcı talimatlar teknik güvenlik mekanizması olarak sunulmayacaktır.
+İleri uygulamalarda kalıcı proje talimatları kullanılabilir; bunlar teknik güvenlik mekanizması değildir. Kullanılacak ilgili materyaller uygulama gereksinimlerine göre seçilir.
 
 ## 7. Key Takeaways
 
@@ -394,10 +391,14 @@ Dry Run ve insan onayı toplu işlemlerden önce, bağımsız doğrulama sonras�
 
 ## 8. Material & Training Readiness
 
-**Overall Status: In Development — Step 06 materials present in repository**  
+**Material Development: Completed — Step 09 (static review only)**  
 **Training Readiness: Not Validated — Live LAB Not Run**
 
-Repository'de kaynak fixture, LAB README, dört standart Prompt, referans organize kopyalar, CSV, XLSX, Markdown ve output/.gitkeep mevcuttur. PowerPoint ve Instructor Application Guide bu repository snapshot'ında doğrulanmış değildir; Step 09 final entegrasyon kapanışı iddia edilmez. PDF/DOCX/XLSX runtime uyumluluğu, canlı Dry Run, Manual execution, bağımsız hash ve AC-01–AC-16 doğrulaması Not Run / Not Verified durumundadır. Canlı uygulama süresi ölçülmemiştir. Ayrıntılar [LAB Readiness](lab-05/README.md#24-related-resources--readiness).
+Repository'de kaynak fixture, LAB README, dört standart Prompt, referans organize kopyalar, CSV, XLSX, Markdown, output/.gitkeep ve [Instructor Application Guide](instructor/Claude_Code_M6_LAB05_Egitmen_Kilavuzu.md) mevcuttur.
+
+PowerPoint ayrı dağıtılır: `Claude_Code_Module_06_File_Management_Document_Processing_Revised.pptx`. Step 07C kapsamında repository referansları güncellenmiş, render ve otomatik taşma kontrolü tamamlanmıştır; native PowerPoint testi Not Run durumundadır. Sunum repository içine eklenmez.
+
+Step 09 statik entegrasyon incelemesinde kaynak/kopya Git blob eşleşmeleri, CSV envanteri, Prompt ve AC kapsamı, doküman bağlantıları ve değişiklik sınırları kontrol edilmiştir. PDF/DOCX/XLSX runtime uyumluluğu, canlı Dry Run, Manual execution, Permission Enforcement, bağımsız kaynak/kopya SHA-256 ve AC-01–AC-16, native Excel ve Feedback Loop doğrulaması Not Run / Not Verified durumundadır. GitBook render doğrulanmamıştır. Ayrıntılar [LAB Readiness](lab-05/README.md#24-related-resources--readiness).
 
 ## 9. Related Resources
 

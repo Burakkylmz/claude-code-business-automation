@@ -17,7 +17,7 @@ Bu LAB, düzensiz bir sentetik doküman arşivini analiz etme, sınıflandırma 
 | Permission flow | Plan → Human Approval → Manual |
 | Source | Synthetic PDF, DOCX, TXT, MD |
 | Organization | Copy-only |
-| Status | In Development — Live LAB Not Run |
+| Status | Materials completed — Live LAB Not Run |
 
 Agent'a kaynak dosyaları okuma yetkisi vermek, onları değiştirme yetkisi vermek değildir.
 
@@ -80,7 +80,7 @@ modules/module-06/lab-05/
     └── classification_report.md
 ```
 
-Repository'de Step 03 kaynakları, Step 04 LAB README, Step 05 Prompt dosyası ve Step 06 referans çıktıları mevcuttur. Sunum ayrı dağıtılır; eğitmen kılavuzu bu snapshot'ta mevcut değildir.
+Repository'de kaynaklar, LAB README, Prompt dosyası ve referans çıktıları mevcuttur. Sunum ayrı dağıtılır; [Instructor Application Guide](../instructor/Claude_Code_M6_LAB05_Egitmen_Kilavuzu.md) insan kullanımına ayrılmıştır.
 
 ### 5.2. Participant workspace
 
@@ -638,7 +638,7 @@ doc-004 ve doc-005 aynı gerçek PDF byte içeriğine sahiptir. doc-004 ordinal 
 
 #### Independent hash procedure
 
-Agent çalışmadan önce eğitmen veya yetkili insan, güvenli normal dosyaların tam göreli yol listesini, byte boyutunu ve SHA-256 değerlerini bağımsız onaylı araçla alır; Agent erişimi dışındaki insan konumunda saklar. Kaynak ağacı güvenli bağlantı/reparse point kontrolünden geçmemişse hash komutu çalıştırılmaz. Eğitmen isterse kurum onaylı PowerShell Get-FileHash veya eşdeğer bağımsız araç kullanabilir. Katılımcı Terminal kullanmak zorunda değildir. Eğitmen kılavuzu bu repository snapshot'ında mevcut değildir.
+Agent çalışmadan önce eğitmen veya yetkili insan, güvenli normal dosyaların tam göreli yol listesini, byte boyutunu ve SHA-256 değerlerini bağımsız onaylı araçla alır; Agent erişimi dışındaki insan konumunda saklar. Kaynak ağacı güvenli bağlantı/reparse point kontrolünden geçmemişse hash komutu çalıştırılmaz. Eğitmen isterse kurum onaylı PowerShell Get-FileHash veya eşdeğer bağımsız araç kullanabilir. Katılımcı Terminal kullanmak zorunda değildir. Eğitmen için örnek bağımsız kontrol yöntemi [Instructor Application Guide](../instructor/Claude_Code_M6_LAB05_Egitmen_Kilavuzu.md) içinde bulunur.
 
 Çalışma sonunda aynı kaynak evreninin yollarını ve hash değerlerini tekrar al; ekleme, eksilme, yol değişikliği ve byte değişimini ayrı incele. Her gerçek hedef kopya için bağımsız hash al ve ilgili canonical/unique kaynağın baseline değeri ile eşleştir. Kaynak ve kopya kontrolleri ayrı sonuçlardır. Hash eşitliği yalnız kontrol noktalarındaki byte içeriğinin eşitliğini destekler; geçici değişiklik, erişim veya veri aktarımı olmadığını ispatlamaz.
 
@@ -727,6 +727,7 @@ Uygulama ve değerlendirme için Bölüm 16–21, Preflight ve 16 AC esas alın�
 - [batch_b/draft.md](input/batch_b/draft.md)
 - [batch_b/unknown.txt](input/batch_b/unknown.txt)
 - [Four standard prompts](prompts.md)
+- [Instructor Application Guide — contains reference answers](../instructor/Claude_Code_M6_LAB05_Egitmen_Kilavuzu.md)
 
 | Component | Status |
 | --- | --- |
@@ -735,11 +736,14 @@ Uygulama ve değerlendirme için Bölüm 16–21, Preflight ve 16 AC esas alın�
 | LAB documentation and exact output contracts | Prepared — Step 04 |
 | Four standard prompts | Present in repository — Step 05; Not Run |
 | Reference organized copies, CSV, XLSX, MD and output/.gitkeep | Present in repository — Step 06; reference only |
-| PowerPoint | Step 07 — not verified in this snapshot |
-| Instructor Application Guide | Step 08 — not present in this repository snapshot |
-| GitHub integration | Step 09 final closure not verified |
+| PowerPoint | Prepared separately — Step 07C; revised references, render and automated overflow check passed; native PowerPoint validation Not Run |
+| Instructor Application Guide | Prepared and committed — Step 08 |
+| GitHub integration | Completed — Step 09; static review only |
 | Runtime compatibility | Not Verified |
 | Live Dry Run, Manual execution, Self-Validation and independent evaluation | Not Run |
+| Permission Enforcement, independent live source/copy SHA-256 and AC-01–AC-16 | Not Run / Not Verified |
+| Live Feedback Loop | Not Run |
+| Native Excel / GitBook rendering | Not Run |
 | Training readiness | Not Validated |
 
-Statik referans materyallerinin mevcut olması canlı Claude Desktop kabiliyetini veya eğitim hazırlığını doğrulamaz.
+**Material Development: Completed — Step 09 (static review only).** Statik incelemede kaynak ve organize referans kopyalarının Git blob değerleri, CSV envanter sözleşmesi, referans metadata/hash kayıtları, dört Prompt, 16 AC ve doküman bağlantıları karşılaştırılmıştır. Referans XLSX önceki doğrulanan materyal olarak korunur; bu aşamada native Excel testi veya yeni Workbook içerik doğrulaması yapılmamıştır. Statik referans materyallerinin mevcut olması canlı Claude Desktop kabiliyetini veya eğitim hazırlığını doğrulamaz.

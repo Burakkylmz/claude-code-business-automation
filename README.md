@@ -341,7 +341,10 @@ Agent'ın Self-Validation ve Cross-Validation sonuçları bağımsız kullanıc�
 | Module 05 instructor application guide | [Prepared and committed](modules/module-05/instructor/Claude_Code_M5_LAB04_Egitmen_Kilavuzu.md) |
 | Module 05 PowerPoint | Prepared separately — 35 slides; not distributed in repository; render and automated overflow check passed in Step 07; native PowerPoint validation Not Run |
 | Module 05 integration / static review | Completed — materials only; live Prompt comparison and Feedback Loop Not Run |
-| Module 06 documentation, LAB 05, prompts and reference outputs | Present — In Development; live validation pending |
+| Module 06 documentation, LAB 05, multi-format source dataset, prompts and reference outputs | Prepared and committed |
+| Module 06 instructor application guide | [Prepared and committed](modules/module-06/instructor/Claude_Code_M6_LAB05_Egitmen_Kilavuzu.md) |
+| Module 06 PowerPoint | Prepared separately — revised repository references; render and automated overflow check passed in Step 07C; native PowerPoint validation Not Run |
+| Module 06 integration / static review | Completed — materials only; live LAB, Permission Enforcement, independent validation and Feedback Loop Not Run |
 
 İlk Desktop PoC'de plan onayı ve çıktı üretimi gözlemlendi; raporlanan sayısal sonuçlar referans değerleriyle eşleşti. Ancak eğitim repository'si çalışma alanı olarak seçildiğinden Ground Truth izolasyonu doğrulanamadı. Bu çalışma bütün eğitimin Ready for Training olduğu anlamına gelmez. Release Gates için [Architecture Decisions](docs/decisions.md) incelenmelidir.
 
