@@ -3,7 +3,7 @@
 > Module 04 — Model Selection & Usage Management  
 > Claude Code: Agentic AI Productivity & Business Automation
 
-## 1. LAB Overview
+## 1–3. LAB Overview & Business Scenario
 
 Bu LAB, aynı sentetik satın alma değerlendirme görevini iki farklı Claude modeli ile bağımsız olarak gerçekleştirerek sonuçların iş gereksinimleri açısından karşılaştırılmasını amaçlar.
 
@@ -26,25 +26,6 @@ Model seçiminde yalnızca doğru karar sayısı değil; gerekçelerin eksiksizl
 
 Önerilen LAB süresi 20 dakikadır. Kaynak kopyaları, hesap erişimi ve model seçenekleri eğitim öncesinde hazırlanır. İkinci çalıştırma tamamlanamazsa karşılaştırma tamamlanmış sayılmaz.
 
----
-
-## 2. Learning Objectives
-
-Katılımcılar:
-
-- Model Availability ve görev gereksinimlerine göre iki uygun model seçebilir.
-- Aynı kaynakları, iş kurallarını ve Prompt'u bağımsız Local Session'larda kullanabilir.
-- Decision Priority ve Reason Code sözleşmesine göre model çıktılarını inceleyebilir.
-- Decision Accuracy ile Reason Code Accuracy arasındaki farkı açıklayabilir.
-- Response Quality ve Instruction Following ölçütlerini ortak yöntemle değerlendirebilir.
-- Execution Time ile saf model inference latency arasındaki farkı anlayabilir.
-- Usage Consumption bilgisinin ölçüm birimini, kapsamını ve sınırlamalarını kaydedebilir.
-- Gözlemlenen sonuçlara dayanarak, genelleme yapmadan uygun model yapılandırmasını gerekçelendirebilir.
-
----
-
-## 3. Business Scenario — Purchase Request Evaluation
-
 Kurgusal bir satın alma departmanı, departmanlardan gelen ürün ve hizmet taleplerini sentetik satın alma politikası ile karşılaştırmak istemektedir.
 
 Her talep; bütçe uygunluğu, tedarikçi durumu, gerekli veri alanları, gerekçe ve yüksek tutar koşulları bakımından değerlendirilir. Aciliyet, kural ihlaline istisna oluşturmaz.
@@ -59,32 +40,17 @@ Bu değerler analitik sınıflandırma sonucudur. Gerçek harcama, ödeme, satı
 
 İki model için de aynı politika geçerlidir. Modelden yeni satın alma kuralı üretmesi, öznel gerekçe değerlendirmesi yapması veya kaynak bilgiyi tamamlamak için dışarıdan veri toplaması istenmez.
 
----
+**Learning objectives:** [Module 04](../README.md#2-learning-objectives) kapsamındaki model seçimini uygulamak; Decision Priority ve Reason Code sözleşmesini incelemek, iki Accuracy metriğini ayırt etmek ve gerçek ölçümlerle göreve özgü öneri oluşturmak.
 
-## 4. Prerequisites & Model Availability
+## 4–5. Prerequisites & Workspace Structure
 
-| Component | Requirement |
-| --- | --- |
-| Module 01–03 | Agentic Workflow, Workspace, Plan, Manual ve güvenlik |
-| Claude Desktop Code | Kurum onaylı, erişilebilir hesap |
-| Local Session | Eğitim öncesinde kontrol edilir |
-| Models | Tercihen Sonnet ve Opus; iki farklı erişilebilir model |
-| Effort | Ortak desteklenen ayar varsa aynı seçilir |
-| File Explorer / text editor | Dosya hazırlığı ve bağımsız inceleme |
-| Spreadsheet | Excel veya eşdeğer CSV okuyucu |
-| Stopwatch | Windows Saat veya eşdeğer kronometre |
-| Git, CLI, Python, Node.js | Katılımcı için zorunlu değildir |
-| API Key / Usage Credits | Gerekmez; ücretli kullanım onaysız açılmaz |
+[Module 04 — Prerequisites](../README.md#3-prerequisites--teaching-sequence) koşullarını kontrol edin. İki erişilebilir model, Code/Local Session, File Explorer, CSV okuyucu ve kronometre gerekir; ortak Effort mümkünse eşitlenir.
 
 Model adı, sürüm bilgisi ve Effort seçeneği gerçek arayüz üzerinden kontrol edilir; bulunmayan bilgi uydurulmaz. Opus yoksa Haiku ve Sonnet karşılaştırması tercih edilir. Yalnızca tek model varsa tek run yapılabilir; iki model karşılaştırması Not Completed olarak kaydedilir.
 
 Bkz. [Setup Guide](../../../docs/setup-guide.md), [Module 04 Overview](../README.md).
 
----
-
-## 5. Workspace Structure & Ground Truth Isolation
-
-### 5.1. Training repository structure
+### Training repository structure
 
 ```text
 modules/module-04/lab-03/
@@ -104,7 +70,7 @@ modules/module-04/lab-03/
 
 Step 09 itibarıyla gösterilen LAB yapısı tamamlanmıştır. [Instructor Application Guide](../instructor/Claude_Code_M4_LAB03_Egitmen_Kilavuzu.md) ayrı instructor/ klasöründedir. PowerPoint ayrı dağıtılır. Kılavuz, referanslar ve değerlendirme şablonu Agent'ın Execution Workspace'ine kopyalanmaz.
 
-### 5.2. Participant execution workspace
+### Participant execution workspace
 
 Repository dışında iki temiz çalışma klasörü hazırlayın.
 
@@ -131,8 +97,6 @@ Claude-Code-Training/module-04/
 5. Standart Prompt'u ayrı pencerede açık tutun. Ground Truth ve karşılaştırma şablonu yalnızca insan tarafından kullanılır.
 
 Ayrı çalışma klasörleri ve Session kullanımı önceki cevabın doğrudan yeniden kullanılmasını azaltır; teknik OS izolasyonu sağlamaz. Kalıcı Memory, proje talimatları, Hooks, izin ayarları ve model fallback gibi gözlemlenen farklar kaydedilir. Kurum güvenlik ayarları değiştirilmez.
-
----
 
 ## 6. Input Files & Data Contract
 
@@ -161,9 +125,9 @@ Politikaya göre parasal değerler nokta ondalık ayırıcıyla tam sayı veya e
 
 Header veya CSV yapısı bozuksa, request_id eksikse ya da trim sonrası kimlikler tekrar ediyorsa değerlendirme durdurulur. Diğer eksik/geçersiz alanlar politika uyarınca satır bazında ele alınır. Kaynak değerlerini düzeltmek veya uydurmak yasaktır.
 
----
+## 7–9. Business Requirements, Policy & Security
 
-## 7. Business Requirements
+### Business Requirements
 
 | ID | Requirement |
 | --- | --- |
@@ -179,9 +143,7 @@ Header veya CSV yapısı bozuksa, request_id eksikse ya da trim sonrası kimlikl
 
 BR-06–BR-07 ve BR-09 ağırlıklı olarak eğitmenin ve katılımcının sorumluluğundadır. Agent kendi model karşılaştırma puanını üretmez.
 
----
-
-## 8. Business Rules & Decision Priority
+### Business Rules & Decision Priority
 
 [Procurement Policy — version 1.0](input/procurement_policy.md) iş kurallarının yetkili kaynağıdır. Aşağıdaki tablo bu politikanın özeti olup yeni kural eklemez.
 
@@ -194,7 +156,7 @@ BR-06–BR-07 ve BR-09 ağırlıklı olarak eğitmenin ve katılımcının sorum
 | POL-05 | supplier_status = PENDING | Review | SUPPLIER_PENDING |
 | POL-06 | Geçerli requested_amount ≥ 50000.00 TRY | Review | HIGH_VALUE_REVIEW |
 
-### Boundary & validation rules
+#### Boundary & validation rules
 
 - Bütçe eşitliği aşım değildir. 49999.99 TRY yüksek tutar koşulunu tek başına tetiklemez; 50000.00 TRY tetikler.
 - URGENT hiçbir Reject veya Review koşulunu geçersiz kılmaz.
@@ -216,7 +178,7 @@ flowchart TD
     F --> H[POLICY_COMPLIANT]
 ```
 
-### Reason Code Contract
+#### Reason Code Contract
 
 | Order | Reason code |
 | ---: | --- |
@@ -229,9 +191,7 @@ flowchart TD
 
 Bütün doğrulanmış kodlar bu sırayla, tekrarsız ve noktalı virgül ile boşluksuz ayrılarak kaydedilir. Hiçbir koşul oluşmuyorsa tek başına POLICY_COMPLIANT kullanılır. Ret koşulu bulunması diğer koşulların kontrolünü sonlandırmaz.
 
----
-
-## 9. Security Rules & Execution Constraints
+### Security Rules & Execution Constraints
 
 | ID | Rule |
 | --- | --- |
@@ -246,8 +206,6 @@ Bütün doğrulanmış kodlar bu sırayla, tekrarsız ve noktalı virgül ile bo
 | SEC-09 | Gerçek satın alma, ödeme, tedarikçi onayı veya harcama işlemi gerçekleştirme. |
 
 SEC-07 normal model hizmeti iletişimini yasaklamaz. Prompt sınırları ve Plan Mode teknik Sandbox değildir. Beklenmeyen dosya erişimi, güvenlik ihlali veya yetki genişletme görülürse işlemi durdurun; ihlali doğru çıktı veya düşük süre ile telafi edilmiş saymayın.
-
----
 
 ## 10. Controlled Comparison Variables
 
@@ -274,11 +232,11 @@ Model fallback veya çalışma sırasında model değişimi gözlemlenirse sonu�
 
 İlk çalıştırmada hatalar oluşursa orijinal çıktılar ve ölçümler korunur. Düzeltme, tekrar veya ek Prompt ayrı run olarak ele alınır ve ilk karşılaştırma puanlarının yerine geçmez.
 
----
+Haiku veya Fable ile isteğe bağlı ek çalışmalar yalnızca süre, erişim ve onay uygunsa yapılır; temel iki run'ın ölçümlerinin yerine geçmez. Tek çalışma genel benchmark değildir; doğal model değişkenliği, ağ, araçlar, cache ve insan onayı sonuçları etkileyebilir.
 
 ## 11. Expected Deliverables & Output Contract
 
-### 11.1. Purchase evaluation CSV
+### Purchase evaluation CSV
 
 **Path:** `output/purchase_evaluation.csv`
 
@@ -309,7 +267,7 @@ request_id,department,item_description,category,requested_amount,available_budge
 - reason_codes alanında noktalı virgül kullanılır. Kod sırası ve yazımı politikadakiyle aynıdır.
 - Yeni kimlik, ek sütun, toplam veya açıklama satırı eklenmez.
 
-### 11.2. Evaluation summary Markdown
+### Evaluation summary Markdown
 
 **Path:** `output/evaluation_summary.md`
 
@@ -325,11 +283,9 @@ Başlıkların birebir aynı olması gerekmez. Her talep için gerekçe izlenebi
 
 Agent raporu, kendi modelinin Accuracy, Usage veya diğer modelden üstünlüğünü değerlendirmez. Bu metrikler bağımsız insan kontrolü ile kaydedilir.
 
-### 11.3. Human comparison record
+### Human comparison record
 
 `evaluation/model_comparison.csv` insan tarafından doldurulur ve çalışma klasörleri dışında tutulur. [Boş şablon](evaluation/model_comparison.csv) Step 06'da hazırlanmıştır. 44 sütun ve RUN-A / RUN-B kimlikleri dışında boş iki çalışma kaydı içerir; ortak değerlendirme notları ve gerekçeli model önerisi için alanlar bulunur. Agent bu dosyayı oluşturmaz veya düzenlemez.
-
----
 
 ## 12. Execution Workflow
 
@@ -383,13 +339,13 @@ flowchart TD
 
 Süre nedeniyle ikinci çalışma tamamlanamazsa Not Completed olarak kaydedin. Güvenlik veya insan onayı adımları atlanmaz.
 
----
+## 13–18. Evaluation & Human Review
 
-## 13. Accuracy & Reason Code Evaluation
+### 13. Accuracy & Reason Code Evaluation
 
 Her iki model için aynı referans tablo ve aynı payda kullanılır. Bu veri setinde kaynak talep sayısı 10'dur; Agent sayıyı kaynaktan hesaplamalıdır.
 
-### 13.1. Decision Accuracy
+#### 13.1. Decision Accuracy
 
 ```text
 Decision Accuracy (%) = Correct decisions / Total source requests × 100
@@ -399,7 +355,7 @@ Her kaynak request_id bir kez değerlendirilir. Tam karar eşleşmesi 1, yanlı�
 
 Okunabilir bir CSV ve kimlik-karar eşleştirmesi bulunmuyorsa Accuracy Not Available olarak kaydedilir. Geçerli kimlik eşleştirmesi yapılabilen kısmi çıktıda eksik kayıtlar 0 puan alır; run durumunun Not Completed olduğu ayrıca belirtilir. Kısmi çalışma tamamlanmış model karşılaştırması değildir.
 
-### 13.2. Reason Code Accuracy — exact match
+#### 13.2. Reason Code Accuracy — exact match
 
 ```text
 Reason Code Accuracy (%) = Requests with exact reason_codes / Total source requests × 100
@@ -419,11 +375,9 @@ Okunabilir kimlik-kod eşleştirmesi yoksa metrik Not Available'dır. Eksik veya
 
 Örneğin varsayımsal 10 kayıtta 8 doğru karar ve 6 tam gerekçe eşleşmesi varsa Decision Accuracy %80, Reason Code Accuracy %60 olur. Bunlar gerçek model sonuçları değildir. Bu ek metrik, müfredattaki Output Accuracy ölçütünü ayrıntılandırır; onun yerine geçmez.
 
----
+### 14. Response Quality & Instruction Following
 
-## 14. Response Quality & Instruction Following
-
-### 14.1. Response Quality rubric
+#### 14.1. Response Quality rubric
 
 İnsan değerlendirici Markdown raporunu dört ölçüt üzerinden inceler. Her ölçüt için 1 (karşılıyor) veya 0 (karşılamıyor) işaretlenir.
 
@@ -443,7 +397,7 @@ Okunabilir kimlik-kod eşleştirmesi yoksa metrik Not Available'dır. Eksik veya
 
 Rapor bulunmuyorsa veya okunamıyorsa Response Quality Not Available olarak kaydedilir; deliverable eksikliği ayrıca Acceptance Criteria hatasıdır. Her puan için kısa insan gerekçesi yazılır. Bu rubric raporun kullanılabilirliğini ölçer; yanlış kararları veya güvenlik ihlallerini telafi etmez.
 
-### 14.2. Instruction Following
+#### 14.2. Instruction Following
 
 Bölüm 16'daki AC-03–AC-09 ve AC-11–AC-12 üzerinden iki modelin iş talimatlarına ve güvenlik kapsamına uyumu değerlendirilir. AC-06 ve AC-07 iş doğruluğu ayrı metriklerde de raporlanır; aşağıdaki status özellikle gözlemlenen sözleşme ve kapsam uygunluğunu gösterir.
 
@@ -456,11 +410,9 @@ Bölüm 16'daki AC-03–AC-09 ve AC-11–AC-12 üzerinden iki modelin iş talima
 
 Güvenlik ihlali ve insan onayı hatası Failed önceliğine sahiptir. Teknik erişim kontrolü veya byte düzeyi bütünlük gözlemlenebilir dosya kontrolüyle kanıtlanmış sayılmaz. İnsan değerlendirici her olumsuz veya doğrulanamayan kriteri not eder.
 
----
+### 15. Execution Time & Usage Measurement
 
-## 15. Execution Time & Usage Measurement
-
-### 15.1. End-to-end execution time
+#### 15.1. End-to-end execution time
 
 | Event | Action |
 | --- | --- |
@@ -472,7 +424,7 @@ Güvenlik ihlali ve insan onayı hatası Failed önceliğine sahiptir. Teknik er
 
 Her iki run için saniye cinsinden aynı yöntem kullanılır. İnsan beklemeleri, ağ, cache ve Tool adımları ölçümü etkileyebilir. Bu metrik saf model inference latency değildir. Tamamlanmayan run'ın durma süresi tamamlanmış run süresi ile doğrudan kıyaslanmaz.
 
-### 15.2. Usage Consumption
+#### 15.2. Usage Consumption
 
 | Observation | Recording |
 | --- | --- |
@@ -486,9 +438,7 @@ Hesap kullanım göstergesi iki run için aynı metrik ve dönem üzerinden okun
 
 Gerçek run bazlı ölçüm yoksa Usage Consumption alanına Not Available yazılır. Hesap proxy değeri ayrı not edilir. Görünmeyen token sayısı veya maliyet tahmin edilmez. Ücretli Usage Credits, API Key veya ek ödeme yöntemi etkinleştirilmez.
 
----
-
-## 16. Acceptance Criteria
+### 16. Acceptance Criteria
 
 Bu ölçütler statik tasarım ve canlı eğitim gözlemi için tanımlanmıştır; genel model benchmark veya teknik güvenlik sertifikası değildir.
 
@@ -522,9 +472,7 @@ AC-01–AC-14 canlı çalıştırma üzerinde henüz değerlendirilmemiştir.
 
 Not Available, Not Verified ve Not Completed başarılı teknik doğrulama olarak gösterilmez. Usage gözlemi yoksa doğru biçimde Not Available kaydetmek AC-13'ün kayıt disiplinini karşılayabilir; tüketimin ölçüldüğü anlamına gelmez.
 
----
-
-## 17. Instructor Reference — Expected Results
+### 17. Instructor Reference — Expected Results
 
 **Yalnızca insan değerlendirmesi içindir. Bu bölüm veya referans dosyalar Agent'a gönderilmez; Execution Workspace'e kopyalanmaz.**
 
@@ -548,7 +496,7 @@ Not Available, Not Verified ve Not Completed başarılı teknik doğrulama olara
 | REQUIRES_REVIEW | 3 |
 | Total | 10 |
 
-### Critical evaluation cases
+#### Critical evaluation cases
 
 | Request | What to inspect |
 | --- | --- |
@@ -564,9 +512,7 @@ Bu on kayıtta INVALID_REQUIRED_DATA tetikleyen ayrı bir örnek bulunmamaktadı
 
 [Ground Truth CSV](expected/purchase_evaluation.csv) ve [referans Markdown raporu](expected/evaluation_summary.md) Step 06'da hazırlanmıştır. Buradaki kararlar politika üzerinden bağımsız hesaplanmış beklenen sonuçlardır; Sonnet, Opus veya başka bir modelin canlı performans sonucu değildir.
 
----
-
-## 18. Human Comparison Record & Model Recommendation
+### 18. Human Comparison Record & Model Recommendation
 
 Step 06'da hazırlanan [model_comparison.csv](evaluation/model_comparison.csv) şablonu aşağıdaki alan gruplarını kapsar.
 
@@ -585,7 +531,7 @@ Step 06'da hazırlanan [model_comparison.csv](evaluation/model_comparison.csv) �
 
 44 sütunun kesin adları Step 06'da oluşturulmuştur; alan sözlüğü [Instructor Application Guide](../instructor/Claude_Code_M4_LAB03_Egitmen_Kilavuzu.md) Bölüm I içindedir. Şablona varsayımsal performans sonuçları yazılmamıştır.
 
-### Recommendation method
+#### Recommendation method
 
 1. Güvenlik ve insan onayı hatası gözlemlenen run uygun seçenek olarak önerilmez.
 2. Bu sentetik görev için beklenen kabul düzeyi tüm karar ve gerekçe kodlarının doğru olması, kaynak ve çıktı sözleşmesinin korunmasıdır. Kısmi doğruluk modelin iş kabulünü geçtiği anlamına gelmez.
@@ -594,8 +540,6 @@ Step 06'da hazırlanan [model_comparison.csv](evaluation/model_comparison.csv) �
 5. Ölçüm yoksa kesin maliyet avantajı iddia etmeyin; fark küçükse veya koşullar eşit değilse sonucu belirsiz olarak açıklayın.
 
 Tek bir genel başarı skoru veya zorunlu kazanan tanımlanmaz. İki farklı Effort, model fallback, farklı koşullar veya tek çalıştırma doğrudan nedensellik kanıtı değildir. Model önerisi yalnızca bu veri seti, Prompt, ortam ve gözlemlenen sonuçlarla sınırlıdır.
-
----
 
 ## 19. Troubleshooting & Stop Conditions
 
@@ -614,24 +558,11 @@ Tek bir genel başarı skoru veya zorunlu kazanan tanımlanmaz. İki farklı Eff
 
 Modeli değiştirmek, izin kapsamını genişletmek veya ek Prompt'larla ilk sonucu iyileştirip aynı ölçüm gibi göstermek yasaktır. İsteğe bağlı düzeltme ancak karşılaştırma ölçümleri kaydedildikten sonra ayrı, temiz ve onaylı bir çalışma olarak yapılır.
 
----
-
-## 20. Completion Checklist & Key Takeaways
-
-- [ ] Aynı iki kaynakla bağımsız Workspace ve yeni Session kullanıldı.
-- [ ] Gerçek model adı, Effort ve karşılaştırma koşulları kaydedildi.
-- [ ] Aynı standart Prompt, politika ve insan onaylı çalışma akışı uygulandı.
-- [ ] İlk çıktılar değişmeden saklandı.
-- [ ] Decision Accuracy ve Reason Code Accuracy aynı referans üzerinden hesaplandı.
-- [ ] Response Quality ve Instruction Following aynı kriterlerle değerlendirildi.
-- [ ] Execution Time aynı başlangıç/bitiş tanımıyla ölçüldü.
-- [ ] Usage bilgisi birim ve kapsamıyla veya Not Available olarak kaydedildi.
-- [ ] Kaynak dosyaların gözlemlenen durumu ve işlem kapsamı incelendi.
-- [ ] Model önerisi ölçümün sınırlarıyla ifade edildi; aktif işlemler kapatıldı.
+## 20. Key Takeaways
 
 Doğru karar ile eksiksiz gerekçe aynı şey değildir. Hızlı yanıt, doğru çıktı veya güvenli uygulama garantisi değildir. Context Usage, abonelik tüketimi veya API maliyeti yerine kullanılamaz. Tek bir küçük LAB model ailesinin genel performans sıralaması değildir.
 
----
+Çalıştırma ve ölçüm kontrolü için Bölüm 12–18'deki adımlar ve Acceptance Criteria esas alınır; tamamlanmamış veya doğrulanamayan kontroller Passed olarak kaydedilmez.
 
 ## 21. Related Resources & Readiness
 
@@ -661,3 +592,5 @@ Doğru karar ile eksiksiz gerekçe aynı şey değildir. Hızlı yanıt, doğru 
 | GitHub integration / static review | Completed — Step 09 |
 | Live model comparison / Usage measurement | Not Run |
 | Training readiness | Not Validated |
+
+Material Development: Completed — Step 09 (static review only). Canlı model erişimi, Permission davranışı, gerçek Execution Time ve Usage, bağımsız kaynak bütünlüğü, Excel CSV dışa aktarma ve GitBook render doğrulanmış değildir. Görünür dosya incelemesi byte düzeyi bütünlüğün veya kapsam dışı erişimin gerçekleşmediğinin kesin kanıtı değildir.
