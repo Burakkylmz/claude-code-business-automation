@@ -25,7 +25,7 @@ Bu görev analiz ve raporlamadır; gerçek talep açılmaz, atanmaz, kapatılmaz
 
 ### 2.1. Instructor preflight
 
-[Module prerequisites](../README.md#3-prerequisites--teaching-sequence) ve [Security Guidelines](../../../docs/security-guidelines.md) uygulanır.
+[Module prerequisites](../README.md#3-prerequisites--teaching-sequence) ve [Security & Data Protection](../../../README.md#security--data-protection) uygulanır.
 
 | Capability | Required evidence |
 | --- | --- |
@@ -410,10 +410,10 @@ Bu LAB'da Feedback Loop ilk raporların değiştirilmesi değildir. İnsan eksik
 - [Module 07 — Overview](../README.md)
 - [Primary dataset](input/operational_requests.md)
 - [Additional dataset](input/additional_requests.md)
-- [Architecture Decisions](../../../docs/decisions.md)
-- [Demo Development Standards](../../../docs/demo-standards.md)
-- [Security Guidelines](../../../docs/security-guidelines.md)
-- [Setup Guide](../../../docs/setup-guide.md)
+- [Training Architecture](../../../README.md#training-architecture)
+- [Demo Execution Guidelines](../../../README.md#demo-execution-guidelines)
+- [Security & Data Protection](../../../README.md#security--data-protection)
+- [Desktop Preparation](../../../README.md#getting-started)
 - [Claude Code — Instructions and Memory](https://code.claude.com/docs/en/memory)
 - [Claude Code — Desktop](https://code.claude.com/docs/en/desktop)
 - [Claude Code — Context Window](https://code.claude.com/docs/en/context-window)

@@ -49,7 +49,7 @@ Business Professionals — Non-developers. Claude Desktop Code / Local, Syntheti
 | WSL / Docker | Not required |
 | Administrator privileges | Not required; yetki yükseltilmez |
 
-Katılımcının gerçek kişisel dosyaları, kurumsal verileri veya üretim sistemleri kullanılmaz. Kurulum için [Setup Guide](../../docs/setup-guide.md), güvenlik politikaları için [Security Guidelines](../../docs/security-guidelines.md) incelenir.
+Katılımcının gerçek kişisel dosyaları, kurumsal verileri veya üretim sistemleri kullanılmaz. Kurulum için [Desktop Preparation](../../README.md#getting-started), güvenlik politikaları için [Security & Data Protection](../../README.md#security--data-protection) incelenir.
 
 | Section | Topics |
 | --- | --- |
@@ -386,7 +386,7 @@ Agent'ın teknik yeteneği, kullanıcının verdiği iş yetkisiyle aynı değil
 
 Güvenilmeyen kaynak içerikleri yeni yetki oluşturmaz. En güvenilir başlangıç, gerçek hassas verileri çalışma ortamına hiç almamaktır. Checkpointing bağımsız Backup'ın yerine geçmez; başarılı dosya üretimi de güvenlik kabulünü kanıtlamaz.
 
-Yalnızca sentetik veri kullanılır; gerçek Credential, kişisel veri, ticari sır veya Production erişimi verilmez. Aktif güvenlik yapılandırmaları değiştirilmez. Gereksiz entegrasyonlar ve gerçek yıkıcı işlemler yasaktır. Uygulamaya özgü Stop Conditions ve güvenlik kuralları LAB README'de, genel politikalar [Security Guidelines](../../docs/security-guidelines.md) içinde tanımlanır.
+Yalnızca sentetik veri kullanılır; gerçek Credential, kişisel veri, ticari sır veya Production erişimi verilmez. Aktif güvenlik yapılandırmaları değiştirilmez. Gereksiz entegrasyonlar ve gerçek yıkıcı işlemler yasaktır. Uygulamaya özgü Stop Conditions ve güvenlik kuralları LAB README'de, genel politikalar [Security & Data Protection](../../README.md#security--data-protection) içinde tanımlanır.
 
 ## 8. Material & Training Readiness
 
@@ -400,10 +400,10 @@ Bu kayıt materyal geliştirme ve statik entegrasyon durumunu gösterir. AC-01�
 ## 9. Related Resources
 
 - [Repository Home](../../README.md)
-- [Architecture Decisions](../../docs/decisions.md)
-- [Setup Guide](../../docs/setup-guide.md)
-- [Demo Development Standards](../../docs/demo-standards.md)
-- [Security Guidelines](../../docs/security-guidelines.md)
+- [Training Architecture](../../README.md#training-architecture)
+- [Desktop Preparation](../../README.md#getting-started)
+- [Demo Execution Guidelines](../../README.md#demo-execution-guidelines)
+- [Security & Data Protection](../../README.md#security--data-protection)
 - [Module 02 — Claude Code Environments & Workspace Management](../module-02/README.md)
 
 - [Claude Code Desktop](https://code.claude.com/docs/en/desktop)

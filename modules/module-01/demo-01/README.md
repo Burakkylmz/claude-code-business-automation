@@ -57,7 +57,7 @@ Bu demo kapsamında katılımcıların programlama dili kullanması veya Claude 
 | Claude Code CLI / PowerShell | Instructor / optional; Agent mevcut Shell kullanabilir |
 | Node.js, MCP, CLAUDE.md, Git Worktree | Not required |
 
-[Setup Guide](../../../docs/setup-guide.md) ve [Architecture Decisions](../../../docs/decisions.md) temel referanstır. Araç eksikse izinsiz paket/yazılım kurulumu yapılmaz; eğitmen doğrulanmış alternatif belirler.
+[Desktop Preparation](../../../README.md#getting-started) ve [Training Architecture](../../../README.md#training-architecture) temel referanstır. Araç eksikse izinsiz paket/yazılım kurulumu yapılmaz; eğitmen doğrulanmış alternatif belirler.
 
 ### Repository Directory
 
@@ -230,7 +230,7 @@ Harici sistem erişimi kısıtlaması, görev için gereksiz Web, MCP, API ve di
 
 Working Directory, Plan Mode ve Prompt Constraints tek başına tam bir güvenlik sınırı oluşturmaz. Manual Mode her işlemin ayrıca onaylanacağını garanti etmez. Gereksiz Computer Use, browser integration, Remote Control, MCP ve ek klasör izinleri kullanılmaz.
 
-Detaylı güvenlik prensipleri için [Security Guidelines](../../../docs/security-guidelines.md) dokümanı incelenmelidir.
+Detaylı güvenlik prensipleri için [Security & Data Protection](../../../README.md#security--data-protection) dokümanı incelenmelidir.
 
 ## 6. Execution Workflow
 
@@ -461,7 +461,7 @@ AC-01–AC-20 mevcut iş ve güvenlik kriterleridir; AC-21–AC-25 onaylı Deskt
 | SEC-D03 / SEC-D04 / ADR-006 — Source protection and output scope | AC-14, AC-24 |
 | ADR-004 / ADR-007 — Separate Chat comparison and Ground Truth Isolation | AC-19, AC-25 |
 
-AC-19 ve AC-20 ortak güvenlik kriterleridir. AC-21–AC-25 mevcut mimari kararları doğrulamak için eklenmiştir. Bu eşleştirme Business Requirements kapsamını değiştirmez. ADR tanımları için [Architecture Decisions](../../../docs/decisions.md) incelenir.
+AC-19 ve AC-20 ortak güvenlik kriterleridir. AC-21–AC-25 mevcut mimari kararları doğrulamak için eklenmiştir. Bu eşleştirme Business Requirements kapsamını değiştirmez. Genel mimari yaklaşım için [Training Architecture](../../../README.md#training-architecture) incelenir; bu özet ayrıntılı ADR kayıtlarının yerine geçmez.
 
 ### Test Cases
 
@@ -611,10 +611,10 @@ Ready for Training ancak tüm materyaller hazır olduğunda, ayrı Chat ve clean
 ### Repository Documentation
 
 - [Module 01 Overview](../README.md)
-- [Architecture Decisions](../../../docs/decisions.md)
-- [Setup Guide](../../../docs/setup-guide.md)
-- [Demo Development Standards](../../../docs/demo-standards.md)
-- [Security Guidelines](../../../docs/security-guidelines.md)
+- [Training Architecture](../../../README.md#training-architecture)
+- [Desktop Preparation](../../../README.md#getting-started)
+- [Demo Execution Guidelines](../../../README.md#demo-execution-guidelines)
+- [Security & Data Protection](../../../README.md#security--data-protection)
 
 ### Official Resources
 

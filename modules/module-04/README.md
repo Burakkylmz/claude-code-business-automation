@@ -39,7 +39,7 @@ Katılımcılar ayrıca Reasoning ve Effort ayarlarını ayırt eder, Instructio
 | CLI, Git, Python, Node.js | Katılımcı için zorunlu değildir |
 | API Key / Usage Credits | LAB için zorunlu değildir |
 
-Yalnızca sentetik veriler kullanılır. Erişilemeyen modeller için hesap, ödeme veya kurum ayarları onaysız değiştirilmez. Bkz. [Setup Guide](../../docs/setup-guide.md) ve [Security Guidelines](../../docs/security-guidelines.md).
+Yalnızca sentetik veriler kullanılır. Erişilemeyen modeller için hesap, ödeme veya kurum ayarları onaysız değiştirilmez. Bkz. [Desktop Preparation](../../README.md#getting-started) ve [Security & Data Protection](../../README.md#security--data-protection).
 
 | Section | Topics |
 | --- | --- |
@@ -318,10 +318,10 @@ Bu kayıt materyal geliştirme ve statik entegrasyon durumudur. Gerçek eğitim 
 ## 9. Related Resources
 
 - [Repository Home](../../README.md)
-- [Architecture Decisions](../../docs/decisions.md)
-- [Setup Guide](../../docs/setup-guide.md)
-- [Demo Development Standards — Model Selection Standards](../../docs/demo-standards.md)
-- [Security Guidelines](../../docs/security-guidelines.md)
+- [Training Architecture](../../README.md#training-architecture)
+- [Desktop Preparation](../../README.md#getting-started)
+- [Demo Execution Guidelines](../../README.md#demo-execution-guidelines)
+- [Security & Data Protection](../../README.md#security--data-protection)
 - [Module 03 — Permission Modes, Security & Data Protection](../module-03/README.md)
 
 - [Models overview](https://platform.claude.com/docs/en/models/overview)

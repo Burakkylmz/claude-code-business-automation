@@ -48,7 +48,7 @@ Bu değerler analitik sınıflandırma sonucudur. Gerçek harcama, ödeme, satı
 
 Model adı, sürüm bilgisi ve Effort seçeneği gerçek arayüz üzerinden kontrol edilir; bulunmayan bilgi uydurulmaz. Opus yoksa Haiku ve Sonnet karşılaştırması tercih edilir. Yalnızca tek model varsa tek run yapılabilir; iki model karşılaştırması Not Completed olarak kaydedilir.
 
-Bkz. [Setup Guide](../../../docs/setup-guide.md), [Module 04 Overview](../README.md).
+Bkz. [Desktop Preparation](../../../README.md#getting-started), [Module 04 Overview](../README.md).
 
 ### Training repository structure
 
@@ -567,10 +567,10 @@ Doğru karar ile eksiksiz gerekçe aynı şey değildir. Hızlı yanıt, doğru 
 ## 21. Related Resources & Readiness
 
 - [Module 04 Overview](../README.md)
-- [Architecture Decisions](../../../docs/decisions.md)
-- [Demo Development Standards](../../../docs/demo-standards.md)
-- [Setup Guide](../../../docs/setup-guide.md)
-- [Security Guidelines](../../../docs/security-guidelines.md)
+- [Training Architecture](../../../README.md#training-architecture)
+- [Demo Execution Guidelines](../../../README.md#demo-execution-guidelines)
+- [Desktop Preparation](../../../README.md#getting-started)
+- [Security & Data Protection](../../../README.md#security--data-protection)
 - [Module 03 — Permission Modes, Security & Data Protection](../../module-03/README.md)
 - [Procurement Policy](input/procurement_policy.md)
 - [Standard Prompts](prompts.md)

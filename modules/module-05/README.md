@@ -39,7 +39,7 @@ Katılımcılar ayrıca Input/Output Definition, Deliverables, Clarification, Hu
 | CLI, Git, Python, Node.js | Katılımcı için zorunlu değildir |
 | API Key / paid Usage Credits | LAB için zorunlu değildir |
 
-Yalnızca sentetik veri kullanılır. Önceki modüllerin güvenlik ve bağımsız doğrulama standartları korunur. Bkz. [Setup Guide](../../docs/setup-guide.md) ve [Security Guidelines](../../docs/security-guidelines.md).
+Yalnızca sentetik veri kullanılır. Önceki modüllerin güvenlik ve bağımsız doğrulama standartları korunur. Bkz. [Desktop Preparation](../../README.md#getting-started) ve [Security & Data Protection](../../README.md#security--data-protection).
 
 | Section | Topics |
 | --- | --- |
@@ -71,7 +71,7 @@ Bu ayrım mutlak değildir. Traditional Prompt yapılandırılmış olabilir; Ag
 
 ### Structured Prompt Framework
 
-Onaylı müfredat sekiz temel bileşeni tanımlar. [Demo Development Standards — Bölüm 16](../../docs/demo-standards.md) Business Rules'u ayrıca ayırır. Eğitimde dokuz bileşenli framework kullanılır.
+Onaylı müfredat sekiz temel bileşeni tanımlar. Bu eğitimde Business Rules ayrı bir bileşen olarak ele alınır ve dokuz bileşenli framework kullanılır.
 
 | Component | Responsibility | Key question |
 | --- | --- | --- |
@@ -393,10 +393,10 @@ Bu kayıt materyal geliştirme ve statik entegrasyon durumudur. Canlı Agent dav
 ## 9. Related Resources
 
 - [Repository Home](../../README.md)
-- [Architecture Decisions](../../docs/decisions.md)
-- [Setup Guide](../../docs/setup-guide.md)
-- [Demo Development Standards](../../docs/demo-standards.md)
-- [Security Guidelines](../../docs/security-guidelines.md)
+- [Training Architecture](../../README.md#training-architecture)
+- [Desktop Preparation](../../README.md#getting-started)
+- [Demo Execution Guidelines](../../README.md#demo-execution-guidelines)
+- [Security & Data Protection](../../README.md#security--data-protection)
 - [Module 03 — Permission Modes, Security & Data Protection](../module-03/README.md)
 - [Module 04 — Model Selection & Usage Management](../module-04/README.md)
 

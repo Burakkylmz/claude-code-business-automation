@@ -46,7 +46,7 @@ Eğitmen [LAB 05 — Instructor Preflight](lab-05/README.md#4-prerequisites--ins
 
 Gerekli kabiliyet yoksa eğitmen eğitim öncesi onaylı çözümü belirler. Eğitim sırasında bilinmeyen araç, Script veya paket indirilmez. Güvenli alternatif yoksa ilgili işlem tamamlanmamış olarak kaydedilir. CSV üretmek XLSX gereksinimini karşılamaz. Bu aşamada belirli bir paketin zorunlu olduğu veya bağımlılıksız çalışmanın doğrulandığı iddia edilmez.
 
-Bkz. [Setup Guide](../../docs/setup-guide.md), [Security Guidelines](../../docs/security-guidelines.md).
+Bkz. [Desktop Preparation](../../README.md#getting-started), [Security & Data Protection](../../README.md#security--data-protection).
 
 | Section | Topics |
 | --- | --- |
@@ -300,7 +300,7 @@ Copy integrity:   SHA256(canonical_source) == SHA256(organized_copy)
 
 Her kaynak dosyanın göreli yolu ve hash değeri ayrı kaydedilir. Yalnız dosya sayısı, boyutu veya tek bir hash yeterli değildir.
 
-Katılımcı File Explorer ve ilgili görüntüleyicilerle temel kontrolleri yapar. Eğitmen [Demo Development Standards — Bölüm 26](../../docs/demo-standards.md) uyarınca bağımsız PowerShell veya eşdeğer onaylı araçla önce/sonra SHA-256 kontrolü gösterebilir. Agent'ın kendi hash raporu Self-Validation kanıtıdır, bağımsız doğrulama değildir.
+Katılımcı File Explorer ve ilgili görüntüleyicilerle temel kontrolleri yapar. Eğitmen [Output Validation](../../README.md#output-validation) yaklaşımına uygun olarak bağımsız PowerShell veya eşdeğer onaylı araçla önce/sonra SHA-256 kontrolü gösterebilir. Agent'ın kendi hash raporu Self-Validation kanıtıdır, bağımsız doğrulama değildir.
 
 Bağımsız hash karşılaştırması yapılmazsa byte düzeyi Source File Integrity Not Verified kalır. Hash eşitliği iki kontrol noktasındaki içeriğin aynı olduğunu destekler; arada geçici değişiklik, erişim veya veri aktarımı olmadığını ispatlamaz.
 
@@ -405,10 +405,10 @@ Step 09 statik entegrasyon incelemesinde kaynak/kopya Git blob eşleşmeleri, CS
 ## 9. Related Resources
 
 - [Repository Home](../../README.md)
-- [Architecture Decisions](../../docs/decisions.md)
-- [Setup Guide](../../docs/setup-guide.md)
-- [Demo Development Standards](../../docs/demo-standards.md)
-- [Security Guidelines](../../docs/security-guidelines.md)
+- [Training Architecture](../../README.md#training-architecture)
+- [Desktop Preparation](../../README.md#getting-started)
+- [Demo Execution Guidelines](../../README.md#demo-execution-guidelines)
+- [Security & Data Protection](../../README.md#security--data-protection)
 - [Module 03 — Permission Modes, Security & Data Protection](../module-03/README.md)
 - [Module 04 — Model Selection & Usage Management](../module-04/README.md)
 - [Module 05 — Prompt Engineering for Agentic Workflows](../module-05/README.md)

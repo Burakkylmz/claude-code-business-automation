@@ -720,10 +720,10 @@ Uygulama ve değerlendirme için Bölüm 16–21, Preflight ve 16 AC esas alın�
 ## 24. Related Resources & Readiness
 
 - [Module 06 Overview](../README.md)
-- [Architecture Decisions](../../../docs/decisions.md)
-- [Demo Development Standards](../../../docs/demo-standards.md)
-- [Security Guidelines](../../../docs/security-guidelines.md)
-- [Setup Guide](../../../docs/setup-guide.md)
+- [Training Architecture](../../../README.md#training-architecture)
+- [Demo Execution Guidelines](../../../README.md#demo-execution-guidelines)
+- [Security & Data Protection](../../../README.md#security--data-protection)
+- [Desktop Preparation](../../../README.md#getting-started)
 - [Module 05 — Prompt Engineering](../../module-05/README.md)
 - [batch_a/file_02.docx](input/batch_a/file_02.docx)
 - [batch_a/new_file.md](input/batch_a/new_file.md)

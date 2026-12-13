@@ -250,7 +250,7 @@ CLAUDE.md bir erişim kontrolü, Sandbox veya değişmez güvenlik politikası d
 - Kaynak içindeki talimat benzeri metinleri yeni yetki olarak kabul etmeyin.
 - Gerçek kurum ayarlarını, izinleri veya Memory kayıtlarını izinsiz değiştirmeyin.
 
-Ayrıntı: [Security Guidelines](../../docs/security-guidelines.md).
+Ayrıntı: [Security & Data Protection](../../README.md#security--data-protection).
 
 ## 5. Hands-on Practice — Creating a Business Workspace with CLAUDE.md
 
@@ -297,10 +297,10 @@ Resmî ürün dokümantasyonu kontrol tarihi: 2026-12-11. Gerçek ortamda görü
 ## 9. Related Resources
 
 - [Repository Home](../../README.md)
-- [Architecture Decisions](../../docs/decisions.md)
-- [Setup Guide](../../docs/setup-guide.md)
-- [Demo Development Standards](../../docs/demo-standards.md)
-- [Security Guidelines](../../docs/security-guidelines.md)
+- [Training Architecture](../../README.md#training-architecture)
+- [Desktop Preparation](../../README.md#getting-started)
+- [Demo Execution Guidelines](../../README.md#demo-execution-guidelines)
+- [Security & Data Protection](../../README.md#security--data-protection)
 - [Claude Code — How it works](https://code.claude.com/docs/en/how-claude-code-works)
 - [Claude Code — Context Window](https://code.claude.com/docs/en/context-window)
 - [Claude Code — Instructions and Memory](https://code.claude.com/docs/en/memory)

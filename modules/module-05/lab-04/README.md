@@ -42,7 +42,7 @@ Gerçek görev atama, e-posta, bildirim, sistem güncellemesi veya talep kapatma
 
 [Module 05 — Prerequisites](../README.md#3-prerequisites--teaching-sequence) koşullarını kontrol edin. Code/Local, aynı model ve desteklenen Effort, File Explorer, Text Editor, Markdown ve CSV okuyucu gerekir.
 
-Eğitimden önce uygulama erişimi, model seçenekleri ve Plan/Manual desteği kontrol edilir. Uygun model veya izin akışı yoksa canlı çalıştırma Not Run olarak kaydedilir. Bkz. [Setup Guide](../../../docs/setup-guide.md), [Module 05 Overview](../README.md).
+Eğitimden önce uygulama erişimi, model seçenekleri ve Plan/Manual desteği kontrol edilir. Uygun model veya izin akışı yoksa canlı çalıştırma Not Run olarak kaydedilir. Bkz. [Desktop Preparation](../../../README.md#getting-started), [Module 05 Overview](../README.md).
 
 ### Training repository structure
 
@@ -654,10 +654,10 @@ Uygulama ve değerlendirme için Bölüm 14–19 esas alınır; ilk sonuçlar, C
 ## 22. Related Resources & Readiness
 
 - [Module 05 Overview](../README.md)
-- [Architecture Decisions](../../../docs/decisions.md)
-- [Demo Development Standards](../../../docs/demo-standards.md)
-- [Security Guidelines](../../../docs/security-guidelines.md)
-- [Setup Guide](../../../docs/setup-guide.md)
+- [Training Architecture](../../../README.md#training-architecture)
+- [Demo Execution Guidelines](../../../README.md#demo-execution-guidelines)
+- [Security & Data Protection](../../../README.md#security--data-protection)
+- [Desktop Preparation](../../../README.md#getting-started)
 - [Module 04 — Model Selection & Usage Management](../../module-04/README.md)
 - [Operational Requests](input/operational_requests.csv)
 - [Business Brief — human only](business_brief.md)

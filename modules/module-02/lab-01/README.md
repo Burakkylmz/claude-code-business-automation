@@ -38,9 +38,9 @@ Bu LAB'da Agent görevleri yalnızca **raporlar**. Toplantı daveti göndermek, 
 
 ## 2. Prerequisites & Workspace Structure
 
-[Module 02 — Prerequisites](../README.md#3-prerequisites--teaching-sequence) ve [Setup Guide](../../../docs/setup-guide.md) koşullarını kontrol edin. Code/Local ve Plan/Manual erişimi, File Explorer, Text Editor ve CSV okuyucu gereklidir.
+[Module 02 — Prerequisites](../README.md#3-prerequisites--teaching-sequence) ve [Desktop Preparation](../../../README.md#getting-started) koşullarını kontrol edin. Code/Local ve Plan/Manual erişimi, File Explorer, Text Editor ve CSV okuyucu gereklidir.
 
-Kurulu bir Shell veya Runtime Agent tarafından kullanılabilir; belirli bir Runtime, komut veya Tool Call sırası şart koşulmaz. Mevcut araçlarla görev gerçekleştirilemiyorsa eğitmene bildirilir. Kurulum ve erişim için [Setup Guide](../../../docs/setup-guide.md) incelenir.
+Kurulu bir Shell veya Runtime Agent tarafından kullanılabilir; belirli bir Runtime, komut veya Tool Call sırası şart koşulmaz. Mevcut araçlarla görev gerçekleştirilemiyorsa eğitmene bildirilir. Kurulum ve erişim için [Desktop Preparation](../../../README.md#getting-started) incelenir.
 
 ### Training Repository
 
@@ -287,7 +287,7 @@ Aksiyon metinleri birebir aynı olmak zorunda değildir; anlam ve alan değerler
 - Agent toplantı notlarındaki görevleri gerçek işlemlere dönüştürmez; e-posta göndermez, dosya taşımaz, satın alma yapmaz.
 - Mevcut çıktı üzerine yazma veya kapsam dışı işlem gerekiyorsa önce kullanıcıya bildirilir; yetki genişletilmez.
 
-Bkz. [Security Guidelines](../../../docs/security-guidelines.md) ve [Architecture Decisions](../../../docs/decisions.md).
+Bkz. [Security & Data Protection](../../../README.md#security--data-protection) ve [Training Architecture](../../../README.md#training-architecture).
 
 ### Troubleshooting
 
@@ -313,8 +313,8 @@ Bu LAB'da detaylı Permission Management (Module 03), Model Selection (Module 04
 ## 10. Related Resources & Readiness
 
 - [Module 02 Overview](../README.md)
-- [Setup Guide](../../../docs/setup-guide.md)
-- [Demo Development Standards](../../../docs/demo-standards.md)
+- [Desktop Preparation](../../../README.md#getting-started)
+- [Demo Execution Guidelines](../../../README.md#demo-execution-guidelines)
 - [Claude Code Desktop](https://code.claude.com/docs/en/desktop)
 
 | Component | Status |

@@ -46,7 +46,7 @@ Bu modül eğitmen tarafından yönetilen Live Demo ve kavramsal anlatımdan olu
 | Claude Code CLI | Instructor / Optional |
 | Node.js, MCP, CLAUDE.md | Not required for Module 01 |
 
-Kurulum için [Setup Guide](../../docs/setup-guide.md), mimari için [Architecture Decisions](../../docs/decisions.md) incelenir. Runtime veya araç bulunamazsa kurulum yapmadan eğitmene bildirilir.
+Kurulum için [Desktop Preparation](../../README.md#getting-started), mimari için [Training Architecture](../../README.md#training-architecture) incelenir. Runtime veya araç bulunamazsa kurulum yapmadan eğitmene bildirilir.
 
 ## 4. Core Concepts
 
@@ -282,7 +282,7 @@ flowchart TD
 
 AI Agent'ın Self-Validation ve farklı araçlarla Cross-Validation işlemleri Independent Validation değildir. Eğitmen fiziksel dosyaları, manuel/Excel hesaplarını ve referansları ayrı değerlendirir; bağımsız önce/sonra SHA-256 kanıtı yoksa Source File Integrity Not Verified kalır. Sayısal doğruluk, yönetim yorumlarının doğruluğunu garanti etmez.
 
-Yalnızca sentetik veriyle, yetkili araçlar ve insan onayıyla çalışılır. Kaynak koruma, Ground Truth isolation ve uygulamaya özgü güvenlik sınırları [Demo 01](demo-01/README.md) içinde tanımlanır. Genel kurallar: [Security Guidelines](../../docs/security-guidelines.md).
+Yalnızca sentetik veriyle, yetkili araçlar ve insan onayıyla çalışılır. Kaynak koruma, Ground Truth isolation ve uygulamaya özgü güvenlik sınırları [Demo 01](demo-01/README.md) içinde tanımlanır. Genel kurallar: [Security & Data Protection](../../README.md#security--data-protection).
 
 ## 5. Business Use Cases
 
@@ -378,10 +378,10 @@ Ancak katılımcıların bu kavramlara önceden hâkim olması beklenmemektedir.
 
 ### Repository Documentation
 
-- [Architecture Decisions](../../docs/decisions.md)
-- [Setup Guide](../../docs/setup-guide.md)
-- [Demo Development Standards](../../docs/demo-standards.md)
-- [Security Guidelines](../../docs/security-guidelines.md)
+- [Training Architecture](../../README.md#training-architecture)
+- [Desktop Preparation](../../README.md#getting-started)
+- [Demo Execution Guidelines](../../README.md#demo-execution-guidelines)
+- [Security & Data Protection](../../README.md#security--data-protection)
 - [Repository Home](../../README.md)
 
 ### Official Documentation

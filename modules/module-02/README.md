@@ -44,7 +44,7 @@ Module 01'deki Agentic AI, Tool Calling ve Human-in-the-Loop kavramlarının anl
 | Python, Node.js, yeni paketler | LAB tasarımında zorunlu bağımlılık değil |
 | MCP, Git Worktree, API Key | Not required for this LAB |
 
-Kurulum ve erişim için [Setup Guide](../../docs/setup-guide.md) incelenir. Katılımcının kendi bilgisayarındaki mevcut kurulum kullanılabilir. Ancak Code veya Local erişimi yoksa eğitmen desteklenen alternatifi değerlendirir; güvenlik kontrolleri aşılmaz.
+Kurulum ve erişim için [Desktop Preparation](../../README.md#getting-started) incelenir. Katılımcının kendi bilgisayarındaki mevcut kurulum kullanılabilir. Ancak Code veya Local erişimi yoksa eğitmen desteklenen alternatifi değerlendirir; güvenlik kontrolleri aşılmaz.
 
 LAB, düz metin ve CSV üretimi üzerine tasarlanmıştır. Belirli bir Runtime gerektirmemesi tasarım hedefidir; bütün cihazlarda çalıştığı henüz test edilmemiştir.
 
@@ -201,7 +201,7 @@ Repository'deki `README.md`, `prompts.md`, `expected/` ve önceki sonuçlar çal
 
 #### Access & Installation Verification
 
-Claude Desktop uygulamasını açın, hesabınıza giriş yapın ve Code sekmesinin erişilebilir olduğunu kontrol edin. Kurulum, hesap erişimi veya kurum politikası nedeniyle seçenekler kullanılamıyorsa [Setup Guide](../../docs/setup-guide.md) üzerinden ilerleyin. Bu modülün amacı ayrıntılı kurulum veya CLI konfigürasyonu değildir.
+Claude Desktop uygulamasını açın, hesabınıza giriş yapın ve Code sekmesinin erişilebilir olduğunu kontrol edin. Kurulum, hesap erişimi veya kurum politikası nedeniyle seçenekler kullanılamıyorsa [Desktop Preparation](../../README.md#getting-started) üzerinden ilerleyin. Bu modülün amacı ayrıntılı kurulum veya CLI konfigürasyonu değildir.
 
 #### Session Configuration
 
@@ -274,7 +274,7 @@ Eğitmen kılavuzu ve referans cevaplar Agent'ın Workspace'ine kopyalanmaz.
 
 Doğru ortam seçimi, doğru dosya kapsamı ve bilinçli insan kontrolü güvenilir Agentic Workflow için birlikte gereklidir. Katılımcının Terminal komutu yazması şart değildir; Agent'ın gerçekleştirdiği işlemleri anlaması önemlidir. Çıktı dosyalarını incelemek, yalnızca Agent'ın başarı mesajını okumaktan farklıdır.
 
-Workspace seçimi tek başına güvenlik sınırı değildir; Local Execution, Local Inference değildir. Yalnızca sentetik veri ve yetkili araçlarla çalışılır. Ayrıntılı güvenlik kuralları [Security Guidelines](../../docs/security-guidelines.md) içinde yer alır.
+Workspace seçimi tek başına güvenlik sınırı değildir; Local Execution, Local Inference değildir. Yalnızca sentetik veri ve yetkili araçlarla çalışılır. Ayrıntılı güvenlik kuralları [Security & Data Protection](../../README.md#security--data-protection) içinde yer alır.
 
 ## 8. Material & Training Readiness
 
@@ -288,10 +288,10 @@ PowerPoint sunumu ayrı dağıtılır: `Claude_Code_Module_02_Environments_Works
 ### Repository Documentation
 
 - [Repository Home](../../README.md)
-- [Architecture Decisions](../../docs/decisions.md)
-- [Setup Guide](../../docs/setup-guide.md)
-- [Demo Development Standards](../../docs/demo-standards.md)
-- [Security Guidelines](../../docs/security-guidelines.md)
+- [Training Architecture](../../README.md#training-architecture)
+- [Desktop Preparation](../../README.md#getting-started)
+- [Demo Execution Guidelines](../../README.md#demo-execution-guidelines)
+- [Security & Data Protection](../../README.md#security--data-protection)
 - [Module 01 — Claude Code & Agentic AI Fundamentals](../module-01/README.md)
 
 ### Official Documentation

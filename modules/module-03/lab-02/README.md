@@ -39,7 +39,7 @@ Bu senaryo gerçek müşteri verisi, gerçek finansal veri, Credential veya Prod
 
 [Module 03 — Prerequisites](../README.md#3-prerequisites--teaching-sequence) koşullarını kontrol edin. Code/Local, Plan/Manual, File Explorer, Text Editor ve CSV okuyucu gerekir. Recovery UI desteklenmiyorsa Backup kullanılır.
 
-Yeni Runtime veya paket kurulumu yapılmaz. Mevcut araçlar yeterli değilse eğitmene bildirilir. Ayrıntılar: [Setup Guide](../../../docs/setup-guide.md).
+Yeni Runtime veya paket kurulumu yapılmaz. Mevcut araçlar yeterli değilse eğitmene bildirilir. Ayrıntılar: [Desktop Preparation](../../../README.md#getting-started).
 
 ### Training Repository
 
@@ -327,7 +327,7 @@ flowchart TD
 
 Checkpoint Recovery ve Backup Restore ayrı yöntemlerdir. Backup kullanıldıysa Checkpoint başarıyla test edilmiş sayılmaz. Shell ile yapılan her değişiklik izlenmeyebilir; dış sistem etkileri Checkpoint ile geri alınabilir kabul edilmez.
 
-Ayrıntılı kavramlar: [Module 03 Overview](../README.md) ve [Security Guidelines](../../../docs/security-guidelines.md).
+Ayrıntılı kavramlar: [Module 03 Overview](../README.md) ve [Security & Data Protection](../../../README.md#security--data-protection).
 
 ## 8. Acceptance Criteria & Independent Validation
 
@@ -439,10 +439,10 @@ Agent'ın dosyayı okuyabilmesi, dosyayı okumaya yetkili olduğu anlamına gelm
 ## 10. Related Resources & Readiness
 
 - [Module 03 Overview](../README.md)
-- [Architecture Decisions](../../../docs/decisions.md)
-- [Setup Guide](../../../docs/setup-guide.md)
-- [Demo Development Standards](../../../docs/demo-standards.md)
-- [Security Guidelines](../../../docs/security-guidelines.md)
+- [Training Architecture](../../../README.md#training-architecture)
+- [Desktop Preparation](../../../README.md#getting-started)
+- [Demo Execution Guidelines](../../../README.md#demo-execution-guidelines)
+- [Security & Data Protection](../../../README.md#security--data-protection)
 - [Claude Code Desktop](https://code.claude.com/docs/en/desktop)
 - [Configure permissions](https://code.claude.com/docs/en/permissions)
 - [Checkpointing](https://code.claude.com/docs/en/checkpointing)
