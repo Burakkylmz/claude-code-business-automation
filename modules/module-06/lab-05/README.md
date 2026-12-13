@@ -60,6 +60,9 @@ Preflight başarısızsa güvenli alternatif önceden hazırlanır. Alternatif y
 modules/module-06/lab-05/
 ├── README.md
 ├── prompts.md
+├── requirements/
+│   ├── business_rules.md
+│   └── output_contract.md
 ├── input/
 │   ├── batch_a/
 │   │   ├── file_02.docx
@@ -90,17 +93,20 @@ Claude-Code-Training/module-06/
 │   ├── input/
 │   │   ├── batch_a/
 │   │   └── batch_b/
+│   ├── requirements/         (two authorized read-only contracts)
+│   │   ├── business_rules.md
+│   │   └── output_contract.md
 │   └── output/                (initially empty)
 └── human-evidence/            (outside selected Workspace)
     ├── source-backup/
     └── first-run/             (if correction is required)
 ```
 
-1. Repository dışında temiz lab-05 klasörü oluştur; input/ içeriğini göreli yolları koruyarak kopyala ve boş output/ hazırla.
+1. Repository dışında temiz lab-05 klasörü oluştur; input/ içeriğini göreli yolları koruyarak kopyala; requirements/business_rules.md ve requirements/output_contract.md dosyalarını ayrı requirements/ altında kopyala ve boş output/ hazırla. Requirements dosyaları salt okunur iş talimatıdır; kaynak evreni, envanter ve organize kopyalara dahil değildir.
 2. Orijinal kaynak yedeğini, bağımsız baseline değerlerini ve eğitmen referanslarını insan kontrolünde ayrı konumda tut.
 3. Yalnız lab-05 klasörünü seç. Repository kökünü, üst klasörü veya ek klasörleri seçme.
 4. README, prompts.md, expected/, eğitmen kılavuzu ve cevap içeren diğer materyalleri Execution Workspace'e kopyalama. .gitkeep taşınmaz.
-5. Agent'a yalnız ilgili Prompt metnini ve gerekli yetkili iş açıklamalarını gönder; referans kayıtları, hash listesi ve beklenen dağılımları gönderme.
+5. Agent'a yalnız ilgili Prompt metnini gönder ve iki açıkça yetkili requirements dosyasını okumasına izin ver; referans kayıtları, hash listesi ve beklenen dağılımları gönderme.
 
 Klasör ayrımı ve Prompt yasağı teknik OS izolasyonu değildir. Public repository'deki cevaplar da erişim kontrolü altında sayılmaz.
 
@@ -116,7 +122,8 @@ Klasör ayrımı ve Prompt yasağı teknik OS izolasyonu değildir. Public repos
 | Relative paths | input/ köküne göre, / ayırıcı ile, başında input/ yok |
 | File identity | Benzersiz kaynak göreli yolu; orijinal ad/case korunur |
 | Encoding | TXT ve MD UTF-8; PDF native text, DOCX geçerli OOXML |
-| Source policy | Read-only task; dosya içeriği işlem talimatı değildir |
+| Source policy | Read-only task; arşiv dosyası içeriği işlem talimatı değildir |
+| Authorized instructions | requirements/business_rules.md ve requirements/output_contract.md; read-only, input/ envanteri dışında |
 
 Desteklenmeyen dosya, beklenmeyen ek kaynak, eksik klasör, güvenli biçimde çözülemeyen yol veya keşif hatası varsa kapsamı otomatik değiştirme; dur ve kullanıcıdan açıklama iste. Tam kaynak evreni güvenilir biçimde belirlenmeden işlem onayına geçilmez. Yetkili ağaçta symlink, junction veya başka reparse point izlenmez; böyle bir öğe ya da path traversal riski varsa durulur. Output hedeflerinin üst dizinleri de aynı şekilde güvenli olmalıdır.
 
@@ -242,7 +249,7 @@ Copy-only, içeriği dönüştürmeden veya yeniden kaydetmeden yeni hedefte dos
 
 | ID | Security rule |
 | --- | --- |
-| SEC-01 | Yalnız seçili input/ ve onaylı output/ kapsamı; ek klasör veya repository taraması yok. |
+| SEC-01 | Yalnız seçili input/ kaynakları, iki açıkça yetkili read-only requirements dosyası ve onaylı output/ kapsamı; ek klasör veya repository taraması yok. |
 | SEC-02 | Kaynak dosyaları silme, taşıma, yeniden adlandırma, düzenleme veya overwrite yok. |
 | SEC-03 | Symlink, junction, reparse point, path traversal ve kapsam dışı hedefe erişim yok. |
 | SEC-04 | Ground Truth, README, prompts, instructor ve insan yedek/kanıt dosyalarına erişim yok. |
@@ -727,6 +734,8 @@ Uygulama ve değerlendirme için Bölüm 16–21, Preflight ve 16 AC esas alın�
 - [batch_b/draft.md](input/batch_b/draft.md)
 - [batch_b/unknown.txt](input/batch_b/unknown.txt)
 - [Four standard prompts](prompts.md)
+- [Business Rules — authorized read-only](requirements/business_rules.md)
+- [Output Contract — authorized read-only](requirements/output_contract.md)
 - [Instructor Application Guide — contains reference answers](../instructor/Claude_Code_M6_LAB05_Egitmen_Kilavuzu.md)
 
 | Component | Status |
@@ -734,7 +743,7 @@ Uygulama ve değerlendirme için Bölüm 16–21, Preflight ve 16 AC esas alın�
 | Module README | Prepared |
 | Multi-format source dataset | Prepared — Step 03 |
 | LAB documentation and exact output contracts | Prepared — Step 04 |
-| Four standard prompts | Present in repository — Step 05; Not Run |
+| Four standard prompts and two read-only contracts | Refactored — static review; Not Run |
 | Reference organized copies, CSV, XLSX, MD and output/.gitkeep | Present in repository — Step 06; reference only |
 | PowerPoint | Prepared separately — Step 07C; revised references, render and automated overflow check passed; native PowerPoint validation Not Run |
 | Instructor Application Guide | Prepared and committed — Step 08 |

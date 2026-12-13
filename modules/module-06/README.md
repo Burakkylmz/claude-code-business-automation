@@ -89,7 +89,7 @@ File Discovery, işlenecek dosyaların tanımlı kaynak dizininde keşfedilmesid
 | Links / reparse points | Yetkili sınır dışına yönlendiren bağlantıları takip etme |
 | Missing source | Başka konumda arama yapmadan dur ve bildir |
 
-Agent'a input/ dışındaki kişisel veya kurumsal dizinleri tarama yetkisi verilmez. Path traversal, absolute path veya link aracılığıyla kapsam genişletilmez. Keşif hataları görünür biçimde raporlanır; dosya bulunmuş veya okunmuş gibi gösterilmez.
+Agent'a input/ dışındaki kişisel veya kurumsal dizinleri tarama yetkisi verilmez. Yalnız açıkça yetkili iki requirements dosyası iş talimatı olarak okunabilir. Path traversal, absolute path veya link aracılığıyla kapsam genişletilmez. Keşif hataları görünür biçimde raporlanır; dosya bulunmuş veya okunmuş gibi gösterilmez.
 
 ### Text Extraction & Multi-format Processing
 
@@ -364,6 +364,8 @@ Bu workflow iş sözleşmesidir; gerçek Tool Call sırası ve dahili araçlar o
 
 - [LAB 05 — uygulama, iş kuralları ve kabul kriterleri](lab-05/README.md)
 - [Standard Prompts — dört aşama](lab-05/prompts.md)
+- [Business Rules — authorized read-only](lab-05/requirements/business_rules.md)
+- [Output Contract — authorized read-only](lab-05/requirements/output_contract.md)
 - [Source Dataset](lab-05/input/)
 - [Reference Inventory — human only](lab-05/expected/document_inventory.csv)
 - [Reference Excel Workbook — human only](lab-05/expected/document_index.xlsx)
@@ -371,7 +373,7 @@ Bu workflow iş sözleşmesidir; gerçek Tool Call sırası ve dahili araçlar o
 - [Reference Organized Copies — human only](lab-05/expected/organized/)
 - [Instructor Application Guide — human only](instructor/Claude_Code_M6_LAB05_Egitmen_Kilavuzu.md)
 
-Yalnız input/ ve boş output/ temiz Execution Workspace'e alınır. Ground Truth, README, prompts ve insan kanıtları ayrı tutulur. Public repository ve klasör ayrımı teknik erişim engeli değildir. Classification Accuracy, AC Pass Rate, kaynak ve kopya hash kontrollerinin kesin ölçütleri LAB README Bölüm 17–20'de yer alır.
+input/, yalnız iki yetkili read-only requirements dosyası (business_rules.md ve output_contract.md) ve boş output/ temiz Execution Workspace'e alınır. Requirements dosyaları arşiv kaynağı değildir; input/ altında tutulmaz, envanter veya organize kopyalara dahil edilmez. Ground Truth, README, prompts ve insan kanıtları ayrı tutulur. Public repository ve klasör ayrımı teknik erişim engeli değildir. Classification Accuracy, AC Pass Rate, kaynak ve kopya hash kontrollerinin kesin ölçütleri LAB README Bölüm 17–20'de yer alır.
 
 ## 6. Scope & Next Module
 
