@@ -28,6 +28,8 @@ Bu modülün temel amacı ileri seviye Prompt Engineering öğretmek değildir.
 
 Structured Prompt Framework ve ileri seviye Prompt Engineering teknikleri Module 05 içerisinde detaylı olarak ele alınacaktır.
 
+Bu demoda kısa ve anlaşılır Prompt'lar kullanılır. Business Rules her iki bağımsız oturumda aynı kalır; uygulama ve düzeltme Prompt'ları aynı Session içindeki onaylı kuralları devralır. Ayrıntılı Plan Review, güvenlik ve Acceptance Criteria kontrolleri eğitmenin rehberinde korunur.
+
 ---
 
 ## 2. Prompt Execution Sequence
@@ -71,7 +73,7 @@ Prompt 04 yalnızca doğrulama sırasında bir problem tespit edildiğinde kulla
 - Claude Chat tarafından oluşturulan sonuçlar Claude Code'a aktarılmamalıdır.
 - Expected Output dosyaları analiz kaynağı olarak kullanılmamalıdır.
 - Demo README dosyasındaki Ground Truth bölümü Claude'a verilmemelidir.
-- Prompt içerisindeki Business Rules değiştirilmemelidir.
+- Prompt içerisindeki Business Rules değiştirilmemelidir. Prompt 03 ve 04 yalnızca Prompt 02'nin kuralları aynı Session içinde geçerliyse kullanılmalıdır. Context kaybı varsa durun; Prompt 02'yi tekrar verin, planı yeniden inceleyip açıkça onaylayın.
 - Kaynak dosyalar korunmalıdır.
 - Riskli işlemler kullanıcı tarafından değerlendirilmelidir.
 - Üretilen sonuçlar bağımsız olarak doğrulanmalıdır.
@@ -103,71 +105,20 @@ Prompt gönderilmeden önce kaynak CSV dosyası Claude Chat ortamına yüklenmel
 ### Prompt
 
 ```text
-Bir satış veri analisti olarak hareket etmeni istiyorum.
+Bir satış veri analisti olarak yalnızca yüklediğim sentetik sales.csv dosyasını incele; kaynağı değiştirme.
 
-Sana bir şirketin satış işlemlerini temsil eden
-sentetik bir CSV dosyası yükledim.
+Business Rules:
+- Header hariç her veri satırını ayrı işlem say; aynı Transaction ID değerine sahip satırları birleştirme.
+- Region boş veya yalnızca whitespace ise ya da Sales Amount boş, sayısal olmayan, sıfır, negatif veya sonlu olmayan (NaN/Infinity) bir değerse kayıt geçersizdir.
+- Geçersiz satırı bir kez say, tüm ihlal nedenlerini raporla ve satış toplamları ile bölgesel işlem sayılarından çıkar.
+- Eksik bilgileri tahmin etme veya doldurma; tutarlar TRY, Currency Conversion yok.
 
-Bu dosyayı analiz ederek satış departmanı için
-anlaşılır bir değerlendirme hazırla.
-
-Aşağıdaki işlemleri gerçekleştir:
-
-1. Dosyadaki toplam satış işlemi sayısını belirle.
-2. Geçerli satış işlemlerini belirle.
-3. Geçersiz satış işlemlerini belirle.
-4. Toplam geçerli satış tutarını hesapla.
-5. Her bölgenin toplam geçerli satış tutarını hesapla.
-6. Her bölgedeki geçerli işlem sayısını hesapla.
-7. Veri kalitesi problemlerini belirle.
-8. Satış performansına ilişkin kısa bir yönetim özeti hazırla.
-
-Aşağıdaki iş kurallarını uygula:
-
-- Region bilgisi boş veya yalnızca whitespace olan kayıtlar geçersizdir.
-- Sales Amount değeri sayısal ve sıfırdan büyük olmalıdır.
-- Boş, sayısal olmayan, sıfır, negatif veya sonlu olmayan (NaN/Infinity) satış tutarları geçersizdir.
-- Geçersiz kayıtları satış hesaplamalarına dahil etme.
-- Birden fazla kural ihlali bulunan her veri satırını yalnızca bir kez geçersiz say; tüm nedenleri raporla. Transaction ID üzerinden satırları birleştirme.
-- Eksik bilgileri tahmin etme veya kendiliğinden doldurma.
-- CSV başlık satırını işlem olarak sayma.
-- Bütün satış tutarlarını TRY cinsinden değerlendir.
-- Para birimi dönüşümü yapma.
-- Kaynak verileri değiştirme.
-- Analiz için yalnızca yüklediğim dosyayı kullan.
-
-Sonuçlarını aşağıdaki formatta sun:
-
-1. Genel satış özeti
-
-Toplam işlem sayısı, geçerli işlem sayısı,
-geçersiz işlem sayısı ve toplam geçerli satış tutarı.
-
-2. Bölgesel satış özeti
-
-Her bölge için bölge adı, geçerli işlem sayısı
-ve toplam geçerli satış tutarını içeren bir tablo.
-
-3. Veri kalitesi raporu
-
-Her geçersiz kayıt için Transaction ID,
-problemli alan ve geçersizlik nedenini gösteren bir tablo.
-
-4. Sonuç doğrulama
-
-Geçerli ve geçersiz işlem sayılarının toplam işlem
-sayısıyla eşleşip eşleşmediğini kontrol et.
-
-Bölgesel satış toplamlarının toplam geçerli satış
-tutarıyla eşleşip eşleşmediğini kontrol et.
-
-5. Yönetim değerlendirmesi
-
-Satış sonuçlarını yalnızca mevcut veri setindeki
-bilgileri kullanarak kısa ve anlaşılır şekilde yorumla.
-Birim fiyat, finansal kayıp veya nedensellik hakkında veriyle desteklenmeyen çıkarım yapma; belirsizliği belirt.
-
-Sonuçları Türkçe olarak hazırla.
+Türkçe sonuç:
+- Toplam, geçerli ve geçersiz işlem sayıları; toplam geçerli satış tutarı.
+- Bölge bazında geçerli işlem sayısı ve satış toplamı tablosu.
+- Her geçersiz kayıt için Transaction ID, problemli alan ve tüm nedenleri gösteren tablo.
+- Geçerli + geçersiz işlem sayısının genel sayıyla ve bölgesel satış toplamlarının genel satışla eşleşmesini kontrol et.
+- Kısa yönetim değerlendirmesi: yalnızca veriye dayan; desteklenmeyen birim fiyat, finansal kayıp veya nedensellik iddiası üretme, belirsizliği belirt.
 ```
 
 ### Expected Behaviour
@@ -234,122 +185,25 @@ File Explorer ile input/sales.csv ve boş output klasörünü kontrol et. Deskto
 ### Prompt
 
 ```text
-Bir satış veri analisti olarak hareket etmeni istiyorum.
+Bir satış veri analisti olarak input/sales.csv üzerinden satış analizi ve veri kalitesi raporlamasını planla.
 
-Satış departmanımız, farklı bölgelerden gelen satış
-işlemlerini analiz ederek düzenli yönetim raporları
-hazırlamak istemektedir.
+Business Rules:
+- Header hariç her veri satırını ayrı işlem say; aynı Transaction ID değerine sahip satırları birleştirme.
+- Region boş veya yalnızca whitespace ise ya da Sales Amount boş, sayısal olmayan, sıfır, negatif veya sonlu olmayan (NaN/Infinity) bir değerse kayıt geçersizdir.
+- Geçersiz satırı bir kez say, tüm ihlal nedenlerini raporla ve satış toplamları ile bölgesel işlem sayılarından çıkar.
+- Eksik bilgileri tahmin etme veya doldurma; tutarlar TRY, Currency Conversion yok.
 
-Çalışma klasörüm içerisinde aşağıdaki kaynak dosya bulunmaktadır:
+Deliverables:
+- output/sales_summary.csv: UTF-8, virgül ayrımlı; region,transaction_count,total_sales sırasıyla. Her geçerli bölgeye tek satır; geçerli işlem sayısı ve satış toplamı, sembolsüz/binlik ayırıcısız sayısal değerler.
+- output/quality_report.md: toplam/geçerli/geçersiz işlem sayısı, geçerli satış toplamı, para birimi; her geçersiz kayıt için Transaction ID, problemli alan, veri kalitesi sorunu ve dışlama nedeni; Business Rule, işlem sayısı, hesaplama ve bölgesel toplam doğrulamaları.
 
-input/sales.csv
+Constraints:
+- Yalnızca belirtilen kaynağı oku; kaynak yoksa başka yerde aramadan dur. Kaynağı düzeltme, değiştirme veya silme.
+- İlgisiz, Workspace dışı ve referans cevap dosyalarına erişme. Ek Web/MCP/API, paket kurulumu, Git/Worktree veya gereksiz yardımcı dosya yok.
+- Mevcut Shell/Runtime ve onaylı araçları kullan; gerekli araç yoksa dur. Katılımcıdan Terminal komutu isteme.
+- Yalnız onay sonrası belirtilen iki output/ dosyasını oluştur.
 
-Amacımız bu dosyayı analiz etmek, veri kalitesi
-problemlerini belirlemek ve doğrulanabilir satış
-raporları oluşturmaktır.
-
-Aşağıdaki iş gereksinimlerini değerlendir:
-
-1. Kaynak CSV dosyasını incele.
-2. Toplam işlem sayısını belirle.
-3. Geçerli işlem sayısını belirle.
-4. Geçersiz işlem sayısını belirle.
-5. Veri kalitesi problemlerini tespit et.
-6. Toplam geçerli satış tutarını hesapla.
-7. Bölgesel satış toplamlarını hesapla.
-8. Her bölgedeki geçerli işlem sayısını hesapla.
-9. Bölgesel satış raporu oluştur.
-10. Veri kalitesi raporu oluştur.
-11. Hesaplama sonuçlarını doğrula.
-
-Aşağıdaki iş kurallarını uygula:
-
-- Region bilgisi boş veya yalnızca whitespace olan kayıtlar geçersizdir.
-- Sales Amount değeri sayısal ve sıfırdan büyük olmalıdır.
-- Boş, sayısal olmayan, sıfır, negatif veya sonlu olmayan (NaN/Infinity) satış tutarları geçersizdir.
-- Geçersiz kayıtları satış hesaplamalarına dahil etme.
-- Birden fazla kural ihlali bulunan her veri satırını yalnızca bir kez geçersiz say; tüm nedenleri raporla. Transaction ID üzerinden satırları birleştirme.
-- Eksik bilgileri tahmin etme veya kendiliğinden doldurma.
-- CSV başlık satırını işlem olarak sayma.
-- Bütün satış tutarlarını TRY cinsinden değerlendir.
-- Para birimi dönüşümü yapma.
-
-Uygulama aşamasında aşağıdaki iki çıktı dosyasının
-oluşturulmasını istiyorum.
-
-Çıktı 1:
-
-output/sales_summary.csv
-
-CSV dosyası aşağıdaki sütunlara belirtilen sırada
-sahip olmalıdır:
-
-region,transaction_count,total_sales
-
-Her geçerli satış bölgesi için yalnızca bir satır oluştur.
-
-Satış tutarlarını para birimi sembolü veya binlik
-ayırıcı içermeyen sayısal değerler olarak yaz.
-
-CSV dosyasını UTF-8 formatında ve virgül ayırıcı
-kullanarak oluştur.
-
-Çıktı 2:
-
-output/quality_report.md
-
-Markdown raporu aşağıdaki bilgileri içermelidir:
-
-- Toplam işlem sayısı
-- Geçerli işlem sayısı
-- Geçersiz işlem sayısı
-- Toplam geçerli satış tutarı
-- Para birimi
-- Geçersiz kayıtların Transaction ID değerleri
-- Problemli veri alanları
-- Tespit edilen veri kalitesi problemleri
-- Kayıtların hesaplamalardan çıkarılma nedenleri
-- Business Rule Validation
-- İşlem sayısı doğrulaması
-- Hesaplama doğrulaması
-- Bölgesel satış toplamlarının genel toplamla karşılaştırılması
-
-Aşağıdaki çalışma sınırlarına uy:
-
-- Yalnızca seçili Workspace içindeki input/sales.csv dosyasını analiz kaynağı olarak kullan. Dosya yoksa başka yerde arama yapmadan dur ve kullanıcıya bildir.
-- Kaynak dosyayı değiştirme veya silme.
-- Kaynak dosyadaki hatalı kayıtları düzeltmeye çalışma.
-- İlgisiz dosyaları inceleme.
-- Referans sonuç dosyalarını arama veya kullanma.
-- Çalışma klasörü dışındaki dosyaları inceleme.
-- Görev için ek Web, MCP veya harici API araçlarını kullanma.
-- Yeni yazılım veya paket yükleme. Kurulu araçlar ve mevcut Shell ile uyumlu yöntem seç; gerekli araç yoksa dur ve kullanıcıya bildir.
-- Git veya Git Worktree gerektirme. Katılımcıdan Terminal komutu yazmasını isteme.
-- Gereksiz yardımcı dosyalar oluşturma.
-- Uygulama aşamasında iş çıktılarını yalnızca output/ klasörüne yaz.
-
-Şu anda yalnızca inceleme ve planlama yapmanı istiyorum.
-
-Kaynak dosyayı incele.
-
-Dosya formatını ve veri alanlarını değerlendir.
-
-Görevi gerçekleştirmek için ihtiyaç duyduğun işlem
-adımlarını belirle.
-
-Kullanacağın araçları, hesaplama yaklaşımını,
-oluşturacağın çıktı dosyalarını ve doğrulama
-yöntemlerini açıkla.
-
-Kaynak dosyanın başlangıç/son SHA-256 değerini ve çalışma klasörü dosya listesini kontrol etmeyi planla. Kendi Self-Validation ve Cross-Validation adımlarını, eğitmenin Agent dışında gerçekleştireceği Independent Validation'dan ayır. Gerçekleştirilemeyen kontrolleri Not Verified olarak belirt.
-
-Planını Türkçe ve anlaşılır şekilde hazırla.
-
-Henüz iş çıktılarını oluşturma.
-
-Kaynak veya çalışma dosyalarını değiştirme.
-
-Uygulama planını kullanıcı onayına sun.
+Plan Mode: CSV formatını ve alanlarını incele; araçları, hesaplamaları, hedefleri ve doğrulama yöntemlerini Türkçe planla. Kaynak SHA-256 ve Workspace dosya listesinin önce/sonra kontrolünü planla. Self/Cross-Validation ile eğitmenin Independent Validation kontrolünü ayır; doğrulanamayanı Not Verified belirt. Şimdi hiçbir kaynak/çalışma dosyasını değiştirme veya iş çıktısı oluşturma; onayımı bekle.
 ```
 
 ### Expected Behaviour
@@ -447,52 +301,11 @@ Uygulama henüz başlamadıysa aşağıdaki Prompt kullanılabilir.
 ### Prompt
 
 ```text
-Hazırladığın uygulama planını inceledim ve onaylıyorum.
+Planını inceledim ve onaylıyorum. Aynı Session'da Manual Mode ile yalnız onaylanan planı uygula; Prompt 02'nin tüm Business Rules, Output Contract ve güvenlik sınırları geçerlidir.
 
-Onaylanan plana uygun şekilde uygulama aşamasına geç.
+output/sales_summary.csv ve output/quality_report.md dosyalarını oluştur. Kaynağı koru; kaynak/araç eksikse kapsamı genişletmeden dur. Beklenmeyen işlem veya üzerine yazma için ayrıca onay iste.
 
-Daha önce tanımladığım bütün iş gereksinimlerini,
-iş kurallarını ve çalışma sınırlarını koru.
-
-Kaynak veri dosyasından gerekli hesaplamaları gerçekleştir. Kaynak yoksa başka klasörde arama yapma; dur. Her geçersiz veri satırını bir kez say, tüm ihlalleri raporla. Sonlu olmayan tutarları geçersiz kabul et. Yalnızca mevcut Shell ve araçlarla uyumlu yöntem kullan.
-
-Aşağıdaki çıktı dosyalarını oluştur:
-
-output/sales_summary.csv
-
-output/quality_report.md
-
-Çıktıları daha önce tanımlanan dosya formatlarına
-ve içerik gereksinimlerine uygun şekilde hazırla.
-
-Kaynak CSV dosyasını değiştirme veya silme.
-
-Eksik bilgileri tahmin etme.
-
-Geçersiz kayıtları satış hesaplamalarına dahil etme.
-
-Referans cevap dosyalarını arama veya kullanma.
-
-Yeni paket yükleme.
-
-Görev kapsamı dışındaki işlemleri gerçekleştirme.
-
-Mevcut bir çıktı dosyasının üzerine yazılması veya
-beklenmeyen bir işlem yapılması gerekiyorsa önce
-kullanıcı onayı iste.
-
-İşlemler tamamlandıktan sonra:
-
-1. Oluşturulan dosyaları listele.
-2. Gerçekleştirilen işlemleri kısa şekilde açıkla.
-3. İşlem sayılarının tutarlılığını kontrol et.
-4. Bölgesel satış toplamlarını kontrol et.
-5. Uygulanan iş kurallarını özetle.
-6. Varsa tespit ettiğin veri kalitesi problemlerini bildir.
-7. Doğrulayamadığın veya tamamlayamadığın işlemleri belirt.
-8. Kaynak başlangıç/son Hash ve dosya listesi kontrol sonuçlarını, mevcutsa gerçek değerleri bildir. Agent'ın kontrolünü bağımsız insan doğrulaması olarak sunma.
-
-Sonuçlarını Türkçe olarak sun.
+Türkçe Execution Report: oluşturulan dosyalar, işlemler, uygulanan kurallar, veri sorunları, işlem sayısı ve bölgesel toplam kontrolleri, gerçek önce/sonra SHA-256 ve dosya listesi sonuçları. Eksik kontrolleri Not Verified, tamamlanmayanları açıkça bildir. Agent doğrulamasını bağımsız insan doğrulaması olarak sunma.
 ```
 
 ### Expected Behaviour
@@ -629,59 +442,16 @@ kopyalanmamalıdır.
 ### Prompt
 
 ```text
-Oluşturduğun iş çıktılarını bağımsız olarak doğruladım.
+Independent Validation sırasında bir hata gözlemledim.
 
-Doğrulama sırasında aşağıdaki problem tespit edildi.
+- Acceptance Criterion: [AC kimliği]
+- Problem: [Gerçek gözlem]
+- Etkilenen çıktı: [output/ dosya yolu]
+- Business Rule: [İlgili kural]
 
-Başarısız Acceptance Criterion:
+Plan Mode'da yalnızca input/sales.csv ve ilgili mevcut çıktıyı incele; Prompt 02'nin kurallarını ve güvenlik sınırlarını koru. Kaynak yoksa başka yerde aramadan dur.
 
-[İlgili Acceptance Criterion ID değerini yaz]
-
-Tespit edilen problem:
-
-[Gözlemlenen problemi açıkla]
-
-Etkilenen çıktı dosyası:
-
-[İlgili çıktı dosyasının yolunu yaz]
-
-İlgili iş kuralı:
-
-[İlgili Business Rule değerini açıkla]
-
-Bu problemin nedenini araştırmanı istiyorum.
-
-Aşağıdaki işlemleri gerçekleştir:
-
-1. İlgili kaynak veri dosyasını yeniden incele.
-2. Mevcut çıktı dosyasını incele.
-3. Daha önce tanımlanan iş kurallarını değerlendir.
-4. Tutarsızlığın nedenini araştır.
-5. Problemin hangi işlem aşamasında oluşmuş
-   olabileceğini belirle.
-6. Gerekli düzeltmeleri planla.
-7. Düzeltme sonrasında uygulanacak doğrulama
-   adımlarını açıkla.
-
-Kaynak veri dosyasını değiştirme.
-
-Mevcut çıktı dosyalarını henüz değiştirme.
-
-Eksik bilgileri tahmin etme.
-
-Referans cevapları arama veya kullanma.
-
-Yeni paket yükleme.
-
-Görev kapsamı dışında işlem yapma. Kaynak bulunamazsa başka yerde arama yapmadan dur. Mevcut Shell/Runtime ile uyumlu araç kullan; çıktı dışında dosya değiştirme. Satır bazlı sayım ve sonlu değer kurallarını koru.
-
-Problemin nedenini doğrulayabiliyorsan açıkla.
-
-Nedeni kesin olarak belirleyemiyorsan belirsizliği belirt.
-
-Düzeltme planını Türkçe ve anlaşılır şekilde hazırla.
-
-Planını kullanıcı onayına sun.
+Hatanın nedenini ve oluştuğu aşamayı kanıtlarla açıkla; kesin değilse belirsizliği belirt. Dar kapsamlı düzeltme ve yeniden doğrulama adımlarını Türkçe planla. Kaynağı veya çıktıları henüz değiştirme; onayımı bekle.
 ```
 
 ### Human Review
@@ -782,9 +552,7 @@ güvenlik prensiplerine uygun olmalıdır:
 Prompt içerisindeki güvenlik talimatları teknik
 erişim kontrolünün yerine geçmez.
 
-Detaylı güvenlik prensipleri için
-[Security Guidelines](../../../docs/security-guidelines.md)
-dokümanını inceleyebilirsiniz.
+Bu demoya ait ayrıntılı güvenlik prensipleri için [Demo Instructions — Security Considerations](README.md#5-security-considerations) bölümünü inceleyin.
 
 ---
 
@@ -843,8 +611,8 @@ dokümanını inceleyebilirsiniz.
 | Prompt 02 — Claude Code Planning             | Prepared       |
 | Prompt 03 — Plan Approval and Execution      | Prepared       |
 | Prompt 04 — Output Validation and Correction | Prepared       |
-| Business Rule Alignment                      | Reviewed       |
-| Ground Truth Leakage Review                  | Reviewed       |
+| Business Rule Alignment                      | Reviewed — static prompt refactoring |
+| Ground Truth Leakage Review                  | Reviewed — static prompt refactoring |
 | Claude Chat Execution                        | Not Run        |
 | Prior Desktop PoC | Completed with Findings |
 | Revised clean Workspace planning execution | Not Run |
@@ -859,10 +627,6 @@ dokümanını inceleyebilirsiniz.
 
 ## 15. Related Resources
 
-- [Architecture Decisions](../../../docs/decisions.md)
 - [Demo Instructions](README.md)
 - [Module 01 Overview](../README.md)
 - [Source Dataset](input/sales.csv)
-- [Demo Development Standards](../../../docs/demo-standards.md)
-- [Security Guidelines](../../../docs/security-guidelines.md)
-- [Setup Guide](../../../docs/setup-guide.md)
