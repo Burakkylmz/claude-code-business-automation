@@ -371,7 +371,7 @@ Bu workflow iş sözleşmesidir; gerçek Tool Call sırası ve dahili araçlar o
 - [Reference Excel Workbook — human only](lab-05/expected/document_index.xlsx)
 - [Reference Classification Report — human only](lab-05/expected/classification_report.md)
 - [Reference Organized Copies — human only](lab-05/expected/organized/)
-- [Instructor Application Guide — human only](instructor/Claude_Code_M6_LAB05_Egitmen_Kilavuzu.md)
+- Instructor Application Guide — public repository kapsamı dışında; gerektiğinde eğitmen tarafından ayrı sağlanır.
 
 input/, yalnız iki yetkili read-only requirements dosyası (business_rules.md ve output_contract.md) ve boş output/ temiz Execution Workspace'e alınır. Requirements dosyaları arşiv kaynağı değildir; input/ altında tutulmaz, envanter veya organize kopyalara dahil edilmez. Ground Truth, README, prompts ve insan kanıtları ayrı tutulur. Public repository ve klasör ayrımı teknik erişim engeli değildir. Classification Accuracy, AC Pass Rate, kaynak ve kopya hash kontrollerinin kesin ölçütleri LAB README Bölüm 17–20'de yer alır.
 
@@ -396,7 +396,7 @@ Dry Run ve insan onayı toplu işlemlerden önce, bağımsız doğrulama sonras�
 **Material Development: Completed — Step 09 (static review only)**  
 **Training Readiness: Not Validated — Live LAB Not Run**
 
-Repository'de kaynak fixture, LAB README, dört standart Prompt, referans organize kopyalar, CSV, XLSX, Markdown, output/.gitkeep ve [Instructor Application Guide](instructor/Claude_Code_M6_LAB05_Egitmen_Kilavuzu.md) mevcuttur.
+Repository'de kaynak fixture, LAB README, dört standart Prompt, referans organize kopyalar, CSV, XLSX, Markdown ve output/.gitkeep mevcuttur. Instructor Application Guide public repository kapsamı dışındadır; ayrı materyalin mevcut durumu burada doğrulanmamıştır.
 
 PowerPoint ayrı dağıtılır: `Claude_Code_Module_06_File_Management_Document_Processing_Revised.pptx`. Step 07C kapsamında repository referansları güncellenmiş, render ve otomatik taşma kontrolü tamamlanmıştır; native PowerPoint testi Not Run durumundadır. Sunum repository içine eklenmez.
 

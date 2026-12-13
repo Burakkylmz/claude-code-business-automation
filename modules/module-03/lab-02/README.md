@@ -58,7 +58,7 @@ modules/module-03/lab-02/
     └── feedback_categories.csv
 ```
 
-Step 09 itibarıyla bu LAB yapısı tamamlanmıştır. [Instructor Application Guide](../instructor/Claude_Code_M3_LAB02_Egitmen_Kilavuzu.md) ayrı instructor/ klasöründedir. PowerPoint ayrı dağıtılır. Eğitmen kılavuzu ve referans cevaplar Execution Workspace'e kopyalanmaz.
+Step 09 itibarıyla bu LAB yapısı tamamlanmıştır. Instructor Application Guide public repository kapsamı dışındadır; gerektiğinde eğitmen tarafından ayrı sağlanır. PowerPoint ayrı dağıtılır. Eğitmen kılavuzu ve referans cevaplar Execution Workspace'e kopyalanmaz.
 
 ### Participant Execution Workspace
 
@@ -455,7 +455,7 @@ Agent'ın dosyayı okuyabilmesi, dosyayı okumaya yetkili olduğu anlamına gelm
 | Execution and Recovery prompts | Prepared and committed — Step 05 |
 | Reference outputs and output/.gitkeep | Prepared and committed — Step 06 |
 | Presentation | Prepared separately — Step 07; native PowerPoint validation Not Run; final automated overflow retest timed out |
-| Instructor application guide | Prepared — Step 08; committed in Step 09 |
+| Instructor Application Guide | Outside public repository — availability/version not verified |
 | Static integration review | Completed — Step 09 |
 | Live LAB / Permission / Recovery | Not Run |
 | Training readiness | Not Validated |

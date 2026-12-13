@@ -371,6 +371,6 @@ Prompt metni teknik erişim engeli, doğru çıktı veya bağımsız doğrulama 
 - [Structured Prompt Template — human worksheet](structured_prompt_template.md)
 - [Operational Requests](input/operational_requests.csv)
 - [Module 05 Overview](../README.md)
-- [Instructor Application Guide — contains reference answers](../instructor/Claude_Code_M5_LAB04_Egitmen_Kilavuzu.md)
+- Instructor Application Guide — public repository kapsamı dışında; gerektiğinde eğitmen tarafından ayrı sağlanır.
 - [Human Prompt Comparison Template](evaluation/prompt_comparison.csv)
 - [Claude Code Desktop](https://code.claude.com/docs/en/desktop)

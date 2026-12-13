@@ -246,7 +246,7 @@ Katılımcı temiz Workspace hazırlayarak Plan → Human Approval → Manual ak
 - [LAB 01 Instructions](lab-01/README.md)
 - [Execution Prompts](lab-01/prompts.md)
 - [Source Dataset](lab-01/input/meeting_notes.txt)
-- [Instructor Application Guide — contains reference answers](instructor/Claude_Code_M2_LAB01_Egitmen_Kilavuzu.md)
+- Instructor Application Guide — public repository kapsamı dışında; gerektiğinde eğitmen tarafından ayrı sağlanır.
 
 Eğitmen kılavuzu ve referans cevaplar Agent'ın Workspace'ine kopyalanmaz.
 

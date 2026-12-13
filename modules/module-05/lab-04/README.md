@@ -63,7 +63,7 @@ modules/module-05/lab-04/
     └── prompt_comparison.csv
 ```
 
-Step 09 itibarıyla gösterilen LAB yapısı tamamlanmıştır. [Instructor Application Guide](../instructor/Claude_Code_M5_LAB04_Egitmen_Kilavuzu.md) ayrı instructor/ klasöründedir. PowerPoint ayrı dağıtılır; insan materyalleri Agent Workspace'ine kopyalanmaz.
+Step 09 itibarıyla gösterilen LAB yapısı tamamlanmıştır. Instructor Application Guide public repository kapsamı dışındadır; gerektiğinde eğitmen tarafından ayrı sağlanır. PowerPoint ayrı dağıtılır; insan materyalleri Agent Workspace'ine kopyalanmaz.
 
 ### Participant execution workspace
 
@@ -588,7 +588,7 @@ Güvenlik ihlali veya gerekli onay atlanması Failed önceliğine sahiptir. Baş
 | Comparison | CMP durumları ve yorumun sınırları |
 | Rework | Gerçek hata, FB durumları, ilk sonuçtan ayrı düzeltilmiş kriterler |
 
-36 sütunlu şablon Step 06'da hazırlanmıştır. RUN-A ve RUN-B FIRST_RUN, COMPARISON-01 COMPARISON, FEEDBACK-01 FEEDBACK kaydıdır. Başlangıç kimlikleri ve Prompt yaklaşımı dışında ölçüm değerleri boştur. Alan sözlüğü [Instructor Application Guide](../instructor/Claude_Code_M5_LAB04_Egitmen_Kilavuzu.md) Bölüm I içindedir. İlk run değerlendirmeleri değiştirilmeden saklanır; düzeltme sonrası kayıt aynı ilk oranı değiştirmez.
+36 sütunlu şablon Step 06'da hazırlanmıştır. RUN-A ve RUN-B FIRST_RUN, COMPARISON-01 COMPARISON, FEEDBACK-01 FEEDBACK kaydıdır. Başlangıç kimlikleri ve Prompt yaklaşımı dışında ölçüm değerleri boştur. Alan sözlüğü için eğitmenin ayrı uygulama materyaline başvurulur; bu materyalin mevcut sürümü repository üzerinden doğrulanamaz. İlk run değerlendirmeleri değiştirilmeden saklanır; düzeltme sonrası kayıt aynı ilk oranı değiştirmez.
 
 ## 19. Feedback Loop & Controlled Correction
 
@@ -663,7 +663,7 @@ Uygulama ve değerlendirme için Bölüm 14–19 esas alınır; ilk sonuçlar, C
 - [Business Brief — human only](business_brief.md)
 - [Participant Structured Prompt Template](structured_prompt_template.md)
 - [Standard Prompts](prompts.md)
-- [Instructor Application Guide — contains reference answers](../instructor/Claude_Code_M5_LAB04_Egitmen_Kilavuzu.md)
+- Instructor Application Guide — public repository kapsamı dışında; gerektiğinde eğitmen tarafından ayrı sağlanır.
 - [Reference Action Register](expected/action_register.csv)
 - [Reference Management Summary](expected/management_summary.md)
 - [Human Prompt Comparison Template](evaluation/prompt_comparison.csv)
@@ -676,7 +676,7 @@ Uygulama ve değerlendirme için Bölüm 14–19 esas alınır; ilk sonuçlar, C
 | Standard prompts and Structured Prompt template | Prepared and committed — Step 05 |
 | Reference outputs, human evaluation template and output/.gitkeep | Prepared and committed — Step 06 |
 | PowerPoint | Prepared separately — Step 07; 35 slides; render and automated overflow check passed; native PowerPoint validation Not Run |
-| Instructor Application Guide | Prepared — Step 08; committed in Step 09 |
+| Instructor Application Guide | Outside public repository — availability/version not verified |
 | GitHub integration | Completed — Step 09; static review only |
 | Live Prompt comparison and Feedback Loop | Not Run |
 | Training readiness | Not Validated |

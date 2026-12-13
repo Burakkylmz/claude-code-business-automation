@@ -232,5 +232,5 @@ Prompt 02 ve 03 aynı Session içindeki önceki kuralları devralır. Context ka
 
 - [LAB 01 Instructions](README.md)
 - [Module 02 Overview](../README.md)
-- [Instructor Application Guide — contains reference answers](../instructor/Claude_Code_M2_LAB01_Egitmen_Kilavuzu.md)
+- Instructor Application Guide — public repository kapsamı dışında; gerektiğinde eğitmen tarafından ayrı sağlanır.
 - [Claude Code Desktop](https://code.claude.com/docs/en/desktop)

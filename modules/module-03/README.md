@@ -361,7 +361,7 @@ LAB'da amaç gözlemlenebilir temel davranışları öğretmektir. Kapsamlı tek
 
 - [LAB 02 — uygulama, iş kuralları, Security Rules, kabul kriterleri](lab-02/README.md)
 - [Execution & Recovery Prompts](lab-02/prompts.md)
-- [Instructor Application Guide — contains reference answers](instructor/Claude_Code_M3_LAB02_Egitmen_Kilavuzu.md)
+- Instructor Application Guide — public repository kapsamı dışında; gerektiğinde eğitmen tarafından ayrı sağlanır.
 
 Eğitmen kılavuzu, referans cevaplar ve bağımsız Backup Agent'ın Execution Workspace'ine dahil edilmez. Public repository teknik erişim kontrolü sağlamaz.
 

@@ -57,7 +57,7 @@ modules/module-02/lab-01/
     └── action_items.csv
 ```
 
-Bu LAB yapısı tamamlanmıştır. [Instructor Application Guide](../instructor/Claude_Code_M2_LAB01_Egitmen_Kilavuzu.md) ayrı instructor/ klasöründe yer alır. PowerPoint ayrı eğitim materyali olarak dağıtılır. Eğitmen kılavuzu ve referans cevaplar çalışma kopyasına eklenmez.
+Bu LAB yapısı tamamlanmıştır. Instructor Application Guide public repository kapsamı dışındadır; gerektiğinde eğitmen tarafından ayrı sağlanır. PowerPoint ayrı eğitim materyali olarak dağıtılır. Eğitmen kılavuzu ve referans cevaplar çalışma kopyasına eklenmez.
 
 ### Participant Execution Workspace
 
@@ -325,7 +325,7 @@ Bu LAB'da detaylı Permission Management (Module 03), Model Selection (Module 04
 | Execution prompts | Prepared and committed — Step 05 |
 | Reference outputs and output/.gitkeep | Prepared and committed — Step 06 |
 | Presentation | Prepared separately — Step 07; live PowerPoint validation Not Run |
-| Instructor application guide | Prepared — Step 08; committed in Step 09 |
+| Instructor Application Guide | Outside public repository — availability/version not verified |
 | Static integration review | Completed — Step 09 |
 | Live LAB execution | Not Run |
 | Training readiness | Not Validated |

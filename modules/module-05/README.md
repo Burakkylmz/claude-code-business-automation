@@ -360,7 +360,7 @@ Referans tarihi, takip kapsamı, öncelik, eksik veri davranışı, tam çıktı
 - [Business Brief — human only](lab-04/business_brief.md)
 - [Participant Structured Prompt Template — human only](lab-04/structured_prompt_template.md)
 - [Standard Prompts](lab-04/prompts.md)
-- [Instructor Application Guide — contains reference answers](instructor/Claude_Code_M5_LAB04_Egitmen_Kilavuzu.md)
+- Instructor Application Guide — public repository kapsamı dışında; gerektiğinde eğitmen tarafından ayrı sağlanır.
 - [Human Prompt Comparison Template](lab-04/evaluation/prompt_comparison.csv)
 
 Yalnızca kaynak CSV temiz Workspace'e kopyalanır; Brief, şablon, referans cevaplar ve evaluation insan kullanımına ayrılmıştır. Public repository klasörleri teknik erişim kontrolü sağlamaz.

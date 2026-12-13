@@ -68,7 +68,7 @@ modules/module-04/lab-03/
     └── model_comparison.csv
 ```
 
-Step 09 itibarıyla gösterilen LAB yapısı tamamlanmıştır. [Instructor Application Guide](../instructor/Claude_Code_M4_LAB03_Egitmen_Kilavuzu.md) ayrı instructor/ klasöründedir. PowerPoint ayrı dağıtılır. Kılavuz, referanslar ve değerlendirme şablonu Agent'ın Execution Workspace'ine kopyalanmaz.
+Step 09 itibarıyla gösterilen LAB yapısı tamamlanmıştır. Instructor Application Guide public repository kapsamı dışındadır; gerektiğinde eğitmen tarafından ayrı sağlanır. PowerPoint ayrı dağıtılır. Kılavuz, referanslar ve değerlendirme şablonu Agent'ın Execution Workspace'ine kopyalanmaz.
 
 ### Participant execution workspace
 
@@ -529,7 +529,7 @@ Step 06'da hazırlanan [model_comparison.csv](evaluation/model_comparison.csv) �
 | Run status | Completed / Not Completed / Not Run; first-attempt record |
 | Recommendation | Task-specific rationale and comparison limitations |
 
-44 sütunun kesin adları Step 06'da oluşturulmuştur; alan sözlüğü [Instructor Application Guide](../instructor/Claude_Code_M4_LAB03_Egitmen_Kilavuzu.md) Bölüm I içindedir. Şablona varsayımsal performans sonuçları yazılmamıştır.
+44 sütunun kesin adları Step 06'da oluşturulmuştur; Alan sözlüğü için eğitmenin ayrı uygulama materyaline başvurulur; bu materyalin mevcut sürümü repository üzerinden doğrulanamaz. Şablona varsayımsal performans sonuçları yazılmamıştır.
 
 #### Recommendation method
 
@@ -574,7 +574,7 @@ Doğru karar ile eksiksiz gerekçe aynı şey değildir. Hızlı yanıt, doğru 
 - [Module 03 — Permission Modes, Security & Data Protection](../../module-03/README.md)
 - [Procurement Policy](input/procurement_policy.md)
 - [Standard Prompts](prompts.md)
-- [Instructor Application Guide — contains reference answers](../instructor/Claude_Code_M4_LAB03_Egitmen_Kilavuzu.md)
+- Instructor Application Guide — public repository kapsamı dışında; gerektiğinde eğitmen tarafından ayrı sağlanır.
 - [Expected Purchase Evaluation](expected/purchase_evaluation.csv)
 - [Expected Evaluation Summary](expected/evaluation_summary.md)
 - [Human Model Comparison Template](evaluation/model_comparison.csv)
@@ -587,7 +587,7 @@ Doğru karar ile eksiksiz gerekçe aynı şey değildir. Hızlı yanıt, doğru 
 | Standard planning and execution prompts | Prepared and committed — Step 05 |
 | Reference outputs, human evaluation template and output/.gitkeep | Prepared and committed — Step 06 |
 | Presentation | Prepared separately — Step 07; 32 slides; render and overflow check passed; native PowerPoint validation Not Run |
-| Instructor application guide | Prepared — Step 08; committed in Step 09 |
+| Instructor Application Guide | Outside public repository — availability/version not verified |
 | GitHub integration / static review | Completed — Step 09 |
 | Live model comparison / Usage measurement | Not Run |
 | Training readiness | Not Validated |

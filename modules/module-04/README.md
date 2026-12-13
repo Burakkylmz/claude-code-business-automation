@@ -287,7 +287,7 @@ Karar ve Reason Code Accuracy, Response Quality, Instruction Following, Executio
 - [Standard Prompts](lab-03/prompts.md)
 - [Purchase Requests](lab-03/input/purchase_requests.csv)
 - [Procurement Policy](lab-03/input/procurement_policy.md)
-- [Instructor Application Guide — contains reference answers](instructor/Claude_Code_M4_LAB03_Egitmen_Kilavuzu.md)
+- Instructor Application Guide — public repository kapsamı dışında; gerektiğinde eğitmen tarafından ayrı sağlanır.
 - [Human Model Comparison Template](lab-03/evaluation/model_comparison.csv)
 
 Ground Truth, eğitmen kılavuzu ve insan değerlendirme şablonu Agent'ın Workspace'ine dahil edilmez. Module 03 güvenlik sınırları iki model için de geçerlidir.

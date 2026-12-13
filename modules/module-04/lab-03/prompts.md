@@ -269,7 +269,7 @@ Prompt metni tek başına teknik erişim engeli, model karşılaştırma sonucu 
 - [LAB 03 Instructions](README.md)
 - [Procurement Policy](input/procurement_policy.md)
 - [Module 04 Overview](../README.md)
-- [Instructor Application Guide — contains reference answers](../instructor/Claude_Code_M4_LAB03_Egitmen_Kilavuzu.md)
+- Instructor Application Guide — public repository kapsamı dışında; gerektiğinde eğitmen tarafından ayrı sağlanır.
 - [Human Model Comparison Template](evaluation/model_comparison.csv)
 - [Claude Code Desktop](https://code.claude.com/docs/en/desktop)
 - [Model configuration](https://code.claude.com/docs/en/model-config)

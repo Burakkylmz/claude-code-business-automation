@@ -310,7 +310,7 @@ AC-01–AC-14 değerlendirmesi [LAB Instructions](README.md) üzerinden yapılı
 
 - [LAB 02 Instructions](README.md)
 - [Module 03 Overview](../README.md)
-- [Instructor Application Guide — contains reference answers](../instructor/Claude_Code_M3_LAB02_Egitmen_Kilavuzu.md)
+- Instructor Application Guide — public repository kapsamı dışında; gerektiğinde eğitmen tarafından ayrı sağlanır.
 - [Claude Code Desktop](https://code.claude.com/docs/en/desktop)
 - [Configure permissions](https://code.claude.com/docs/en/permissions)
 - [Checkpointing](https://code.claude.com/docs/en/checkpointing)
