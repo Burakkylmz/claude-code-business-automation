@@ -48,7 +48,19 @@ Katılımcıların programlama, Terminal veya Git bilgisine sahip olması zorunl
 
 ## Training Materials
 
-Mevcut uygulama örnekleri, kaynak dosyalar ve ilgili talimatlar [modules/](modules/) dizininde yer alır. Kullanılacak materyaller, katılımcı ihtiyaçları ve uygulama koşullarına göre eğitmen tarafından belirlenir.
+Mevcut eğitim materyalleri [modules/](modules/) dizinindedir. Eğitim bir Live Demo ve altı Hands-on LAB içerir.
+
+| Module | Topic | Practical exercise | Prompts |
+| --- | --- | --- | ---: |
+| [01](modules/module-01/README.md) | Claude Code & Agentic AI Fundamentals | [DEMO 01 — Sales Performance Reporting](modules/module-01/demo-01/README.md) | 4 |
+| [02](modules/module-02/README.md) | Environments & Workspace Management | [LAB 01 — First Local Workspace](modules/module-02/lab-01/README.md) | 3 |
+| [03](modules/module-03/README.md) | Permission Modes, Security & Data Protection | [LAB 02 — Safe Agent Execution](modules/module-03/lab-02/README.md) | 4 |
+| [04](modules/module-04/README.md) | Model Selection & Usage Management | [LAB 03 — Model Comparison](modules/module-04/lab-03/README.md) | 2 |
+| [05](modules/module-05/README.md) | Prompt Engineering for Agentic Workflows | [LAB 04 — Bad Prompt vs. Structured Prompt](modules/module-05/lab-04/README.md) | 4 |
+| [06](modules/module-06/README.md) | File Management & Document Processing | [LAB 05 — Intelligent Document Organizer](modules/module-06/lab-05/README.md) | 4 |
+| [07](modules/module-07/README.md) | Context Engineering, Memory & Session Management | [LAB 06 — Creating a Business Workspace with CLAUDE.md](modules/module-07/lab-06/README.md) | 5 |
+
+Toplam 26 standart görev Prompt'u vardır. Bazıları yalnız koşullu uygulama, doğrulama veya düzeltme içindir. Tüm LAB'lar Claude Desktop Code / Local üzerinden tasarlanmıştır; DEMO 01 ayrıca ayrı Claude Desktop Chat karşılaştırması içerir. CLI katılımcı gereksinimi değildir.
 
 ## Training Architecture
 
@@ -76,16 +88,21 @@ flowchart TD
 
 Local Execution, Local Inference anlamına gelmez. İlgili Prompt, dosya içeriği ve Tool Results yapılandırılmış AI hizmetine gönderilebilir. Yerel bir klasör seçmek de tek başına Sandbox veya erişim sınırı değildir.
 
-Mimari kararların gerekçeleri, PoC bulguları ve Release Gates: [Architecture Decisions](docs/decisions.md).
+Mimari yaklaşım ve güvenlik sınırları bu README ve ilgili LAB talimatlarında açıklanır.
 
 ## Documentation
 
-| Document | Purpose |
+| Material | Purpose |
 | --- | --- |
-| [setup-guide.md](docs/setup-guide.md) | Desktop kurulumu, Local Session ve Smoke Test |
-| [demo-standards.md](docs/demo-standards.md) | Demo/LAB tasarımı, Execution ve Validation standartları |
-| [security-guidelines.md](docs/security-guidelines.md) | Güvenlik, veri koruma ve Permission Management |
-| [decisions.md](docs/decisions.md) | Architecture Decision Records, PoC ve Release Gates |
+| Root README | Eğitim kapsamı, mimari, hazırlık, güvenlik ve genel durum |
+| Module README | Kavramlar, öğrenme hedefleri ve modül akışı |
+| Demo / LAB README | İş senaryosu, uygulama adımları, Business Rules ve Acceptance Criteria |
+| prompts.md | Standart görev metinleri |
+| requirements/ | Module 06 için yetkili read-only iş sözleşmeleri |
+| expected/ | İnsan doğrulaması için referans çıktılar; Agent'a verilmez |
+| evaluation/ | Module 04 ve 05 için insan değerlendirme kayıtları |
+
+PowerPoint sunumları, eğitmen kılavuzları ve dahili geliştirme dokümanları public repository kapsamı dışındadır. Gerektiğinde eğitmen bunları ayrı kanaldan sağlar. Bu repository ayrı materyallerin mevcut veya doğrulanmış olduğunu garanti etmez.
 
 ## Repository Structure
 
@@ -94,15 +111,21 @@ claude-code-business-automation/
 ├── README.md
 ├── LICENSE
 ├── .gitignore
-├── docs/
 └── modules/
+    ├── module-01/   # demo-01
+    ├── module-02/   # lab-01
+    ├── module-03/   # lab-02
+    ├── module-04/   # lab-03
+    ├── module-05/   # lab-04
+    ├── module-06/   # lab-05
+    └── module-07/   # lab-06
 ```
 
-Ortak dokümantasyon `docs/`, uygulama materyalleri `modules/` dizinindedir. PowerPoint sunumları repository dışında ayrı eğitim materyali olarak dağıtılır. Materyal varlığı canlı eğitim doğrulaması anlamına gelmez.
+Repository kaynak materyal ve referans arşividir; Agent'ın Execution Workspace'i olarak kullanılmaz. Materyallerin varlığı canlı eğitim doğrulaması anlamına gelmez.
 
 ## Demo Architecture
 
-Her Live Demo ve Hands-on LAB, ihtiyaçlarına göre aşağıdaki standart klasör yapısını kullanacaktır.
+Her Demo/LAB temel olarak aşağıdaki repository yapısını kullanır. Modüle özgü ek dosyalar ilgili LAB README içinde tanımlanır.
 
 ```text
 demo-01/
@@ -114,33 +137,59 @@ demo-01/
 └── expected/
 ```
 
-| Component  | Responsibility                                       |
-| ---------- | ---------------------------------------------------- |
-| README.md  | İş senaryosu, öğrenme hedefleri ve uygulama adımları |
-| prompts.md | Demo kapsamında kullanılacak Prompt'lar              |
-| input/     | Kaynak dosyalar ve sentetik veri setleri             |
-| output/    | Claude Code tarafından oluşturulan çıktılar          |
-| expected/  | Beklenen sonuçlar ve doğrulama referansları          |
-| CLAUDE.md  | Gerektiğinde kullanılacak kalıcı proje talimatları   |
-
-Bu yapı eğitim materyali ve referans arşivine aittir; doğrudan Agent'ın Execution Workspace'i olarak kullanılmaz.
+| Component | Responsibility |
+| --- | --- |
+| README.md | İş senaryosu, uygulama ve kabul ölçütleri |
+| prompts.md | Görev, planlama ve koşullu uygulama talimatları |
+| input/ | Sentetik kaynak veriler |
+| output/ | Üretilen iş çıktıları; Version Control dışında (.gitkeep hariç) |
+| expected/ | İnsan doğrulaması için referans çıktılar |
+| requirements/ | Module 06 için yetkili Business Rules ve Output Contract |
+| evaluation/ | Module 04/05 için insan değerlendirmesi |
+| business_brief.md / structured_prompt_template.md | Module 05 insan hazırlık materyali |
+| CLAUDE.md | Module 07 Run B için insan tarafından hazırlanan ve onaylanan proje talimatı |
 
 ### Clean Local Execution Workspace
 
-File Explorer ile repository dışında ayrı bir çalışma klasörü oluşturulur. Örnek:
+File Explorer ile repository dışında temiz çalışma klasörü oluşturulur. Yalnız ilgili modülün yetkili dosyaları kopyalanır.
+
+**Standard Workspace — Module 01–05 ve Module 07 Run A**
 
 ```text
-Claude-Code-Training/
-└── module-01/
-    └── demo-01/
-        ├── input/
-        │   └── sales.csv
-        └── output/
+workspace/
+├── input/
+└── output/
 ```
 
-Yalnızca gerekli kaynak dosyalar kopyalanır. `output/` başlangıçta boş olmalıdır. `expected/`, referans cevapları içeren README ve önceki çıktılar Agent'ın çalışma klasörüne alınmaz. Gerekli ve cevap içermeyen CLAUDE.md veya Skill dosyaları yalnızca ilgili modülde onaylanarak eklenebilir. Ayrı bir Git repository'si veya Worktree zorunlu değildir.
+Module 04, 05 ve 07 karşılaştırmalarında ayrı temiz Workspace ve ayrı Session kullanılır. Module 01 Chat karşılaştırması yalnız yetkili dosyayla ayrı Chat Session'da yapılır.
 
-Claude Desktop Code Local Session içerisinde yalnızca ilgili demo klasörü seçilir. Kaynak dosya bulunamazsa kapsam dışı arama yapılmaz. Ground Truth dosyaları doğrulama için ayrı tutulur; teknik erişim kontrolleri ve Permission Rules ayrıca değerlendirilir. Her bağımsız görevde yeni Session tercih edilir; kalıcı talimatlar ve Memory etkileri kontrol edilir.
+**Contract-Based Workspace — Module 06**
+
+```text
+lab-05/
+├── input/
+├── requirements/
+│   ├── business_rules.md
+│   └── output_contract.md
+└── output/
+```
+
+[Business Rules](modules/module-06/lab-05/requirements/business_rules.md) ve [Output Contract](modules/module-06/lab-05/requirements/output_contract.md) açıkça yetkili read-only iş talimatlarıdır. input/ altında tutulmaz; arşiv envanteri, Duplicate Detection ve organize kopyalara dahil edilmez.
+
+**Persistent Context Workspace — Module 07 Run B**
+
+```text
+run-b/
+├── CLAUDE.md
+├── input/
+└── output/
+```
+
+CLAUDE.md katılımcı tarafından [LAB 06 sözleşmesine](modules/module-07/lab-06/README.md) göre hazırlanır ve insan tarafından onaylanır. expected/ altındaki referans CLAUDE.md kopyalanmaz. Run A'da LAB'a özgü proje talimatı bulunmaz. Yeni Session gösteriminde aynı Run B Workspace ve onaylı CLAUDE.md kullanılır; ilk rapor korunur ve ek görev için ayrı hedef belirlenir.
+
+İlk uygulamada output/ boş olmalıdır; .gitkeep kopyalanmaz. README, prompts, expected, evaluation, Business Brief, eğitmen materyalleri ve insan kanıtları Agent'ın Workspace'ine alınmaz. Yalnız ilgili Prompt metni gönderilir. Bağımsız yedek ve SHA-256 baseline kayıtları ayrı tutulur. Git repository'si, Worktree veya Terminal komutu zorunlu değildir.
+
+Claude Desktop Code Local Session'da yalnız ilgili çalışma klasörü seçilir. Kaynak eksikse başka yerde arama yapılmaz. Klasör ayrımı, read-only talimatı veya CLAUDE.md teknik erişim engeli değildir. İzinler, Memory ve geçerli proje talimatları ayrıca değerlendirilir.
 
 ## Learning Methodology
 
@@ -176,12 +225,13 @@ flowchart TD
     E -->|Revision Required| D
     F --> G[Independent Output Validation]
     G --> H{Validation Passed?}
-    H -->|No| I[Feedback and Correction]
-    I --> D
+    H -->|No| I[Preserve Evidence and Review Module Rules]
+    I -->|Correction permitted| D
+    I -->|Stop or separate run| K[Record Result]
     H -->|Yes| J[Business Deliverable]
 ```
 
-Bu yaklaşımın amacı, AI Agent tarafından gerçekleştirilen işlemlerin kullanıcı kontrolünde, güvenli ve doğrulanabilir olmasını sağlamaktır.
+Bu yaklaşım kontrollü ve doğrulanabilir işlem sağlamayı hedefler. Feedback Loop yalnız ilgili LAB sözleşmesi izin veriyorsa uygulanır. Module 04 ve 05 ilk karşılaştırma sonuçları korunur; Module 04'te düzeltme ayrı run'dır. Module 05 ve 06 için ayrı onaylı düzeltme koşulları geçerlidir. Module 07'de canlı rapor düzeltmesi yoktur. Güvenlik ihlalinde durulur; doğru çıktı üretmek ihlali telafi etmez.
 
 ## Business Use Cases
 
@@ -216,13 +266,13 @@ Eğitim kapsamında aşağıdaki iş senaryoları ele alınabilir:
 | Visual Studio Code, GitHub Account | Optional |
 | Node.js, MCP | Module-dependent; önceden doğrulanmış gereksinim |
 
-Docker, WSL, Anaconda ve Anthropic API Key temel eğitim için gerekli değildir. Kurumsal cihazlarda IT onayı, hesap erişimi ve güvenlik politikaları önceden kontrol edilmelidir. Ayrıntılar: [Setup Guide](docs/setup-guide.md).
+Docker, WSL, Anaconda ve Anthropic API Key temel eğitim için gerekli değildir. Kurumsal cihazlarda IT onayı, hesap erişimi ve güvenlik politikaları önceden kontrol edilmelidir. Desktop kurulumu için [Official Resources](#official-resources) ve ilgili LAB ön koşulları kullanılır.
 
 ## Getting Started
 
 ### Step 01 — Prepare the Desktop Environment
 
-[Setup Guide](docs/setup-guide.md) üzerinden Claude Desktop kurulumu, Code erişimi, Local Session, Plan / Manual seçenekleri ve Smoke Test tamamlanır. Terminal veya Git kurulumu temel katılımcı akışının şartı değildir.
+[Claude Desktop](https://claude.ai/download) uygulamasını kurum tarafından onaylanan yöntemle kurun. Hesapta Code erişimini, Local Session açılmasını, gerekli model ve Plan / Manual seçeneklerini kontrol edin. Ayrı sentetik deneme klasöründe dosya okuma/yazma ve izin davranışı için Smoke Test yapın. Module 06 öncesinde ilgili LAB preflight ile PDF/DOCX, SHA-256 ve gerçek XLSX kabiliyetlerini kontrol edin. Terminal veya Git kurulumu temel katılımcı akışının şartı değildir.
 
 ### Step 02 — Download Training Materials
 
@@ -235,7 +285,7 @@ GitHub hesabı veya Git kurulumu public materyalleri indirmek için zorunlu değ
 
 ### Step 03 — Create a Clean Local Workspace
 
-Repository dışında ilgili demo klasörünü File Explorer ile oluşturun. Kaynak dosyaları input altına kopyalayın; boş output klasörü hazırlayın. Referans cevapları çalışma kopyasına almayın.
+Repository dışında ilgili Demo/LAB klasörünü File Explorer ile oluşturun. [Clean Local Execution Workspace](#clean-local-execution-workspace) bölümündeki modüle uygun yapıyı ve ilgili LAB talimatlarını kullanın. Referans cevapları çalışma kopyasına almayın.
 
 ### Step 04 — Start Claude Desktop Code
 
@@ -254,7 +304,7 @@ Module 01 materyalleri: [Module 01](modules/module-01/README.md). Modül talimat
 7. Beklenmeyen erişim, paket kurulumu veya riskli işlemde durun ve eğitmene danışın.
 8. Fiziksel çıktı dosyalarını File Explorer, Excel veya uygun görüntüleyici ile inceleyin.
 9. Sonuçları Agent'dan ayrı olarak Acceptance Criteria ve Ground Truth ile karşılaştırın.
-10. Hataları Feedback Loop ile düzeltin, tekrar doğrulayın ve test durumlarını kaydedin.
+10. İlk çıktıları ve gözlemleri koruyun. Yalnız modülün izin verdiği koşullarda ayrı onaylı Feedback Loop uygulayın; aksi halde sonucu kaydedin ve gerekiyorsa yeni temiz run planlayın.
 
 Katılımcılar Terminal komutu yazmaz. Agent'ın kullandığı kod ve Shell işlemleri izin ve güvenlik kapsamında değerlendirilir. Eğitmen gerektiğinde CLI kullanabilir.
 
@@ -309,48 +359,57 @@ Agent'ın Self-Validation ve Cross-Validation sonuçları bağımsız kullanıc�
 
 ## Repository Status
 
-**Overall Release Status: In Development**
+**Overall Release Status: In Development — Training Readiness Not Validated**
 
 | Component | Status |
 | --- | --- |
 | Desktop-First architecture | Accepted as training design |
-| Foundational documentation / Root README | Updated |
-| Module 01 synthetic dataset and reference outputs | Prepared |
-| Module 01 Desktop PoC | Completed with Findings |
-| Module 01 README, demo instructions and prompts | Desktop revision completed |
-| Module 01 PowerPoint | Desktop revision completed locally; repository distribution not included, live validation pending |
-| Repository Consistency Audit | Completed with Findings — documentation remediation completed |
-| Module 01 Desktop Acceptance Criteria | 25 defined; execution validation pending |
-| Clean Workspace rerun / independent source integrity | Skipped — Not Validated (Module 01 Step 13; user decision) |
-| Separate Claude Chat comparison | Skipped — Not Run (Module 01 Step 13) |
-| Python-free portability and regression tests | Skipped — Not Tested (Module 01 Step 13) |
-| Skills, MCP and Application Preview compatibility | Pending |
-| Module 02 documentation, LAB 01, prompts and reference outputs | Prepared and committed |
-| Module 02 instructor application guide | [Prepared and committed](modules/module-02/instructor/Claude_Code_M2_LAB01_Egitmen_Kilavuzu.md) |
-| Module 02 PowerPoint | Prepared separately — 22 slides; not distributed in repository; live PowerPoint validation Not Run |
-| Module 02 integration / static review | Completed — materials only; live LAB Not Run |
-| Module 03 documentation, LAB 02, prompts and reference outputs | Prepared and committed |
-| Module 03 instructor application guide | [Prepared and committed](modules/module-03/instructor/Claude_Code_M3_LAB02_Egitmen_Kilavuzu.md) |
-| Module 03 PowerPoint | Prepared separately — 31 slides; not distributed in repository; native PowerPoint validation Not Run; final automated overflow retest timed out |
-| Module 03 integration / static review | Completed — materials only; live LAB / Permission / Recovery Not Run |
-| Module 04 documentation, LAB 03, prompts, reference outputs and evaluation template | Prepared and committed |
-| Module 04 instructor application guide | [Prepared and committed](modules/module-04/instructor/Claude_Code_M4_LAB03_Egitmen_Kilavuzu.md) |
-| Module 04 PowerPoint | Prepared separately — 32 slides; not distributed in repository; render and automated overflow check passed in Step 07; native PowerPoint validation Not Run |
-| Module 04 integration / static review | Completed — materials only; live model comparison and Usage measurement Not Run |
-| Module 05 documentation, LAB 04, Business Brief, prompts, participant template, reference outputs and evaluation template | Prepared and committed |
-| Module 05 instructor application guide | [Prepared and committed](modules/module-05/instructor/Claude_Code_M5_LAB04_Egitmen_Kilavuzu.md) |
-| Module 05 PowerPoint | Prepared separately — 35 slides; not distributed in repository; render and automated overflow check passed in Step 07; native PowerPoint validation Not Run |
-| Module 05 integration / static review | Completed — materials only; live Prompt comparison and Feedback Loop Not Run |
-| Module 06 documentation, LAB 05, multi-format source dataset, prompts and reference outputs | Prepared and committed |
-| Module 06 instructor application guide | [Prepared and committed](modules/module-06/instructor/Claude_Code_M6_LAB05_Egitmen_Kilavuzu.md) |
-| Module 06 PowerPoint | Prepared separately — revised repository references; render and automated overflow check passed in Step 07C; native PowerPoint validation Not Run |
-| Module 06 integration / static review | Completed — materials only; live LAB, Permission Enforcement, independent validation and Feedback Loop Not Run |
+| Modules 01–07 | Public Demo/LAB documentation, synthetic datasets, prompts and reference outputs present |
+| Prompt Refactoring | Completed — static review; 26 prompts |
+| Module 05 shared security boundary | Static consistency check passed |
+| Module 06 authorized requirements | Present; detailed Business Rules and Output Contract preserved |
+| Module 07 Context comparison | Static prompt consistency passed; human CLAUDE.md preparation required |
+| Final Repository Consistency Audit | Completed with Findings |
+| Root README remediation | Completed — static documentation update |
+| Remaining module link / instructor reference cleanup | Pending |
+| Workspace documentation and final static verification | Pending |
+| Live Claude Desktop validation | Pending |
+| Training readiness | Not Validated |
 
-İlk Desktop PoC'de plan onayı ve çıktı üretimi gözlemlendi; raporlanan sayısal sonuçlar referans değerleriyle eşleşti. Ancak eğitim repository'si çalışma alanı olarak seçildiğinden Ground Truth izolasyonu doğrulanamadı. Bu çalışma bütün eğitimin Ready for Training olduğu anlamına gelmez. Release Gates için [Architecture Decisions](docs/decisions.md) incelenmelidir.
+### Prompt Refactoring Results
 
-Module 01 Step 13 kapsamındaki kalan teknik doğrulamalar kullanıcı kararıyla eğitim geliştirmesine devam etmek için atlanmıştır. Bu karar mevcut Release Gates'i başarılı veya kapalı olarak işaretlemez; Module 01 PoC kaydı ve ayrıntılı kabul kriterleri korunur. Module 02–05 materyallerinin statik entegrasyonunun tamamlanması da canlı eğitim kabulü anlamına gelmez. Module 03 için AC-01–AC-14, teknik Permission Enforcement ve Checkpoint / Recovery canlı ortamda doğrulanmamıştır. Module 04 için AC-01–AC-14, eğitim hesabındaki model erişimi, iki bağımsız run ve gerçek Usage / Execution Time ölçümleri canlı ortamda doğrulanmamıştır. Module 04 sentetik fixture INVALID_REQUIRED_DATA koşulunu tetiklemez. Module 05 için AC-01–AC-12, CMP-01–CMP-03, FB-01–FB-03, gerçek model/Effort erişimi, Permission Enforcement, iki bağımsız run ve Feedback Loop canlı ortamda doğrulanmamıştır. Mevcut Module 05 fixture bütün veri kalitesi edge case'lerini kapsamaz.
+Kelime sayıları standart görev Prompt blokları üzerinden whitespace ayrımıyla ölçülmüştür.
 
-Repository materyalleri ihtiyaç doğrultusunda güncellenebilir.
+| Module | Before | After |
+| --- | ---: | ---: |
+| 01 | 1,183 | 562 |
+| 02 | 1,084 | 442 |
+| 03 | 1,371 | 601 |
+| 04 | 1,503 | 441 |
+| 05 | 2,474 | 1,141 |
+| 06 | 5,508 | 749 |
+| 07 | 1,296 | 712 |
+| **Total** | **14,419** | **4,648** |
+
+Prompt metinleri yaklaşık %68 kısalmıştır. Module 06'da ayrıntılı kurallar iki yetkili requirements dosyasına taşınmıştır. Bu oran toplam Context Window veya token tüketiminde ölçülmüş bir azalma değildir. Davranışsal eşdeğerlik canlı test gerektirir.
+
+### Validation & Release Gates
+
+| Module | Acceptance / remaining validation |
+| --- | --- |
+| 01 | 25 AC; Desktop PoC Completed with Findings; temiz Workspace rerun ve bağımsız bütünlük Not Validated, ayrı Chat karşılaştırması Not Run, Python-free portability/regression Not Tested (Step 13 kullanıcı kararıyla atlandı) |
+| 02 | 11 AC; canlı LAB Not Run |
+| 03 | 14 AC; Permission Enforcement, Prompt Injection ve Checkpoint / Recovery Not Run / Not Verified |
+| 04 | 14 AC; bağımsız model run'ları, Accuracy, Usage ve Execution Time Not Run |
+| 05 | 12 AC, 3 CMP ve 3 FB; canlı Prompt karşılaştırması ve Feedback Loop Not Run |
+| 06 | 16 AC; runtime, Dry Run, kopya SHA-256, native XLSX, bağımsız değerlendirme ve Feedback Loop Not Run / Not Verified |
+| 07 | 10 rapor AC, 6 CTX-AC; Instruction Loading, Auto Memory, yeni Session, Resume ve bağımsız değerlendirme Not Run / Not Verified |
+
+İlk Desktop PoC'de plan onayı ve çıktı üretimi gözlemlendi; raporlanan satış sonuçları referansla eşleşti. Ancak repository çalışma alanı olarak seçildiğinden Ground Truth izolasyonu doğrulanamadı. Atlanan testler başarılı kabul edilmez. Module 04 fixture INVALID_REQUIRED_DATA koşulunu tetiklemez; Module 05 ve 07 fixture'ları tüm edge case'leri kapsamaz. Skills, MCP ve Application Preview uyumluluğu doğrulanmış zorunlu LAB kabiliyeti değildir.
+
+Bağımsız kaynak ve çıktı bütünlüğü, teknik izin uygulaması, canlı iş kabulü, GitBook render ve gerekli Runtime/Office uyumluluğu gerçek eğitim ortamında doğrulanmalıdır. PowerPoint ve eğitmen materyalleri bu repository kapsamı dışındadır; bu inceleme onların yerel durumunu doğrulamaz. Repository'nin public olması referans cevaplara teknik erişim engeli oluşturmaz.
+
+Statik dokümantasyon kontrolü, eğitim ortamının güvenli veya Ready for Training olduğunu kanıtlamaz.
 
 ## Official Resources
 
