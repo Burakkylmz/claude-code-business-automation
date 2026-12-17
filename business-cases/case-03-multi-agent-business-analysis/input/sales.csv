@@ -1,0 +1,13 @@
+order_id,order_date,region,category,quantity,unit_price_try,status
+S001,2026-11-02,Marmara,Electronics,2,12000,COMPLETED
+S002,2026-11-03,Marmara,Office Supplies,10,500,COMPLETED
+S003,2026-11-05,Marmara,Furniture,3,4000,COMPLETED
+S004,2026-11-07,Marmara,Electronics,1,12000,CANCELLED
+S005,2026-11-09,Ege,Electronics,3,10000,COMPLETED
+S006,2026-11-11,Ege,Office Supplies,20,400,COMPLETED
+S007,2026-11-13,Ege,Furniture,2,3500,COMPLETED
+S008,2026-11-15,Ege,Office Supplies,5,400,COMPLETED
+S009,2026-11-18,İç Anadolu,Electronics,1,15000,COMPLETED
+S010,2026-11-21,İç Anadolu,Office Supplies,15,300,COMPLETED
+S011,2026-11-24,İç Anadolu,Furniture,4,2500,COMPLETED
+S012,2026-11-27,İç Anadolu,Furniture,2,2500,CANCELLED
