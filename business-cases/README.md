@@ -10,8 +10,8 @@ Bu katalog, mevcut yedi modülü değiştirmeden iş profesyonellerine yönelik 
 
 | ID | Case | Claude Code capability | Business deliverables | Status |
 | --- | --- | --- | --- | --- |
-| CASE 01 | [Document Processing Plugin](case-01-document-processing-plugin/README.md) | Plugins | Beş sentetik PDF faturadan Excel kayıt dosyası; işlenen PDF'lerin completed/ klasörüne taşınması | Implemented on feature branch — Runtime pending |
-| CASE 02 | Custom Invoice Processing Skill | Skills | Yeniden kullanılabilir invoice-processing Skill ve doğrulanabilir Excel çıktısı | Planned |
+| CASE 01 | [Document Processing Plugin](case-01-document-processing-plugin/README.md) | Plugins | Beş sentetik PDF faturadan Excel kayıt dosyası; işlenen PDF'lerin completed/ klasörüne taşınması | Integrated into main — Runtime status not verified |
+| CASE 02 | [Custom Invoice Processing Skill](case-02-custom-invoice-processing-skill/README.md) | Skills | Yeniden kullanılabilir invoice-processing Skill; Excel kayıt ve tamamlanan PDF'lerin taşınması | Implemented on feature branch — Runtime pending |
 | CASE 03 | Multi-Agent Business Analysis | Subagents | Veri analizi, bağımsız kontrol ve raporlama görevlerinin ayrı Subagent'lara devri | Planned |
 | CASE 04 | Business Workspace Configuration | CLAUDE.md | Departmana özel kalıcı iş akışı kuralları ve yeni Session'da kullanımı | Planned |
 
@@ -46,7 +46,7 @@ Her case bağımsız olarak aşağıdaki aşamalardan geçer:
 - Yalnız sentetik veri ve açıkça yetkilendirilmiş dosyalar kullanılır.
 - Repository kaynak arşividir; Execution Workspace değildir.
 - Plan ve insan onayı sonrası kapsamı sınırlı uygulama yapılır.
-- Kaynak dosyaların içeriği değiştirilmez; çıktı dosyaları output/ altında tutulur. CASE 01'de yalnız Workspace içindeki işlenen PDF kopyaları, Excel kaydı doğrulandıktan sonra completed/ klasörüne taşınır.
+- Kaynak dosyaların içeriği değiştirilmez; çıktı dosyaları output/ altında tutulur. CASE 01 ve 02'de yalnız Workspace içindeki işlenen PDF kopyaları, Excel kaydı doğrulandıktan sonra completed/ klasörüne taşınır.
 - Expected dosyaları ayrı tutulur; bağımsız doğrulama yapılır.
 - Plugin kaynağı, bağımlılıkları, izinleri ve sürümü uygulamadan önce kontrol edilir; paket kurulumu otomatik olarak onaylanmaz.
 - Plugin/Skill erişimi, Subagent delegation ve CLAUDE.md loading gerçek Desktop ortamında doğrulanır. CLI yalnız eğitmen alternatifi olabilir.
@@ -64,4 +64,4 @@ Her case bağımsız olarak aşağıdaki aşamalardan geçer:
 
 ## 7. Current Status
 
-CASE 01 simplified materials implemented on feature branch; live validation and main integration pending. CASE 02–04 are planned. Existing training modules are unchanged.
+CASE 01 materials integrated into main; runtime status not verified. CASE 02 materials implemented on feature branch; runtime validation and main integration pending. CASE 03–04 are planned. Existing training modules are unchanged.
