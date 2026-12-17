@@ -11,8 +11,8 @@ Bu katalog, mevcut yedi modülü değiştirmeden iş profesyonellerine yönelik 
 | ID | Case | Claude Code capability | Business deliverables | Status |
 | --- | --- | --- | --- | --- |
 | CASE 01 | [Document Processing Plugin](case-01-document-processing-plugin/README.md) | Plugins | Beş sentetik PDF faturadan Excel kayıt dosyası; işlenen PDF'lerin completed/ klasörüne taşınması | Integrated into main — Runtime status not verified |
-| CASE 02 | [Custom Invoice Processing Skill](case-02-custom-invoice-processing-skill/README.md) | Skills | Yeniden kullanılabilir invoice-processing Skill; Excel kayıt ve tamamlanan PDF'lerin taşınması | Implemented on feature branch — Runtime pending |
-| CASE 03 | Multi-Agent Business Analysis | Subagents | Veri analizi, bağımsız kontrol ve raporlama görevlerinin ayrı Subagent'lara devri | Planned |
+| CASE 02 | [Custom Invoice Processing Skill](case-02-custom-invoice-processing-skill/README.md) | Skills | Yeniden kullanılabilir invoice-processing Skill; Excel kayıt ve tamamlanan PDF'lerin taşınması | Integrated into main — Runtime status not verified |
+| CASE 03 | [Multi-Agent Business Analysis](case-03-multi-agent-business-analysis/README.md) | Subagents | Satış KPI analizi, doğrulama ve yönetici raporu; üç Custom Subagent | Integrated into main — Runtime status not verified |
 | CASE 04 | Business Workspace Configuration | CLAUDE.md | Departmana özel kalıcı iş akışı kuralları ve yeni Session'da kullanımı | Planned |
 
 Case 01 ve 02 ortak sentetik fatura senaryosunu kullanabilir. Case 03 gerçek delegation ile tek Agent'ın rol simülasyonunu ayırt etmelidir. Case 04 mevcut Module 07'yi tekrar etmek yerine departmana özel, birden fazla görevde uygulanabilen iş kurallarına odaklanır.
@@ -64,4 +64,4 @@ Her case bağımsız olarak aşağıdaki aşamalardan geçer:
 
 ## 7. Current Status
 
-CASE 01 materials integrated into main; runtime status not verified. CASE 02 materials implemented on feature branch; runtime validation and main integration pending. CASE 03–04 are planned. Existing training modules are unchanged.
+CASE 01–03 materials integrated into main. CASE 03 post-merge static review completed; actual Desktop invocation, tool access, quality gate and report production remain unverified. CASE 04 is planned. The materials were integrated before runtime validation; this does not establish training readiness. Existing training modules are unchanged.
