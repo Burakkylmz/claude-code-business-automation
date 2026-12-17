@@ -1,0 +1,7 @@
+expense_id,expense_date,department,category,amount_try
+EXP-001,2026-11-03,Sales,Travel,3200
+EXP-002,2026-11-05,Operations,Training,5000
+EXP-003,2026-11-09,IT,Equipment,7500
+EXP-004,2026-11-12,HR,Office Supplies,1250
+EXP-005,2026-11-18,Sales,Accommodation,5400
+EXP-006,2026-11-24,Finance,Travel,
