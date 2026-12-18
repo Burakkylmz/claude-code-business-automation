@@ -2,7 +2,8 @@
 name: sales-analyst
 description: Sentetik satış CSV verisini inceleyip tanımlı satış KPI'larını hesaplayan uzman.
 tools: Read
-model: inherit
+model: Sonnet
+effort: medium
 ---
 
 # Sales Analyst
